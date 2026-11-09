@@ -7,10 +7,21 @@ export function LogoutButton() {
   const router = useRouter()
 
   async function handleLogout() {
-    const supabase = createClient()
-    await supabase.auth.signOut()
-    router.push('/login')
-    router.refresh()
+    try {
+      const isDemo =
+        process.env.NODE_ENV === 'development' &&
+        process.env.NEXT_PUBLIC_DEMO_MODE === 'true'
+
+      if (!isDemo && process.env.NEXT_PUBLIC_SUPABASE_URL) {
+        const supabase = createClient()
+        await supabase.auth.signOut()
+      }
+    } catch {
+      // Ignore in demo/unconfigured environment
+    } finally {
+      router.push('/login')
+      router.refresh()
+    }
   }
 
   return (

@@ -11,10 +11,21 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false)
   const router = useRouter()
 
+  const isDemo =
+    process.env.NODE_ENV === 'development' &&
+    process.env.NEXT_PUBLIC_DEMO_MODE === 'true'
+
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
     setError(null)
+
+    // In demo mode without credentials, allow entering demo dashboard directly
+    if (isDemo && (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)) {
+      router.push('/admin')
+      router.refresh()
+      return
+    }
 
     try {
       const supabase = createClient()
@@ -37,14 +48,41 @@ export default function LoginPage() {
     }
   }
 
+  function handleEnterDemo() {
+    router.push('/admin')
+    router.refresh()
+  }
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-8">
       <div className="w-full max-w-sm">
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-          <div className="text-center mb-8">
+          <div className="text-center mb-6">
             <h1 className="text-2xl font-bold text-gray-900">Assignment Helper OS</h1>
             <p className="text-sm text-gray-500 mt-1">Operations Management System</p>
           </div>
+
+          {isDemo && (
+            <div className="mb-6 p-3.5 bg-amber-50 border border-amber-300 rounded-lg text-left">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-900">
+                  Local Demo Mode
+                </span>
+              </div>
+              <p className="text-xs text-amber-800 mb-3">
+                Preview the complete admin UI with 12 sample orders, 6 writers, and financial metrics without Supabase credentials.
+              </p>
+              <button
+                type="button"
+                onClick={handleEnterDemo}
+                className="w-full py-2 px-3 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-md transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+              >
+                <span>⚡</span>
+                <span>Enter Demo Dashboard</span>
+              </button>
+            </div>
+          )}
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>

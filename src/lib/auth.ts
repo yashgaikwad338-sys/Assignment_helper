@@ -1,7 +1,14 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
+import { isDemoMode, DEMO_ADMIN_PROFILE } from '@/lib/demo'
 
 export async function getUser() {
+  if (isDemoMode()) {
+    return {
+      id: DEMO_ADMIN_PROFILE.id,
+      email: DEMO_ADMIN_PROFILE.email,
+    }
+  }
   const supabase = await createClient()
   const { data: { user }, error } = await supabase.auth.getUser()
   if (error || !user) return null
@@ -9,6 +16,9 @@ export async function getUser() {
 }
 
 export async function getUserProfile() {
+  if (isDemoMode()) {
+    return DEMO_ADMIN_PROFILE
+  }
   const supabase = await createClient()
   const { data: { user }, error } = await supabase.auth.getUser()
   if (error || !user) return null
@@ -23,6 +33,9 @@ export async function getUserProfile() {
 }
 
 export async function requireAdmin() {
+  if (isDemoMode()) {
+    return DEMO_ADMIN_PROFILE
+  }
   const profile = await getUserProfile()
   if (!profile || profile.role !== 'admin') {
     redirect('/login')
@@ -31,6 +44,9 @@ export async function requireAdmin() {
 }
 
 export async function requireAuth() {
+  if (isDemoMode()) {
+    return { id: DEMO_ADMIN_PROFILE.id, email: DEMO_ADMIN_PROFILE.email }
+  }
   const user = await getUser()
   if (!user) {
     redirect('/login')

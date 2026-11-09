@@ -1,7 +1,20 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { isDemoMode } from '@/lib/demo'
 
 export async function updateSession(request: NextRequest) {
+  // In demo mode or local dev without credentials, bypass Supabase session refresh
+  if (isDemoMode()) {
+    return NextResponse.next({ request })
+  }
+
+  // Prevent crashing in local dev when credentials are absent
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    if (process.env.NODE_ENV === 'development') {
+      return NextResponse.next({ request })
+    }
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(

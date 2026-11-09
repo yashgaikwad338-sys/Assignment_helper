@@ -17,6 +17,9 @@ const navigation = [
 export function AdminSidebar() {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const isDemo =
+    process.env.NODE_ENV === 'development' &&
+    process.env.NEXT_PUBLIC_DEMO_MODE === 'true'
 
   return (
     <>
@@ -47,16 +50,25 @@ export function AdminSidebar() {
         `}
       >
         <div className="p-6 border-b border-gray-100">
-          <h2 className="text-lg font-bold text-gray-900">Assignment Helper</h2>
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-gray-900">Assignment Helper</h2>
+            {isDemo && (
+              <span className="text-[10px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded border border-amber-300">
+                DEMO
+              </span>
+            )}
+          </div>
           <p className="text-xs text-gray-500 mt-0.5">Operations System</p>
         </div>
 
         <nav className="p-3 space-y-1">
           {navigation.map((item) => {
             const isActive = pathname === item.href
+            const isItemDisabled = item.comingSoon && !isDemo
+
             return (
               <div key={item.name}>
-                {item.comingSoon ? (
+                {isItemDisabled ? (
                   <div
                     className="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-400 rounded-lg cursor-not-allowed"
                     title="Coming Soon"
@@ -73,12 +85,17 @@ export function AdminSidebar() {
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition-colors ${
                       isActive
-                        ? 'bg-gray-900 text-white'
-                        : 'text-gray-700 hover:bg-gray-100'
+                        ? 'bg-gray-900 text-white font-medium'
+                        : 'text-gray-700 hover:bg-gray-100 font-normal'
                     }`}
                   >
                     <span>{item.icon}</span>
-                    <span className="font-medium">{item.name}</span>
+                    <span>{item.name}</span>
+                    {item.comingSoon && isDemo && (
+                      <span className="ml-auto text-[9px] bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded">
+                        Preview
+                      </span>
+                    )}
                   </Link>
                 )}
               </div>
