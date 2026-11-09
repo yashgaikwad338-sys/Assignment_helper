@@ -127,3 +127,4 @@ describe('Financial Integrity Calculations (Section 3 Business Rules)', () => {
     expect(formatPaise(72000)).toBe('₹720.00')
   })
 })
+

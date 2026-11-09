@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+@layer base {
+  *, ::after, ::before {
+    box-sizing: border-box;
+  }
+  body {
+    background-color: #f9fafb;
+    color: #111827;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
