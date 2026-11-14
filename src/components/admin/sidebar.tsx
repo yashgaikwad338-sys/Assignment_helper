@@ -5,13 +5,13 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 
 const navigation = [
-  { name: 'Dashboard', href: '/admin', icon: '📊', active: true },
-  { name: 'Orders', href: '/admin/orders', icon: '📋', comingSoon: true },
-  { name: 'Writers', href: '/admin/writers', icon: '✍️', comingSoon: true },
-  { name: 'Customers', href: '/admin/customers', icon: '👥', comingSoon: true },
-  { name: 'Payments', href: '/admin/payments', icon: '💰', comingSoon: true },
-  { name: 'Finance', href: '/admin/finance', icon: '📈', comingSoon: true },
-  { name: 'Settings', href: '/admin/settings', icon: '⚙️', comingSoon: true },
+  { name: 'Dashboard', href: '/admin', icon: '📊' },
+  { name: 'Orders', href: '/admin/orders', icon: '📋' },
+  { name: 'Writers', href: '/admin/writers', icon: '✍️' },
+  { name: 'Customers', href: '/admin/customers', icon: '👥' },
+  { name: 'Payments', href: '/admin/payments', icon: '💰' },
+  { name: 'Finance', href: '/admin/finance', icon: '📈' },
+  { name: 'Settings', href: '/admin/settings', icon: '⚙️' },
 ]
 
 export function AdminSidebar() {
@@ -45,7 +45,7 @@ export function AdminSidebar() {
         className={`
           fixed md:static inset-y-0 left-0 z-40
           w-64 bg-white border-r border-gray-200
-          transform transition-transform duration-200
+          transform transition-transform duration-200 flex flex-col
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `}
       >
@@ -58,50 +58,35 @@ export function AdminSidebar() {
               </span>
             )}
           </div>
-          <p className="text-xs text-gray-500 mt-0.5">Operations System</p>
+          <p className="text-xs text-gray-500 mt-0.5">Operations System (Pune)</p>
         </div>
 
-        <nav className="p-3 space-y-1">
+        <nav className="p-3 space-y-1 flex-1">
           {navigation.map((item) => {
             const isActive = pathname === item.href
-            const isItemDisabled = item.comingSoon && !isDemo
 
             return (
-              <div key={item.name}>
-                {isItemDisabled ? (
-                  <div
-                    className="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-400 rounded-lg cursor-not-allowed"
-                    title="Coming Soon"
-                  >
-                    <span>{item.icon}</span>
-                    <span>{item.name}</span>
-                    <span className="ml-auto text-[10px] bg-gray-100 text-gray-400 px-1.5 py-0.5 rounded-full">
-                      Soon
-                    </span>
-                  </div>
-                ) : (
-                  <Link
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition-colors ${
-                      isActive
-                        ? 'bg-gray-900 text-white font-medium'
-                        : 'text-gray-700 hover:bg-gray-100 font-normal'
-                    }`}
-                  >
-                    <span>{item.icon}</span>
-                    <span>{item.name}</span>
-                    {item.comingSoon && isDemo && (
-                      <span className="ml-auto text-[9px] bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded">
-                        Preview
-                      </span>
-                    )}
-                  </Link>
-                )}
-              </div>
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition-colors ${
+                  isActive
+                    ? 'bg-gray-900 text-white font-medium shadow-sm'
+                    : 'text-gray-700 hover:bg-gray-100 font-normal'
+                }`}
+              >
+                <span>{item.icon}</span>
+                <span>{item.name}</span>
+              </Link>
             )
           })}
         </nav>
+
+        <div className="p-4 border-t border-gray-100 text-[11px] text-gray-400">
+          <p className="font-semibold text-gray-600">Operations Engine</p>
+          <p className="mt-0.5">Phase 2: Business Operations</p>
+        </div>
       </aside>
     </>
   )

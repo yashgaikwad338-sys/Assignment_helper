@@ -40,3 +40,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# workflow controller & agent private state
+.workflow_controller/
+.scratch/
+.aside/
+.agents/
+
+
+# logs & os artifacts
+*.log
+Thumbs.db
+

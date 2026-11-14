@@ -38,14 +38,18 @@ export async function updateSession(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser()
 
-  // If user is not signed in and trying to access admin routes, redirect to login
-  if (!user && request.nextUrl.pathname.startsWith('/admin')) {
+  // Protected route check: admin and writer routes require authentication
+  const isProtectedRoute =
+    request.nextUrl.pathname.startsWith('/admin') ||
+    request.nextUrl.pathname.startsWith('/writer')
+
+  if (!user && isProtectedRoute) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     return NextResponse.redirect(url)
   }
 
-  // If user is signed in and on login page, redirect to admin dashboard
+  // If user is signed in and on login page, redirect to appropriate portal
   if (user && request.nextUrl.pathname === '/login') {
     const url = request.nextUrl.clone()
     url.pathname = '/admin'

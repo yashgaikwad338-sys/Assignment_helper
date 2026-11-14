@@ -73,14 +73,27 @@ export default function LoginPage() {
               <p className="text-xs text-amber-800 mb-3">
                 Preview the complete admin UI with 12 sample orders, 6 writers, and financial metrics without Supabase credentials.
               </p>
-              <button
-                type="button"
-                onClick={handleEnterDemo}
-                className="w-full py-2 px-3 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-md transition-colors flex items-center justify-center gap-1.5 shadow-sm"
-              >
-                <span>⚡</span>
-                <span>Enter Demo Dashboard</span>
-              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={handleEnterDemo}
+                  className="py-2 px-3 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                >
+                  <span>⚡</span>
+                  <span>Manager Demo</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    router.push('/writer')
+                    router.refresh()
+                  }}
+                  className="py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                >
+                  <span>✍️</span>
+                  <span>Writer Demo</span>
+                </button>
+              </div>
             </div>
           )}
 
@@ -131,8 +144,25 @@ export default function LoginPage() {
           </form>
 
           <p className="text-xs text-gray-400 text-center mt-6">
-            Admin access only. Contact your administrator for credentials.
+            Admin & Writer access only.
           </p>
+          <div className="mt-4 pt-4 border-t border-gray-100 flex justify-center gap-4 text-xs text-indigo-600 font-medium">
+            <button
+              type="button"
+              onClick={() => router.push('/track')}
+              className="hover:underline"
+            >
+              ← Track an Order
+            </button>
+            <span className="text-gray-300">•</span>
+            <button
+              type="button"
+              onClick={() => router.push('/')}
+              className="hover:underline"
+            >
+              Public Home
+            </button>
+          </div>
         </div>
       </div>
     </div>

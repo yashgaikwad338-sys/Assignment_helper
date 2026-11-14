@@ -221,10 +221,13 @@ CREATE POLICY writer_order_files_select ON public.order_files
     )
   );
 
--- Writers can upload files (submissions) on their assigned orders
+
+-- Writers can upload only their own submissions
 CREATE POLICY writer_order_files_insert ON public.order_files
   FOR INSERT WITH CHECK (
     public.get_user_role() = 'writer'
+    AND uploaded_by = auth.uid()
+    AND file_type = 'submission'
     AND order_id IN (
       SELECT id FROM public.orders
       WHERE writer_id IN (

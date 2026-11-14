@@ -24,3 +24,28 @@ export const DEMO_ADMIN_PROFILE = {
   updated_at: new Date().toISOString(),
 }
 
+export const DEMO_WRITER_PROFILE = {
+  id: 'demo-writer-uuid-11111111',
+  full_name: 'Amit Sharma (Senior Engineering Writer)',
+  email: 'amit.writer@assignmenthelper.local',
+  phone: '+91 98901 22334',
+  role: 'writer' as const,
+  is_active: true,
+  created_at: new Date().toISOString(),
+  updated_at: new Date().toISOString(),
+}
+
+export const DEMO_WRITER_RECORD = {
+  id: 'w1',
+  profile_id: 'demo-writer-uuid-11111111',
+  display_name: 'Amit (Engg/Math)',
+  phone: '+91 98901 22334',
+  default_rate_per_page: 2500, // ₹25 in paise
+  is_available: true,
+  max_concurrent_orders: 5,
+  subjects: ['Engineering', 'Mathematics', 'Physics', 'Mechanics'],
+  notes: 'Consistently neat handwriting, SPPU format specialist',
+  created_at: new Date().toISOString(),
+  updated_at: new Date().toISOString(),
+}
+
