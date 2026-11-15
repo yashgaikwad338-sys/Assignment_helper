@@ -4,7 +4,6 @@ import {
   validateOrderDeadlines,
   checkAllocationEligibility,
   computeOrderPaymentBreakdown,
-  calculateOrderFinancials,
 } from '@/lib/order-validation'
 import {
   calculateCustomerTotal,
@@ -21,9 +20,9 @@ describe('Workflows A through F: Complete Business Acceptance', () => {
   it('Workflow A: Customer enquiry → admin review → quote → order conversion', () => {
     // 1. Customer submits enquiry
     const enquiry = {
-      name: 'Pooja Deshmukh',
-      phone: '9822998877',
-      college: 'COEP Pune',
+      name: 'Synthetic Student Alpha',
+      phone: '9999900001',
+      college: 'Synthetic University Sample',
       subject: 'Structural Analysis Lab Report',
       estimated_pages: 30,
       requested_deadline: '2026-11-28T18:00:00.000Z',
@@ -104,7 +103,7 @@ describe('Workflows A through F: Complete Business Acceptance', () => {
       writer_rate_per_page: 2500, // ₹25/page
       writer_total: 75000, // ₹750
       customer_total: 150000, // SHOULD BE HIDDEN
-      customer_phone: '9822998877', // SHOULD BE HIDDEN
+      customer_phone: '9999900001', // SHOULD BE HIDDEN
       status: 'allocated' as OrderStatus,
     }
 
@@ -192,6 +191,7 @@ describe('Workflows A through F: Complete Business Acceptance', () => {
       amount: writerTotalPaise,
       status: 'paid',
       paid_at: new Date().toISOString(),
+      created_at: new Date().toISOString(),
     }
 
     // Ledger reconciliation

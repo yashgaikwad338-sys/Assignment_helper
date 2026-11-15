@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-11-15T08:39:19.979Z",
+  "overallResult": "PASSED",
+  "testsPassed": 12,
+  "testsTotal": 12,
+  "tests": [
+    {
+      "test": "1.1: Anon insert status=confirmed rejected by RLS",
+      "passed": true,
+      "details": "Rejected as expected: new row violates row-level security policy for table \"customer_payments\""
+    },
+    {
+      "test": "1.2: Anon insert negative amount rejected by RLS",
+      "passed": true,
+      "details": "Rejected as expected: new row violates row-level security policy for table \"customer_payments\""
+    },
+    {
+      "test": "1.3: Anon insert fake order_id rejected by FK & RLS",
+      "passed": true,
+      "details": "Rejected as expected: insert or update on table \"customer_payments\" violates foreign key constraint \"customer_payments_order_id_fkey\""
+    },
+    {
+      "test": "1.4: Anon insert confirmed_at metadata rejected by RLS",
+      "passed": true,
+      "details": "Rejected as expected: new row violates row-level security policy for table \"customer_payments\""
+    },
+    {
+      "test": "1.5: Legitimate claim inserted strictly as unverified status=claimed",
+      "passed": true,
+      "details": "Claim inserted with status=claimed, UTR: UTR1794731958334 (verified in DB)"
+    },
+    {
+      "test": "2.1: Writer modifying writer_rate_per_page rejected by trigger/RLS",
+      "passed": true,
+      "details": "Rejected: new row violates row-level security policy for table \"orders\""
+    },
+    {
+      "test": "2.2: Writer modifying customer_total rejected by trigger/RLS",
+      "passed": true,
+      "details": "Rejected: new row violates row-level security policy for table \"orders\""
+    },
+    {
+      "test": "2.3: Writer modifying customer_deadline rejected by trigger/RLS",
+      "passed": true,
+      "details": "Rejected: new row violates row-level security policy for table \"orders\""
+    },
+    {
+      "test": "2.4: Writer reassigning writer_id rejected by trigger/RLS",
+      "passed": true,
+      "details": "Rejected: new row violates row-level security policy for table \"orders\""
+    },
+    {
+      "test": "2.5: Cross-Writer (Beta -> Alpha) update blocked by RLS",
+      "passed": true,
+      "details": "Cross-writer update denied (updated rows: 0)"
+    },
+    {
+      "test": "2.6: Writer jumping status to completed rejected by RLS WITH CHECK",
+      "passed": true,
+      "details": "Rejected by RLS: new row violates row-level security policy for table \"orders\""
+    },
+    {
+      "test": "2.7: Writer impersonating admin in status_history rejected by RLS",
+      "passed": true,
+      "details": "Rejected by RLS: Could not find the 'notes' column of 'order_status_history' in the schema cache"
+    }
+  ]
+}

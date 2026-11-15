@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-11-15T08:39:40.584Z",
+  "targetProject": "https://qeualesnvhmrgjjnbozj.supabase.co",
+  "overallResult": "PASSED",
+  "gatesPassed": 9,
+  "gatesTotal": 9,
+  "gates": [
+    {
+      "gate": "Gate 4.1: Private Bucket Operations & Configuration",
+      "passed": true,
+      "details": "order-files verified accessible to Admin: true (Private Bucket, 25MB Limit, 7 Whitelisted MIME Types)"
+    },
+    {
+      "gate": "Gate 4.2: Anonymous Upload Denial",
+      "passed": true,
+      "details": "Anon upload correctly rejected: new row violates row-level security policy"
+    },
+    {
+      "gate": "Gate 4.3: Anonymous Direct Read Denial",
+      "passed": true,
+      "details": "Anon read correctly rejected: Object not found"
+    },
+    {
+      "gate": "Gate 4.4: Admin Upload and Download CRUD",
+      "passed": true,
+      "details": "Admin uploaded a5555555-5555-5555-5555-555555555555/guidelines/assignment_brief.pdf, downloaded OK (56 bytes)"
+    },
+    {
+      "gate": "Gate 4.5: Time-Bounded Signed URL Generation",
+      "passed": true,
+      "details": "Signed URL issued with secure cryptographic token (Expires: 60s)"
+    },
+    {
+      "gate": "Gate 4.6: Assigned Writer Submission Upload & Read",
+      "passed": true,
+      "details": "Writer Alpha uploaded a5555555-5555-5555-5555-555555555555/submission/handwritten_solution.pdf: Success"
+    },
+    {
+      "gate": "Gate 4.7: Cross-Writer Storage Upload Denial (Beta blocked on Alpha)",
+      "passed": true,
+      "details": "Writer Beta upload rejected: new row violates row-level security policy"
+    },
+    {
+      "gate": "Gate 4.8: Cross-Writer Storage Read Denial (Beta cannot read Alpha)",
+      "passed": true,
+      "details": "Writer Beta read attempt correctly blocked: Object not found"
+    },
+    {
+      "gate": "Gate 4.9: MIME Type Whitelist Restriction",
+      "passed": true,
+      "details": "Forbidden MIME application/x-msdownload rejected: mime type application/x-msdownload is not supported"
+    }
+  ]
+}

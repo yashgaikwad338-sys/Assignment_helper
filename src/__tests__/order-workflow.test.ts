@@ -1082,6 +1082,10 @@ describe('AH-INTEGRATION-002: Configurable Advance Percentage & State Enforcemen
   })
 
   describe('allocateOrder with configured 40% advance requirement', () => {
+    beforeEach(() => {
+      vi.resetModules()
+    })
+
     it('blocks allocation when confirmed payment (₹700) is below 40% requirement (₹800 on ₹2,000 order)', async () => {
       const updateMock = vi.fn()
 
@@ -1313,6 +1317,10 @@ describe('AH-INTEGRATION-002: Configurable Advance Percentage & State Enforcemen
   })
 
   describe('updateOrderStatus with configured 40% advance requirement', () => {
+    beforeEach(() => {
+      vi.resetModules()
+    })
+
     it('blocks transition to ready_to_allocate when confirmed payment (₹700) is below 40% advance requirement (₹800 on ₹2,000 order)', async () => {
       const updateMock = vi.fn()
       const insertHistoryMock = vi.fn()
@@ -1527,6 +1535,10 @@ describe('AH-INTEGRATION-002: Configurable Advance Percentage & State Enforcemen
   })
 
   describe('verifyPayment with configured 40% advance requirement', () => {
+    beforeEach(() => {
+      vi.resetModules()
+    })
+
     it('transitions order to ready_to_allocate when payment meets configured 40% threshold', async () => {
       const updateOrderMock = vi.fn().mockReturnValue({
         eq: vi.fn().mockResolvedValue({ error: null }),
@@ -1552,27 +1564,30 @@ describe('AH-INTEGRATION-002: Configurable Advance Percentage & State Enforcemen
             }
             if (table === 'customer_payments') {
               return {
-                select: (cols: string) => {
-                  if (cols.includes('order_id')) {
-                    return {
-                      eq: () => ({
+                select: () => ({
+                  eq: (field: string, val: string) => {
+                    if (field === 'id') {
+                      return {
                         single: vi.fn().mockResolvedValue({
                           data: { id: 'payment-1', order_id: 'order-vp-40', amount: 80000, status: 'claimed' },
                           error: null,
                         }),
-                      }),
+                      }
                     }
-                  }
-                  // confirmed payments list
-                  return {
-                    eq: () => ({
-                      eq: vi.fn().mockResolvedValue({
-                        data: [{ amount: 80000, status: 'confirmed' }], // 80000 paise = 40% of 200000
-                        error: null,
-                      }),
-                    }),
-                  }
-                },
+                    if (field === 'order_id') {
+                      return {
+                        eq: vi.fn().mockResolvedValue({
+                          data: [{ amount: 80000, status: 'confirmed' }], // 80000 paise = 40% of 200000
+                          error: null,
+                        }),
+                      }
+                    }
+                    return {
+                      single: vi.fn().mockResolvedValue({ data: null, error: null }),
+                      eq: vi.fn().mockResolvedValue({ data: [], error: null }),
+                    }
+                  },
+                }),
                 update: () => ({
                   eq: vi.fn().mockResolvedValue({ error: null }),
                 }),

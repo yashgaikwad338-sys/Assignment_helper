@@ -29,7 +29,7 @@ export default function LoginPage() {
 
     try {
       const supabase = createClient()
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data: authData, error } = await supabase.auth.signInWithPassword({
         email,
         password,
       })
@@ -39,8 +39,20 @@ export default function LoginPage() {
         return
       }
 
-      router.push('/admin')
-      router.refresh()
+      if (authData?.user) {
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('role')
+          .eq('id', authData.user.id)
+          .maybeSingle()
+
+        const target = profile?.role === 'writer' ? '/writer' : '/admin'
+        router.push(target)
+        router.refresh()
+      } else {
+        router.push('/admin')
+        router.refresh()
+      }
     } catch {
       setError('An unexpected error occurred')
     } finally {

@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-11-15T08:39:42.913Z",
+  "targetProject": "https://qeualesnvhmrgjjnbozj.supabase.co",
+  "overallResult": "PASSED",
+  "gatesPassed": 8,
+  "gatesTotal": 8,
+  "gates": [
+    {
+      "gate": "Gate 5.1: Valid 256-bit Token Lookup",
+      "passed": true,
+      "details": "Resolved Order: AH-STG-001, Subject: Computer Science Data Structures"
+    },
+    {
+      "gate": "Gate 5.2: Zero PII and Margin Leakage Protection",
+      "passed": true,
+      "details": "Phone Leaked: false, Email Leaked: false, Margin Leaked: false, Writer Total Leaked: false, Masked Name: S***e"
+    },
+    {
+      "gate": "Gate 5.3: Short Token Rejection",
+      "passed": true,
+      "details": "Format validation: Invalid token length: must be exactly 71 characters, Database RPC returned null: true"
+    },
+    {
+      "gate": "Gate 5.4: Malformed Prefix Rejection",
+      "passed": true,
+      "details": "Format validation: Access Denied: Customer tracking strictly requires your 256-bit tracking token, Database RPC returned null: true"
+    },
+    {
+      "gate": "Gate 5.5: Non-canonical (Uppercase) Token Rejection",
+      "passed": true,
+      "details": "Format validation: Invalid token format: must contain 64 lowercase hexadecimal characters, Database RPC returned null: true"
+    },
+    {
+      "gate": "Gate 5.6: Insecure Sequential Order Code Lookup Denial",
+      "passed": true,
+      "details": "Format validation: Invalid token length: must be exactly 71 characters, Database RPC returned null: true"
+    },
+    {
+      "gate": "Gate 5.7: Phone Number Anonymous Lookup Denial",
+      "passed": true,
+      "details": "Format validation: Invalid token length: must be exactly 71 characters, Database RPC returned null: true"
+    },
+    {
+      "gate": "Gate 5.8: Nonexistent 256-bit Token Lookup Rejection",
+      "passed": true,
+      "details": "Valid format, but no matching order in DB -> returned null"
+    }
+  ]
+}

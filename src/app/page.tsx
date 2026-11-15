@@ -44,7 +44,7 @@ export default function HomePage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold mb-6">
             <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            Pune's Trusted Handwritten Assignment Service
+            Pune&apos;s Trusted Handwritten Assignment Service
           </div>
 
           <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight max-w-3xl mx-auto">
@@ -71,7 +71,7 @@ export default function HomePage() {
                 href="/track"
                 className="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors"
               >
-                Track by Order Code or Phone &rarr;
+                Track Assignment Status &rarr;
               </Link>
             </div>
 

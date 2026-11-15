@@ -5,7 +5,7 @@ import { headers } from 'next/headers'
 import { OrderStatus } from '@/lib/types'
 import { ActionResult } from './orders'
 import { getSettings } from './settings'
-import { computeOrderPaymentBreakdown } from '@/lib/order-validation'
+import { computeOrderPaymentBreakdown, validateTrackingTokenFormat } from '@/lib/order-validation'
 
 export interface PublicOrderDetails {
   orderCode: string
@@ -87,8 +87,9 @@ function maskName(name?: string | null): string {
 export async function trackOrderByToken(token: string): Promise<ActionResult<PublicOrderDetails>> {
   try {
     const trimmed = token?.trim()
-    if (!trimmed || !trimmed.startsWith('ah_trk_') || trimmed.length < 24) {
-      return { success: false, error: 'Invalid or malformed tracking link.' }
+    const validation = validateTrackingTokenFormat(trimmed)
+    if (!validation.valid) {
+      return { success: false, error: validation.error || 'Invalid or malformed tracking link.' }
     }
 
     // Source-based rate limiting: attacker cannot guess tokens independently
@@ -103,31 +104,87 @@ export async function trackOrderByToken(token: string): Promise<ActionResult<Pub
     const managerUpiId = settingsRes.data?.managerUpi.upi_id ?? 'manager.assignments@okhdfcbank'
     const managerPayeeName = settingsRes.data?.managerUpi.payee_name ?? 'Assignment Helper Pune'
 
-    const { data: order, error } = await supabase
-      .from('orders')
-      .select(`
-        id,
-        order_code,
-        tracking_token,
-        subject,
-        page_count,
-        customer_total,
-        status,
-        customer_deadline,
-        delivery_method,
-        created_at,
-        customer:customers(name),
-        customer_payments(id, amount, status, transaction_reference, created_at)
-      `)
-      .eq('tracking_token', trimmed)
-      .single()
+    if (process.env.NEXT_PUBLIC_DEMO_MODE === 'true') {
+      const recognizedHex = 'a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0'
+      const recognizedToken = `ah_trk_${recognizedHex}`
+      if (trimmed !== recognizedToken) {
+        return {
+          success: false,
+          error: 'No active order found matching this tracking link. Please check your confirmation message.',
+        }
+      }
 
-    if (error || !order) {
-      return { success: false, error: 'Order not found or tracking link expired.' }
+      return {
+        success: true,
+        data: {
+          orderCode: 'AH-1042',
+          trackingToken: trimmed,
+          subject: 'Thermodynamics Assignment 3 (Staging Preview)',
+          pageCount: 25,
+          customerTotalPaise: 125000,
+          status: 'in_progress',
+          customerDeadline: new Date(Date.now() + 86400000 * 3).toISOString(),
+          deliveryMethod: 'digital_scan_and_hardcopy',
+          createdAt: new Date(Date.now() - 86400000).toISOString(),
+          maskedStudentName: 'R**** P****',
+          advanceRequiredPaise: 62500,
+          confirmedPaymentsPaise: 62500,
+          claimedPaymentsPaise: 0,
+          remainingBalancePaise: 62500,
+          isAdvancePaid: true,
+          isFullyPaid: false,
+          managerUpiId,
+          managerPayeeName,
+          payments: [
+            {
+              id: 'demo-pay-001',
+              amount: 62500,
+              status: 'confirmed',
+              transactionReference: 'UPI/4098****',
+              createdAt: new Date(Date.now() - 86400000).toISOString(),
+            },
+          ],
+        },
+      }
     }
 
-    const payments = (order.customer_payments || []) as any[]
+    let order: any = null
+    const { data: rpcData, error: rpcError } = await supabase.rpc('track_order_by_token', { p_token: trimmed })
+    if (!rpcError && rpcData) {
+      order = rpcData
+    } else {
+      const { data: directOrder, error: directErr } = await supabase
+        .from('orders')
+        .select(`
+          id,
+          order_code,
+          tracking_token,
+          subject,
+          page_count,
+          customer_total,
+          status,
+          customer_deadline,
+          delivery_method,
+          created_at,
+          customer:customers(name),
+          customer_payments(id, amount, status, transaction_reference, created_at)
+        `)
+        .eq('tracking_token', trimmed)
+        .single()
+      if (directErr) {
+        // ignore
+      }
+      order = directOrder
+    }
+
+    if (!order) {
+      return { success: false, error: 'No active order found matching this tracking link. Please check your confirmation message.' }
+    }
+
+    const payments = (order.payments || order.customer_payments || []) as any[]
     const breakdown = computeOrderPaymentBreakdown(order.customer_total, payments, advancePercentage)
+    const customerObj = Array.isArray(order.customer) ? order.customer[0] : order.customer
+    const maskedStudentName = order.masked_student_name || maskName((customerObj as { name?: string | null })?.name)
 
     return {
       success: true,
@@ -141,7 +198,7 @@ export async function trackOrderByToken(token: string): Promise<ActionResult<Pub
         customerDeadline: order.customer_deadline,
         deliveryMethod: order.delivery_method,
         createdAt: order.created_at,
-        maskedStudentName: maskName(order.customer?.name),
+        maskedStudentName,
         advanceRequiredPaise: breakdown.advanceRequiredPaise,
         confirmedPaymentsPaise: breakdown.confirmedPaise,
         claimedPaymentsPaise: breakdown.claimedPaise,
@@ -150,7 +207,7 @@ export async function trackOrderByToken(token: string): Promise<ActionResult<Pub
         isFullyPaid: breakdown.isFullyPaid,
         managerUpiId,
         managerPayeeName,
-        payments: payments.map((p: any) => ({
+        payments: payments.map((p) => ({
           id: p.id,
           amount: p.amount,
           status: p.status,
@@ -159,145 +216,39 @@ export async function trackOrderByToken(token: string): Promise<ActionResult<Pub
         })),
       },
     }
-  } catch (err: any) {
-    return { success: false, error: err.message || 'Failed to retrieve order tracking.' }
+  } catch (_err: unknown) {
+    return { success: false, error: 'Unable to retrieve tracking details at this time. Please try again shortly.' }
   }
 }
 
 export async function trackOrder(
-  query: string,
-  phoneVerification?: string
+  tokenOrQuery: string
 ): Promise<ActionResult<PublicOrderDetails[]>> {
   try {
-    const trimmed = query?.trim()
+    const trimmed = tokenOrQuery?.trim()
     if (!trimmed) {
       return {
         success: false,
-        error: 'Please enter your Order Code (e.g. AH-1001) or 10-digit Phone Number.',
+        error: 'Please enter your secure Tracking Token (e.g. ah_trk_...).',
       }
     }
 
-    // Direct token redirect if token passed as query
-    if (trimmed.startsWith('ah_trk_')) {
-      const res = await trackOrderByToken(trimmed)
-      if (res.success && res.data) {
-        return { success: true, data: [res.data] }
-      }
-      return { success: false, error: res.error }
-    }
-
-    // Source IP rate limiting check
-    const clientIp = await getClientIp()
-    if (!checkRateLimit(clientIp)) {
+    // High-Entropy 256-bit Token Enforcement (Exact 71-char ^ah_trk_[0-9a-f]{64}$)
+    const validation = validateTrackingTokenFormat(trimmed)
+    if (!validation.valid) {
       return {
         success: false,
-        error: 'Too many search requests from your IP. Please wait a minute before trying again.',
+        error: validation.error || 'Invalid or malformed tracking link.',
       }
     }
 
-    const supabase = await createClient()
-    const settingsRes = await getSettings()
-    const advancePercentage = settingsRes.data?.advancePercentage ?? 50
-    const managerUpiId = settingsRes.data?.managerUpi.upi_id ?? 'manager.assignments@okhdfcbank'
-    const managerPayeeName = settingsRes.data?.managerUpi.payee_name ?? 'Assignment Helper Pune'
-
-    const isOrderCode = trimmed.toUpperCase().startsWith('AH-') || /^[A-Z]{2,4}-\d+$/i.test(trimmed)
-
-    let queryBuilder = supabase
-      .from('orders')
-      .select(`
-        id,
-        order_code,
-        tracking_token,
-        subject,
-        page_count,
-        customer_total,
-        status,
-        customer_deadline,
-        delivery_method,
-        created_at,
-        customer:customers(name, phone),
-        customer_payments(id, amount, status, transaction_reference, created_at)
-      `)
-
-    if (isOrderCode) {
-      queryBuilder = queryBuilder.ilike('order_code', trimmed)
-    } else {
-      const cleanPhone = trimmed.replace(/\D/g, '')
-      if (cleanPhone.length < 10) {
-        return {
-          success: false,
-          error: 'Please enter a full 10-digit mobile number or an Order Code (e.g. AH-1001).',
-        }
-      }
-      queryBuilder = queryBuilder.eq('customer.phone', cleanPhone)
+    const res = await trackOrderByToken(trimmed)
+    if (res.success && res.data) {
+      return { success: true, data: [res.data] }
     }
-
-    const { data: rows, error } = await queryBuilder
-
-    if (error) {
-      return { success: false, error: `Search error: ${error.message}` }
-    }
-
-    if (!rows || rows.length === 0) {
-      return {
-        success: false,
-        error: `No active order found matching "${trimmed}". Please check your details.`,
-      }
-    }
-
-    // Secondary phone verification for Order Code lookup
-    if (isOrderCode && phoneVerification?.trim()) {
-      const cleanVerify = phoneVerification.replace(/\D/g, '')
-      const matched = rows.filter((r: any) => {
-        const custPhone = r.customer?.phone?.replace(/\D/g, '') || ''
-        return custPhone.endsWith(cleanVerify) || custPhone === cleanVerify
-      })
-
-      if (matched.length === 0) {
-        return {
-          success: false,
-          error: 'Phone verification mismatch. Please enter the phone number registered with this order.',
-        }
-      }
-    }
-
-    const results: PublicOrderDetails[] = rows.map((r: any) => {
-      const payments = (r.customer_payments || []) as any[]
-      const breakdown = computeOrderPaymentBreakdown(r.customer_total, payments, advancePercentage)
-
-      return {
-        orderCode: r.order_code,
-        trackingToken: r.tracking_token,
-        subject: r.subject,
-        pageCount: r.page_count,
-        customerTotalPaise: r.customer_total,
-        status: r.status as OrderStatus,
-        customerDeadline: r.customer_deadline,
-        deliveryMethod: r.delivery_method,
-        createdAt: r.created_at,
-        maskedStudentName: maskName(r.customer?.name),
-        advanceRequiredPaise: breakdown.advanceRequiredPaise,
-        confirmedPaymentsPaise: breakdown.confirmedPaise,
-        claimedPaymentsPaise: breakdown.claimedPaise,
-        remainingBalancePaise: breakdown.remainingBalancePaise,
-        isAdvancePaid: breakdown.isAdvanceSatisfied,
-        isFullyPaid: breakdown.isFullyPaid,
-        managerUpiId,
-        managerPayeeName,
-        payments: payments.map((p: any) => ({
-          id: p.id,
-          amount: p.amount,
-          status: p.status,
-          transactionReference: p.transaction_reference ? `${p.transaction_reference.slice(0, 4)}****` : null,
-          createdAt: p.created_at,
-        })),
-      }
-    })
-
-    return { success: true, data: results }
-  } catch (err: any) {
-    return { success: false, error: err.message || 'Failed to search order.' }
+    return { success: false, error: res.error || 'No active order found matching this tracking link.' }
+  } catch (_err: unknown) {
+    return { success: false, error: 'Unable to retrieve tracking details at this time. Please try again shortly.' }
   }
 }
 
@@ -378,7 +329,8 @@ export async function submitCustomerPaymentClaim(input: {
     // Phone verification if provided
     if (phoneLast4?.trim()) {
       const cleanLast4 = phoneLast4.replace(/\D/g, '')
-      const registeredPhone = (order.customer as any)?.phone?.replace(/\D/g, '') || ''
+      const customerObj = Array.isArray(order.customer) ? order.customer[0] : order.customer
+      const registeredPhone = (customerObj as { phone?: string | null })?.phone?.replace(/\D/g, '') || ''
       if (cleanLast4.length >= 4 && !registeredPhone.endsWith(cleanLast4)) {
         return {
           success: false,
@@ -406,7 +358,8 @@ export async function submitCustomerPaymentClaim(input: {
     }
 
     return { success: true, data: { paymentId: payment.id } }
-  } catch (err: any) {
-    return { success: false, error: err.message || 'Error recording payment claim.' }
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Error recording payment claim.'
+    return { success: false, error: message }
   }
 }

@@ -116,7 +116,7 @@ export function checkAllocationEligibility(
     if (orderStatus === 'awaiting_advance') {
       return {
         canAllocate: false,
-        reason: `Allocation blocked: Order is in "Awaiting Advance" status. The stipulated ${advancePercentage}% advance payment of ₹${requiredRs} must be confirmed before writer allocation (Confirmed: ₹${confirmedRs}, Pending: ₹${pendingRs}).`,
+        reason: `Advance payment not satisfied. Allocation blocked: Order is in "Awaiting Advance" status. The stipulated ${advancePercentage}% advance payment of ₹${requiredRs} must be confirmed before writer allocation (Confirmed: ₹${confirmedRs}, Pending: ₹${pendingRs}).`,
         requiredAdvancePaise,
         confirmedPaymentsPaise,
         pendingAdvancePaise,
@@ -125,7 +125,7 @@ export function checkAllocationEligibility(
 
     return {
       canAllocate: false,
-      reason: `Allocation blocked: Order is in "${orderStatus}" status, but confirmed advance payment (₹${confirmedRs}) does not meet the required ${advancePercentage}% advance of ₹${requiredRs} (Pending: ₹${pendingRs}).`,
+      reason: `Advance payment not satisfied. Allocation blocked: Order is in "${orderStatus}" status, but confirmed advance payment (₹${confirmedRs}) does not meet the required ${advancePercentage}% advance of ₹${requiredRs} (Pending: ₹${pendingRs}).`,
       requiredAdvancePaise,
       confirmedPaymentsPaise,
       pendingAdvancePaise,
@@ -151,21 +151,65 @@ export interface OrderPaymentBreakdown {
   suggestedPaymentPaise: number
   isAdvanceConfirmed: boolean
   isFullyPaid: boolean
+
+  // Compatibility aliases
+  advanceRequiredPaise: number
+  confirmedPaise: number
+  claimedPaise: number
+  remainingBalancePaise: number
+  isAdvanceSatisfied: boolean
 }
 
 export function computeOrderPaymentBreakdown(
   customerTotalPaise: number,
   payments?: { amount: number; status: string }[] | null,
-  advancePercentage = 50,
+  advancePercentage?: number,
+  orderStatus?: string
+): OrderPaymentBreakdown
+export function computeOrderPaymentBreakdown(
+  customerTotalPaise: number,
+  confirmedPaise: number,
+  claimedPaise?: number,
+  advancePercentage?: number,
+  orderStatus?: string
+): OrderPaymentBreakdown
+export function computeOrderPaymentBreakdown(
+  customerTotalPaise: number,
+  paymentsOrConfirmed?: { amount: number; status: string }[] | number | null,
+  advanceOrClaimed?: number,
+  orderStatusOrAdvancePct?: string | number,
   orderStatus?: string
 ): OrderPaymentBreakdown {
-  const confirmedPaidPaise = (payments || [])
-    .filter((p) => p.status === 'confirmed')
-    .reduce((sum, p) => sum + (p.amount || 0), 0)
+  let confirmedPaidPaise = 0
+  let claimedPendingPaise = 0
+  let advancePercentage = 50
+  let status = orderStatus
 
-  const claimedPendingPaise = (payments || [])
-    .filter((p) => p.status === 'claimed')
-    .reduce((sum, p) => sum + (p.amount || 0), 0)
+  if (typeof paymentsOrConfirmed === 'number') {
+    // Signature: (customerTotalPaise, confirmedPaise, claimedPaise?, advancePercentage?, orderStatus?)
+    confirmedPaidPaise = paymentsOrConfirmed || 0
+    claimedPendingPaise = typeof advanceOrClaimed === 'number' ? advanceOrClaimed : 0
+    if (typeof orderStatusOrAdvancePct === 'number') {
+      advancePercentage = orderStatusOrAdvancePct
+    }
+  } else {
+    // Signature: (customerTotalPaise, payments?, advancePercentage?, orderStatus?)
+    const payments = paymentsOrConfirmed || []
+    confirmedPaidPaise = payments
+      .filter((p) => p.status === 'confirmed')
+      .reduce((sum, p) => sum + (p.amount || 0), 0)
+
+    claimedPendingPaise = payments
+      .filter((p) => p.status === 'claimed')
+      .reduce((sum, p) => sum + (p.amount || 0), 0)
+
+    if (typeof advanceOrClaimed === 'number') {
+      advancePercentage = advanceOrClaimed
+    }
+    if (typeof orderStatusOrAdvancePct === 'string') {
+      status = orderStatusOrAdvancePct
+    }
+  }
 
   const requiredAdvancePaise = Math.round((customerTotalPaise * advancePercentage) / 100)
   const outstandingAdvancePaise = Math.max(0, requiredAdvancePaise - confirmedPaidPaise)
@@ -176,7 +220,7 @@ export function computeOrderPaymentBreakdown(
   // If order is awaiting advance and advance has an outstanding balance, suggest the remaining advance
   // Otherwise, suggest the remaining total balance
   let suggestedPaymentPaise = 0
-  if (orderStatus === 'awaiting_advance' && outstandingAdvancePaise > 0) {
+  if (status === 'awaiting_advance' && outstandingAdvancePaise > 0) {
     suggestedPaymentPaise = outstandingAdvancePaise
   } else {
     suggestedPaymentPaise = outstandingBalancePaise
@@ -193,6 +237,13 @@ export function computeOrderPaymentBreakdown(
     suggestedPaymentPaise,
     isAdvanceConfirmed,
     isFullyPaid,
+
+    // Aliases
+    advanceRequiredPaise: requiredAdvancePaise,
+    confirmedPaise: confirmedPaidPaise,
+    claimedPaise: claimedPendingPaise,
+    remainingBalancePaise: outstandingBalancePaise,
+    isAdvanceSatisfied: isAdvanceConfirmed,
   }
 }
 
@@ -261,4 +312,33 @@ export async function getConfiguredAdvancePercentage(supabase: any): Promise<Con
   }
 }
 
+// Strict 256-bit CSPRNG Tracking Token Pattern: 'ah_trk_' + 64 lowercase hex characters = 71 chars exactly
+export const TRACKING_TOKEN_REGEX = /^ah_trk_[0-9a-f]{64}$/
+
+export function validateTrackingTokenFormat(token?: string | null): { valid: boolean; error?: string } {
+  if (!token || typeof token !== 'string') {
+    return { valid: false, error: 'Tracking token is required.' }
+  }
+  const trimmed = token.trim()
+  if (!trimmed.startsWith('ah_trk_')) {
+    return {
+      valid: false,
+      error:
+        'Access Denied: Customer tracking strictly requires your 256-bit tracking token (starts with "ah_trk_"). Sequential order codes or phone numbers alone cannot access tracking records.',
+    }
+  }
+  if (trimmed.length !== 71) {
+    return {
+      valid: false,
+      error: `Invalid token length: expected exactly 71 characters (ah_trk_ + 64 hex characters), received ${trimmed.length}.`,
+    }
+  }
+  if (!TRACKING_TOKEN_REGEX.test(trimmed)) {
+    return {
+      valid: false,
+      error: 'Invalid token format: token must contain exactly 64 lowercase hexadecimal characters after "ah_trk_".',
+    }
+  }
+  return { valid: true }
+}
 

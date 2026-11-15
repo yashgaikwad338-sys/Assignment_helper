@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-11-15T08:41:00.589Z",
+  "targetProject": "https://qeualesnvhmrgjjnbozj.supabase.co",
+  "overallResult": "PASSED",
+  "testsPassed": 12,
+  "testsTotal": 12,
+  "gates": [
+    {
+      "gate": "Gate 2.1: Anonymous Denial on Private Tables",
+      "passed": true,
+      "evidence": "Orders: 0, Profiles: 0, Settings: 0, Writers: 0, Payouts: 0"
+    },
+    {
+      "gate": "Gate 2.2: Admin Authentication",
+      "passed": true,
+      "evidence": "Admin UID: 09453ea0-a2a7-4f82-90d4-8fb764d88703, Access Token issued: true"
+    },
+    {
+      "gate": "Gate 2.3: Admin Full RLS CRUD Read Scope",
+      "passed": true,
+      "evidence": "Visible Profiles: 6 / 3, Writers: 4 / 2, Settings: 2 / 2"
+    },
+    {
+      "gate": "Gate 2.4: Writer Alpha Authentication",
+      "passed": true,
+      "evidence": "Writer Alpha UID: b9604915-eb27-4704-ad75-a5d2d620294e"
+    },
+    {
+      "gate": "Gate 2.5: Writer Alpha Self-Scope & Settings Lockdown",
+      "passed": true,
+      "evidence": "Visible Profiles: 1 (own: writer_a@assignmenthelper.org), Writers: 1 (Writer Alpha (Pune)), Settings: 0 (denied)"
+    },
+    {
+      "gate": "Gate 2.6: Writer Beta Authentication",
+      "passed": true,
+      "evidence": "Writer Beta UID: e610ebb2-63e8-4593-9426-d85cb946f2c5"
+    },
+    {
+      "gate": "Gate 2.7: Writer Beta Self-Scope & Settings Lockdown",
+      "passed": true,
+      "evidence": "Visible Profiles: 1 (writer_b@assignmenthelper.org), Writers: 1 (Writer Beta (Pune)), Settings: 0 (denied)"
+    },
+    {
+      "gate": "Gate 2.8: Admin Synthetic Orders Seeding",
+      "passed": true,
+      "evidence": "Order AH-STG-001 (Alpha): Active, Order AH-STG-002 (Beta): Active"
+    },
+    {
+      "gate": "Gate 2.9: Cross-Writer Isolation (Alpha cannot view Beta orders)",
+      "passed": true,
+      "evidence": "Writer Alpha visible orders: [AH-2001-2966, AH-2001-4342, AH-2001-1750, AH-STOR-001, AH-2001-3545, AH-STG-001] (Zero Beta orders visible: true)"
+    },
+    {
+      "gate": "Gate 2.10: Cross-Writer Isolation (Beta cannot view Alpha orders)",
+      "passed": true,
+      "evidence": "Writer Beta visible orders: [AH-STG-002] (Zero Alpha orders visible: true)"
+    },
+    {
+      "gate": "Gate 2.11: Cross-Writer Mutation Denial (Alpha cannot mutate Beta)",
+      "passed": true,
+      "evidence": "Affected rows on cross-order update: 0"
+    },
+    {
+      "gate": "Gate 2.12: Sign-out Session Invalidation",
+      "passed": true,
+      "evidence": "Post-signout visible orders: 0"
+    }
+  ]
+}

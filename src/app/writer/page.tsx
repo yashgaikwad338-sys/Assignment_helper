@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useTransition } from 'react'
+import { useEffect, useState, useTransition, useCallback } from 'react'
 import Link from 'next/link'
 import {
   getWriterPortalData,
@@ -8,7 +8,6 @@ import {
   submitOrderDraft,
   toggleWriterAvailability,
   WriterPortalData,
-  WriterOrder,
 } from '@/app/actions/writer-portal'
 import { formatPaise } from '@/lib/currency'
 import { OrderStatus } from '@/lib/types'
@@ -23,8 +22,13 @@ export default function WriterPortalPage() {
   const [submittingOrderId, setSubmittingOrderId] = useState<string | null>(null)
   const [submissionNotes, setSubmissionNotes] = useState('')
   const [isPending, startTransition] = useTransition()
+  const [now, setNow] = useState<number>(0)
 
-  async function loadData() {
+  useEffect(() => {
+    setNow(Date.now())
+  }, [])
+
+  const loadData = useCallback(async () => {
     try {
       const res = await getWriterPortalData()
       if (res.success && res.data) {
@@ -32,16 +36,17 @@ export default function WriterPortalPage() {
       } else {
         setError(res.error || 'Failed to load writer portal')
       }
-    } catch (err: any) {
-      setError(err.message || 'An error occurred')
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'An error occurred'
+      setError(message)
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
   useEffect(() => {
     loadData()
-  }, [])
+  }, [loadData])
 
   function handleStartWriting(orderId: string) {
     startTransition(async () => {
@@ -232,8 +237,9 @@ export default function WriterPortalPage() {
             ) : (
               assignedOrders.map((order) => {
                 const isUrgent =
+                  now > 0 &&
                   order.internal_deadline &&
-                  new Date(order.internal_deadline).getTime() - Date.now() < 24 * 3600 * 1000
+                  new Date(order.internal_deadline).getTime() - now < 24 * 3600 * 1000
 
                 return (
                   <div

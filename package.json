@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
+    "dev:staging": "node scripts/start-staging.js",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",

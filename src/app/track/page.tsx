@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useState, useEffect, useTransition } from 'react'
 import Link from 'next/link'
 import { trackOrder, submitCustomerPaymentClaim, PublicOrderDetails } from '@/app/actions/tracking'
 import { formatPaise, rupeesToPaise } from '@/lib/currency'
@@ -76,6 +76,31 @@ export default function TrackOrderPage() {
   const [claimError, setClaimError] = useState<string | null>(null)
   const [isClaiming, startClaimTransition] = useTransition()
   const [copiedUpi, setCopiedUpi] = useState(false)
+
+  // Auto-fetch if token query param provided
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search)
+      const token = params.get('token')
+      if (token && token.trim().startsWith('ah_trk_')) {
+        setQuery(token.trim())
+        startTransition(async () => {
+          const res = await trackOrder(token.trim())
+          if (res.success && res.data && res.data.length > 0) {
+            setOrders(res.data)
+            setSelectedOrder(res.data[0])
+            const defaultClaim =
+              res.data[0].remainingBalancePaise > 0
+                ? res.data[0].remainingBalancePaise / 100
+                : (res.data[0].customerTotalPaise * 0.5) / 100
+            setClaimAmountRs(Math.round(defaultClaim))
+          } else {
+            setError(res.error || 'No matching orders found.')
+          }
+        })
+      }
+    }
+  }, [])
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
@@ -170,7 +195,7 @@ export default function TrackOrderPage() {
             Track Your Handwritten Assignment
           </h1>
           <p className="mt-3 text-base text-slate-600">
-            Enter your <strong>Order Code</strong> (e.g., <code className="bg-slate-200 px-1.5 py-0.5 rounded text-indigo-900">AH-1001</code>) or your <strong>10-digit Phone Number</strong> to check status, deadlines, and payment details.
+            Enter your secure <strong>256-bit Tracking Link or Token</strong> (starts with <code className="bg-slate-200 px-1.5 py-0.5 rounded text-indigo-900">ah_trk_...</code>) provided in your order confirmation to check real-time progress, page allocation, deadlines, and payment details.
           </p>
 
           <form onSubmit={handleSearch} className="mt-6 flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
@@ -178,7 +203,7 @@ export default function TrackOrderPage() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="e.g. AH-1001 or 9822012345"
+              placeholder="e.g. ah_trk_a1b2c3d4..."
               className="flex-1 px-4 py-3 border border-slate-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none text-base"
               disabled={isPending}
             />

@@ -51,8 +51,14 @@ export async function updateSession(request: NextRequest) {
 
   // If user is signed in and on login page, redirect to appropriate portal
   if (user && request.nextUrl.pathname === '/login') {
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', user.id)
+      .maybeSingle()
+
     const url = request.nextUrl.clone()
-    url.pathname = '/admin'
+    url.pathname = profile?.role === 'writer' ? '/writer' : '/admin'
     return NextResponse.redirect(url)
   }
 
