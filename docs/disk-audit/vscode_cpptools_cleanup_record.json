@@ -1,0 +1,23 @@
+{
+  "target": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Microsoft\\vscode-cpptools\\ipch",
+  "timestamp_utc": "2026-11-14T19:12:14.868863+00:00",
+  "total_size_before_bytes": 5328405368,
+  "total_size_before_gb": 4.962,
+  "total_files_before": 222,
+  "deleted_files_count": 222,
+  "deleted_dirs_count": 111,
+  "reclaimed_bytes": 5328405368,
+  "reclaimed_gb": 4.962,
+  "c_free_before_bytes": 5934415872,
+  "c_free_before_gb": 5.527,
+  "c_free_after_bytes": 11262189568,
+  "c_free_after_gb": 10.489,
+  "c_net_gain_gb": 4.962,
+  "ipch_dir_exists": true,
+  "ipch_remaining_items_count": 0,
+  "parent_vscode_cpptools_exists": true,
+  "skipped_files_count": 0,
+  "skipped_files": [],
+  "errors_count": 0,
+  "errors": []
+}

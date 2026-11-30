@@ -1,10 +1,22 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useState, useTransition, useRef } from 'react'
 import Link from 'next/link'
-import { createEnquiry } from '@/app/actions/orders'
+import { createEnquiry, uploadEnquiryFile } from '@/app/actions/orders'
+import { EnquiryAttachment } from '@/lib/types'
+
+interface PendingFile {
+  id: string
+  file: File
+  name: string
+  size: number
+  status: 'pending' | 'uploading' | 'uploaded' | 'error'
+  error?: string
+  attachment?: EnquiryAttachment
+}
 
 export default function EnquiryPage() {
+  const [enquiryId] = useState(() => (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : 'enq-' + Math.random().toString(36).slice(2)))
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
@@ -13,12 +25,81 @@ export default function EnquiryPage() {
   const [deadline, setDeadline] = useState('')
   const [description, setDescription] = useState('')
 
+  const [files, setFiles] = useState<PendingFile[]>([])
+  const [isDragging, setIsDragging] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
-  const [successData, setSuccessData] = useState<{ id: string; subject: string } | null>(null)
+  const [successData, setSuccessData] = useState<{ id: string; subject: string; attachmentsCount: number } | null>(null)
 
   // Estimated price calculation (standard ₹45/page estimate for preview)
   const estimatedCost = typeof pages === 'number' && pages > 0 ? pages * 45 : null
+
+  const handleFilesSelected = (newFiles: FileList | File[]) => {
+    setError(null)
+    const fileArray = Array.from(newFiles)
+    if (fileArray.length === 0) return
+
+    const prepared: PendingFile[] = fileArray.map((f) => ({
+      id: Math.random().toString(36).slice(2),
+      file: f,
+      name: f.name,
+      size: f.size,
+      status: 'pending',
+    }))
+
+    setFiles((prev) => [...prev, ...prepared])
+
+    // Immediately start uploading each file
+    prepared.forEach((pf) => {
+      uploadSingleFile(pf)
+    })
+  }
+
+  const uploadSingleFile = async (pf: PendingFile) => {
+    // Client-side quick check
+    const extMatch = pf.name.match(/\.([a-zA-Z0-9]+)$/)
+    const ext = extMatch ? `.${extMatch[1].toLowerCase()}` : ''
+    const allowed = ['.pdf', '.doc', '.docx', '.jpg', '.jpeg', '.png']
+    if (!allowed.includes(ext)) {
+      setFiles((prev) =>
+        prev.map((f) => (f.id === pf.id ? { ...f, status: 'error', error: `Unsupported format (${ext}). Allowed: PDF, DOC, DOCX, JPG, PNG` } : f))
+      )
+      return
+    }
+
+    if (pf.size > 25 * 1024 * 1024) {
+      setFiles((prev) =>
+        prev.map((f) => (f.id === pf.id ? { ...f, status: 'error', error: 'File size exceeds 25 MB limit.' } : f))
+      )
+      return
+    }
+
+    setFiles((prev) =>
+      prev.map((f) => (f.id === pf.id ? { ...f, status: 'uploading' } : f))
+    )
+
+    const formData = new FormData()
+    formData.append('file', pf.file)
+    formData.append('enquiryId', enquiryId)
+
+    const res = await uploadEnquiryFile(formData)
+
+    if (res.success && res.data) {
+      setFiles((prev) =>
+        prev.map((f) => (f.id === pf.id ? { ...f, status: 'uploaded', attachment: res.data } : f))
+      )
+    } else {
+      setFiles((prev) =>
+        prev.map((f) => (f.id === pf.id ? { ...f, status: 'error', error: res.error || 'Upload failed' } : f))
+      )
+    }
+  }
+
+  const handleRemoveFile = (fileId: string) => {
+    setFiles((prev) => prev.filter((f) => f.id !== fileId))
+  }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -40,9 +121,22 @@ export default function EnquiryPage() {
       return
     }
 
+    // Check if any file is still uploading
+    const stillUploading = files.some((f) => f.status === 'uploading' || f.status === 'pending')
+    if (stillUploading) {
+      setError('Please wait for files to finish uploading before submitting.')
+      return
+    }
+
+    // Filter successfully uploaded attachments
+    const validAttachments = files
+      .filter((f) => f.status === 'uploaded' && f.attachment)
+      .map((f) => f.attachment!)
+
     startTransition(async () => {
       try {
         const res = await createEnquiry({
+          enquiryId,
           customerName: name.trim(),
           customerPhone: cleanPhone,
           customerEmail: email.trim() || undefined,
@@ -50,6 +144,7 @@ export default function EnquiryPage() {
           estimatedPages: typeof pages === 'number' && pages > 0 ? pages : undefined,
           requestedDeadline: deadline ? new Date(deadline).toISOString() : undefined,
           description: description.trim() || undefined,
+          attachments: validAttachments,
         })
 
         if (!res.success) {
@@ -58,8 +153,9 @@ export default function EnquiryPage() {
         }
 
         setSuccessData({
-          id: (res.data as any)?.id || 'Submitted',
+          id: (res.data as any)?.id || enquiryId,
           subject: subject.trim(),
+          attachmentsCount: validAttachments.length,
         })
       } catch (err: any) {
         setError(err.message || 'An unexpected error occurred.')
@@ -109,6 +205,12 @@ export default function EnquiryPage() {
             </p>
 
             <div className="mt-6 p-4 bg-slate-50 border border-slate-200 rounded-xl text-left text-xs text-slate-600 space-y-2">
+              {successData.id && successData.id !== 'Submitted' && (
+                <div className="flex justify-between">
+                  <span className="text-slate-400">Enquiry Ref ID:</span>
+                  <span className="font-mono font-medium text-slate-800">{successData.id}</span>
+                </div>
+              )}
               <div className="flex justify-between">
                 <span className="text-slate-400">Phone Number:</span>
                 <span className="font-medium text-slate-700">{phone}</span>
@@ -119,6 +221,10 @@ export default function EnquiryPage() {
                   <span className="font-semibold text-emerald-600">~ ₹{estimatedCost.toLocaleString('en-IN')}</span>
                 </div>
               )}
+              <div className="flex justify-between">
+                <span className="text-slate-400">Files Attached:</span>
+                <span className="font-medium text-indigo-600 font-semibold">{successData.attachmentsCount} file(s) uploaded</span>
+              </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">Next Step:</span>
                 <span className="font-medium text-slate-700">Manager quote via WhatsApp in 30 mins</span>
@@ -142,6 +248,7 @@ export default function EnquiryPage() {
                   setPages('')
                   setDeadline('')
                   setDescription('')
+                  setFiles([])
                 }}
                 className="py-2.5 px-5 border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-xl text-sm font-medium transition-colors"
               >
@@ -157,7 +264,7 @@ export default function EnquiryPage() {
               </div>
               <h1 className="text-2xl font-black text-slate-900">Request Assignment Quote</h1>
               <p className="text-xs text-slate-500 mt-1">
-                Fill in your details below. Our Pune operations team will review requirements and send your final quote.
+                Fill in your details below and attach your question paper or guideline scans. Our Pune operations team will review requirements and send your final quote.
               </p>
             </div>
 
@@ -281,10 +388,106 @@ export default function EnquiryPage() {
                 />
               </div>
 
+              {/* Secure Customer File Attachments Section */}
+              <div className="pt-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                  Attach Assignment Briefs / Question Papers / References
+                </label>
+
+                {/* Dropzone */}
+                <div
+                  onDragOver={(e) => {
+                    e.preventDefault()
+                    setIsDragging(true)
+                  }}
+                  onDragLeave={() => setIsDragging(false)}
+                  onDrop={(e) => {
+                    e.preventDefault()
+                    setIsDragging(false)
+                    if (e.dataTransfer.files) {
+                      handleFilesSelected(e.dataTransfer.files)
+                    }
+                  }}
+                  onClick={() => fileInputRef.current?.click()}
+                  className={`border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition-colors ${
+                    isDragging
+                      ? 'border-indigo-500 bg-indigo-50/50'
+                      : 'border-slate-200 hover:border-indigo-300 bg-slate-50/50 hover:bg-slate-50'
+                  }`}
+                >
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    multiple
+                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                    onChange={(e) => {
+                      if (e.target.files) {
+                        handleFilesSelected(e.target.files)
+                        e.target.value = ''
+                      }
+                    }}
+                    className="hidden"
+                  />
+                  <div className="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-2 text-lg">
+                    📁
+                  </div>
+                  <p className="text-xs font-semibold text-slate-700">
+                    Click to browse or drag and drop your files here
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    PDF, DOCX, DOC, JPG, PNG (Max 25 MB per file)
+                  </p>
+                </div>
+
+                {/* File list */}
+                {files.length > 0 && (
+                  <div className="mt-3 space-y-2">
+                    {files.map((f) => (
+                      <div
+                        key={f.id}
+                        className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 bg-white text-xs"
+                      >
+                        <div className="flex items-center gap-2 truncate pr-2">
+                          <span className="text-base">
+                            {f.name.endsWith('.pdf') ? '📄' : f.name.match(/\.(jpg|jpeg|png)$/i) ? '🖼️' : '📝'}
+                          </span>
+                          <div className="truncate">
+                            <p className="font-medium text-slate-800 truncate">{f.name}</p>
+                            <p className="text-[10px] text-slate-400">
+                              {(f.size / 1024).toFixed(1)} KB
+                              {f.status === 'uploading' && ' • Uploading...'}
+                              {f.status === 'uploaded' && ' • ✓ Ready'}
+                              {f.status === 'error' && ` • ⚠️ ${f.error}`}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          {f.status === 'uploading' && (
+                            <span className="w-3.5 h-3.5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+                          )}
+                          {f.status === 'uploaded' && (
+                            <span className="text-emerald-600 font-bold">✓</span>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveFile(f.id)}
+                            className="text-slate-400 hover:text-rose-600 font-bold px-1.5 py-0.5 rounded transition-colors"
+                            title="Remove file"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               <div className="pt-2">
                 <button
                   type="submit"
-                  disabled={isPending}
+                  disabled={isPending || files.some((f) => f.status === 'uploading')}
                   className="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2"
                 >
                   {isPending ? (

@@ -1,0 +1,3554 @@
+{
+  "metadata": {
+    "generated_at": "2026-11-14T18:55:00.370498+00:00",
+    "scope": [
+      "C:\\Users\\shubhra jadhav\\Downloads",
+      "C:\\Users\\shubhra jadhav\\AppData"
+    ],
+    "time_window_recent_days": 30,
+    "status": "Strictly Read-Only Complete"
+  },
+  "totals": {
+    "downloads": {
+      "size": 112599979563,
+      "size_formatted": "104.87 GB",
+      "files": 131050,
+      "recent_30d_size": 11667550248,
+      "recent_30d_size_formatted": "10.87 GB"
+    },
+    "appdata": {
+      "Local": {
+        "size": 55030150886,
+        "size_formatted": "51.25 GB",
+        "files": 337644
+      },
+      "LocalLow": {
+        "size": 532313638,
+        "size_formatted": "507.65 MB",
+        "files": 1743
+      },
+      "Roaming": {
+        "size": 5599818576,
+        "size_formatted": "5.22 GB",
+        "files": 52711
+      },
+      "Total_AppData": {
+        "size": 61162283100,
+        "size_formatted": "56.96 GB",
+        "files": 392098
+      }
+    },
+    "combined_investigated_size": 173762262663,
+    "combined_investigated_formatted": "161.83 GB"
+  },
+  "downloads_breakdown": {
+    "categories": {
+      "Images & Screenshots": {
+        "size": 745131837,
+        "count": 564,
+        "recent_size": 69391661,
+        "recent_count": 323,
+        "size_formatted": "710.61 MB",
+        "recent_size_formatted": "66.18 MB"
+      },
+      "Other": {
+        "size": 12399662987,
+        "count": 43915,
+        "recent_size": 4238751946,
+        "recent_count": 43844,
+        "size_formatted": "11.55 GB",
+        "recent_size_formatted": "3.95 GB"
+      },
+      "Video & Audio Media": {
+        "size": 27667762591,
+        "count": 233,
+        "recent_size": 4196180615,
+        "recent_count": 121,
+        "size_formatted": "25.77 GB",
+        "recent_size_formatted": "3.91 GB"
+      },
+      "Archives & ZIP Projects": {
+        "size": 66759365729,
+        "count": 347,
+        "recent_size": 779576978,
+        "recent_count": 290,
+        "size_formatted": "62.17 GB",
+        "recent_size_formatted": "743.46 MB"
+      },
+      "Documents & PDFs": {
+        "size": 375161364,
+        "count": 5880,
+        "recent_size": 117468461,
+        "recent_count": 5668,
+        "size_formatted": "357.78 MB",
+        "recent_size_formatted": "112.03 MB"
+      },
+      "Installers & Executables": {
+        "size": 3773564887,
+        "count": 202,
+        "recent_size": 1388038024,
+        "recent_count": 154,
+        "size_formatted": "3.51 GB",
+        "recent_size_formatted": "1.29 GB"
+      },
+      "Dev Files & Wheels": {
+        "size": 879330168,
+        "count": 79909,
+        "recent_size": 878142563,
+        "recent_count": 79884,
+        "size_formatted": "838.59 MB",
+        "recent_size_formatted": "837.46 MB"
+      }
+    },
+    "subfolders": {
+      "1": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\1",
+        "total_size": 2613625,
+        "total_size_formatted": "2.49 MB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "1a": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\1a",
+        "total_size": 1666413,
+        "total_size_formatted": "1.59 MB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "2b": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\2b",
+        "total_size": 92720,
+        "total_size_formatted": "90.55 KB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "2nd The Echo of Silence PVG-COET Pune": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\2nd The Echo of Silence PVG-COET Pune",
+        "total_size": 0,
+        "total_size_formatted": "0.00 B",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "3a": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\3a",
+        "total_size": 24609,
+        "total_size_formatted": "24.03 KB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "3b": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\3b",
+        "total_size": 12716,
+        "total_size_formatted": "12.42 KB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "4a": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\4a",
+        "total_size": 49759,
+        "total_size_formatted": "48.59 KB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "4b": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\4b",
+        "total_size": 6859,
+        "total_size_formatted": "6.70 KB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "Age.of.Empires.II.Definitive.Edition-CODEX": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\Age.of.Empires.II.Definitive.Edition-CODEX",
+        "total_size": 38872487552,
+        "total_size_formatted": "36.20 GB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "compressed": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\compressed",
+        "total_size": 4862000,
+        "total_size_formatted": "4.64 MB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "CP210x_Windows_Drivers": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\CP210x_Windows_Drivers",
+        "total_size": 8836746,
+        "total_size_formatted": "8.43 MB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "day-10-20260920T023945Z-1-001": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-10-20260920T023945Z-1-001",
+        "total_size": 926290054,
+        "total_size_formatted": "883.38 MB",
+        "recent_30d_size": 926290054,
+        "recent_30d_size_formatted": "883.38 MB"
+      },
+      "day-11-20260920T170010Z-1-001": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-11-20260920T170010Z-1-001",
+        "total_size": 542088575,
+        "total_size_formatted": "516.98 MB",
+        "recent_30d_size": 542088575,
+        "recent_30d_size_formatted": "516.98 MB"
+      },
+      "day-21-20260920T180014Z-1-001": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-21-20260920T180014Z-1-001",
+        "total_size": 496968600,
+        "total_size_formatted": "473.95 MB",
+        "recent_30d_size": 496968600,
+        "recent_30d_size_formatted": "473.95 MB"
+      },
+      "day-22-20260920T185942Z-1-001": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-22-20260920T185942Z-1-001",
+        "total_size": 735599276,
+        "total_size_formatted": "701.52 MB",
+        "recent_30d_size": 735599276,
+        "recent_30d_size_formatted": "701.52 MB"
+      },
+      "day-23-20260920T185943Z-1-001": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-23-20260920T185943Z-1-001",
+        "total_size": 1441992740,
+        "total_size_formatted": "1.34 GB",
+        "recent_30d_size": 1441992740,
+        "recent_30d_size_formatted": "1.34 GB"
+      },
+      "day-9-20260920T165956Z-1-001": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-9-20260920T165956Z-1-001",
+        "total_size": 546826262,
+        "total_size_formatted": "521.49 MB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "DealWise-phase2": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2",
+        "total_size": 54579606,
+        "total_size_formatted": "52.05 MB",
+        "recent_30d_size": 54579606,
+        "recent_30d_size_formatted": "52.05 MB"
+      },
+      "DeciGuard_Literature_Survey": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\DeciGuard_Literature_Survey",
+        "total_size": 38875,
+        "total_size_formatted": "37.96 KB",
+        "recent_30d_size": 38875,
+        "recent_30d_size_formatted": "37.96 KB"
+      },
+      "files1": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\files1",
+        "total_size": 2993917,
+        "total_size_formatted": "2.86 MB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "indian-urban-house-price-prediction": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\indian-urban-house-price-prediction",
+        "total_size": 10645681,
+        "total_size_formatted": "10.15 MB",
+        "recent_30d_size": 10645681,
+        "recent_30d_size_formatted": "10.15 MB"
+      },
+      "kotaemon-dealwise-phase1": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1",
+        "total_size": 64026608,
+        "total_size_formatted": "61.06 MB",
+        "recent_30d_size": 64026608,
+        "recent_30d_size_formatted": "61.06 MB"
+      },
+      "kotaemon-main": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-main",
+        "total_size": 15160277,
+        "total_size_formatted": "14.46 MB",
+        "recent_30d_size": 15160277,
+        "recent_30d_size_formatted": "14.46 MB"
+      },
+      "late_chunking_contextual_retrieval": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\late_chunking_contextual_retrieval",
+        "total_size": 357500,
+        "total_size_formatted": "349.12 KB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "New folder": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\New folder",
+        "total_size": 0,
+        "total_size_formatted": "0.00 B",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "PulseLake": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\PulseLake",
+        "total_size": 34112,
+        "total_size_formatted": "33.31 KB",
+        "recent_30d_size": 34112,
+        "recent_30d_size_formatted": "33.31 KB"
+      },
+      "rag_search_pipeline": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\rag_search_pipeline",
+        "total_size": 1180558,
+        "total_size_formatted": "1.13 MB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "semantic_cache_query_augmentation": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\semantic_cache_query_augmentation",
+        "total_size": 575139,
+        "total_size_formatted": "561.66 KB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "sqlite-tools-win-x64-3530400": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\sqlite-tools-win-x64-3530400",
+        "total_size": 14929920,
+        "total_size_formatted": "14.24 MB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "Telegram Desktop": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\Telegram Desktop",
+        "total_size": 23176205458,
+        "total_size_formatted": "21.58 GB",
+        "recent_30d_size": 1975517184,
+        "recent_30d_size_formatted": "1.84 GB"
+      },
+      "TS Recommended Apps": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\TS Recommended Apps",
+        "total_size": 45166400,
+        "total_size_formatted": "43.07 MB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      },
+      "uplay_r164": {
+        "path": "C:\\Users\\shubhra jadhav\\Downloads\\uplay_r164",
+        "total_size": 5231256,
+        "total_size_formatted": "4.99 MB",
+        "recent_30d_size": 0,
+        "recent_30d_size_formatted": "0.00 B"
+      }
+    },
+    "duplicate_downloads": [
+      {
+        "name": "recharges.csv",
+        "size": 2607999,
+        "size_formatted": "2.49 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\recharges.csv",
+          "C:\\Users\\shubhra jadhav\\Downloads\\1\\recharges.csv"
+        ]
+      },
+      {
+        "name": "PyWin32.chm",
+        "size": 2645760,
+        "size_formatted": "2.52 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\PyWin32.chm",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\PyWin32.chm"
+        ]
+      },
+      {
+        "name": "_rust.pyd",
+        "size": 9243648,
+        "size_formatted": "8.82 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\cryptography\\hazmat\\bindings\\_rust.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\cryptography\\hazmat\\bindings\\_rust.pyd"
+        ]
+      },
+      {
+        "name": "bezierTools.c",
+        "size": 1861888,
+        "size_formatted": "1.78 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\fontTools\\misc\\bezierTools.c",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\fontTools\\misc\\bezierTools.c"
+        ]
+      },
+      {
+        "name": "aiplatform.v1.json",
+        "size": 1934657,
+        "size_formatted": "1.85 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\aiplatform.v1.json",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\aiplatform.v1.json"
+        ]
+      },
+      {
+        "name": "aiplatform.v1beta1.json",
+        "size": 2376680,
+        "size_formatted": "2.27 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\aiplatform.v1beta1.json",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\aiplatform.v1beta1.json"
+        ]
+      },
+      {
+        "name": "compute.alpha.json",
+        "size": 5261149,
+        "size_formatted": "5.02 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\compute.alpha.json",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\compute.alpha.json"
+        ]
+      },
+      {
+        "name": "compute.beta.json",
+        "size": 4605066,
+        "size_formatted": "4.39 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\compute.beta.json",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\compute.beta.json"
+        ]
+      },
+      {
+        "name": "compute.v1.json",
+        "size": 4140849,
+        "size_formatted": "3.95 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\compute.v1.json",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\compute.v1.json"
+        ]
+      },
+      {
+        "name": "discoveryengine.v1.json",
+        "size": 1155758,
+        "size_formatted": "1.10 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\discoveryengine.v1.json",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\discoveryengine.v1.json"
+        ]
+      },
+      {
+        "name": "discoveryengine.v1alpha.json",
+        "size": 1337788,
+        "size_formatted": "1.28 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\discoveryengine.v1alpha.json",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\discoveryengine.v1alpha.json"
+        ]
+      },
+      {
+        "name": "discoveryengine.v1beta.json",
+        "size": 1197419,
+        "size_formatted": "1.14 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\discoveryengine.v1beta.json",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\googleapiclient\\discovery_cache\\documents\\discoveryengine.v1beta.json"
+        ]
+      },
+      {
+        "name": "Canvas3D-DLi7xbm-.js",
+        "size": 3538878,
+        "size_formatted": "3.37 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\Canvas3D-DLi7xbm-.js",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\Canvas3D-DLi7xbm-.js"
+        ]
+      },
+      {
+        "name": "Canvas3D-DLi7xbm-.js.map",
+        "size": 6725959,
+        "size_formatted": "6.41 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\Canvas3D-DLi7xbm-.js.map",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\Canvas3D-DLi7xbm-.js.map"
+        ]
+      },
+      {
+        "name": "Example.svelte_svelte_type_style_lang-D2tM2lJV.js.map",
+        "size": 1181571,
+        "size_formatted": "1.13 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\Example.svelte_svelte_type_style_lang-D2tM2lJV.js.map",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\Example.svelte_svelte_type_style_lang-D2tM2lJV.js.map"
+        ]
+      },
+      {
+        "name": "Index-Dv3FZRu-.js.map",
+        "size": 1461997,
+        "size_formatted": "1.39 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\Index-Dv3FZRu-.js.map",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\Index-Dv3FZRu-.js.map"
+        ]
+      },
+      {
+        "name": "Index-SrvqZrcn.js.map",
+        "size": 2053288,
+        "size_formatted": "1.96 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\Index-SrvqZrcn.js.map",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\Index-SrvqZrcn.js.map"
+        ]
+      },
+      {
+        "name": "PlotlyPlot-Dt7n_myC.js",
+        "size": 3751012,
+        "size_formatted": "3.58 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\PlotlyPlot-Dt7n_myC.js",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\PlotlyPlot-Dt7n_myC.js"
+        ]
+      },
+      {
+        "name": "PlotlyPlot-Dt7n_myC.js.map",
+        "size": 8681174,
+        "size_formatted": "8.28 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\PlotlyPlot-Dt7n_myC.js.map",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\PlotlyPlot-Dt7n_myC.js.map"
+        ]
+      },
+      {
+        "name": "vega-embed.module-DVf_KWTG.js.map",
+        "size": 3888442,
+        "size_formatted": "3.71 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\vega-embed.module-DVf_KWTG.js.map",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\gradio\\templates\\frontend\\assets\\vega-embed.module-DVf_KWTG.js.map"
+        ]
+      },
+      {
+        "name": "cygrpc.cp311-win_amd64.pyd",
+        "size": 10184192,
+        "size_formatted": "9.71 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\grpc\\_cython\\cygrpc.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\grpc\\_cython\\cygrpc.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "478.fdc0539db81116781109.js",
+        "size": 4558634,
+        "size_formatted": "4.35 MB",
+        "copies": 4,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\jupyterlab_plotly\\labextension\\static\\478.fdc0539db81116781109.js",
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\share\\jupyter\\labextensions\\jupyterlab-plotly\\static\\478.fdc0539db81116781109.js",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\jupyterlab_plotly\\labextension\\static\\478.fdc0539db81116781109.js",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\share\\jupyter\\labextensions\\jupyterlab-plotly\\static\\478.fdc0539db81116781109.js"
+        ]
+      },
+      {
+        "name": "index.js",
+        "size": 4646754,
+        "size_formatted": "4.43 MB",
+        "copies": 4,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\jupyterlab_plotly\\nbextension\\index.js",
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\share\\jupyter\\nbextensions\\jupyterlab-plotly\\index.js",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\jupyterlab_plotly\\nbextension\\index.js",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\share\\jupyter\\nbextensions\\jupyterlab-plotly\\index.js"
+        ]
+      },
+      {
+        "name": "core_v1_api.py",
+        "size": 2378292,
+        "size_formatted": "2.27 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\kubernetes\\client\\api\\core_v1_api.py",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\kubernetes\\client\\api\\core_v1_api.py"
+        ]
+      },
+      {
+        "name": "lance.pyd",
+        "size": 148376064,
+        "size_formatted": "141.50 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\lance\\lance.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\lance\\lance.pyd"
+        ]
+      },
+      {
+        "name": "_lancedb.pyd",
+        "size": 117521408,
+        "size_formatted": "112.08 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\lancedb\\_lancedb.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\lancedb\\_lancedb.pyd"
+        ]
+      },
+      {
+        "name": "lyft_2021.pdf",
+        "size": 1440303,
+        "size_formatted": "1.37 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\multi_document_agents\\lyft_2021.pdf",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\multi_document_agents\\lyft_2021.pdf"
+        ]
+      },
+      {
+        "name": "uber_2021.pdf",
+        "size": 1880483,
+        "size_formatted": "1.79 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\multi_document_agents\\uber_2021.pdf",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\multi_document_agents\\uber_2021.pdf"
+        ]
+      },
+      {
+        "name": "llama_by_sophia_yang.png",
+        "size": 3772015,
+        "size_formatted": "3.60 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\panel_chatbot\\llama_by_sophia_yang.png",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\panel_chatbot\\llama_by_sophia_yang.png"
+        ]
+      },
+      {
+        "name": "colbertv1.pdf",
+        "size": 4918165,
+        "size_formatted": "4.69 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\ragatouille_retriever\\colbertv1.pdf",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\ragatouille_retriever\\colbertv1.pdf"
+        ]
+      },
+      {
+        "name": "colbertv2.pdf",
+        "size": 1081592,
+        "size_formatted": "1.03 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\ragatouille_retriever\\colbertv2.pdf",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\ragatouille_retriever\\colbertv2.pdf"
+        ]
+      },
+      {
+        "name": "0.residuals.pt",
+        "size": 2007856,
+        "size_formatted": "1.91 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\ragatouille_retriever\\.ragatouille\\colbert\\indexes\\my_index\\0.residuals.pt",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\ragatouille_retriever\\.ragatouille\\colbert\\indexes\\my_index\\0.residuals.pt"
+        ]
+      },
+      {
+        "name": "0.residuals.pt",
+        "size": 2840880,
+        "size_formatted": "2.71 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\ragatouille_retriever\\.ragatouille\\colbert\\indexes\\my_index_test\\0.residuals.pt",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\ragatouille_retriever\\.ragatouille\\colbert\\indexes\\my_index_test\\0.residuals.pt"
+        ]
+      },
+      {
+        "name": "tesla_2021_10k.htm",
+        "size": 7898923,
+        "size_formatted": "7.53 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\recursive_retriever\\embedded_tables_unstructured\\tesla_2021_10k.htm",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\recursive_retriever\\embedded_tables_unstructured\\tesla_2021_10k.htm"
+        ]
+      },
+      {
+        "name": "tesla_2021_10k-checkpoint.htm",
+        "size": 7898923,
+        "size_formatted": "7.53 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\recursive_retriever\\embedded_tables_unstructured\\.ipynb_checkpoints\\tesla_2021_10k-checkpoint.htm",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\recursive_retriever\\embedded_tables_unstructured\\.ipynb_checkpoints\\tesla_2021_10k-checkpoint.htm"
+        ]
+      },
+      {
+        "name": "tmp.zip",
+        "size": 29267445,
+        "size_formatted": "27.91 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\tmp.zip",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\tmp.zip"
+        ]
+      },
+      {
+        "name": "random-split-1-train.examples",
+        "size": 2334704,
+        "size_formatted": "2.23 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-1-train.examples",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-1-train.examples"
+        ]
+      },
+      {
+        "name": "random-split-1-train.tsv",
+        "size": 1062663,
+        "size_formatted": "1.01 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-1-train.tsv",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-1-train.tsv"
+        ]
+      },
+      {
+        "name": "random-split-2-train.examples",
+        "size": 2333495,
+        "size_formatted": "2.23 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-2-train.examples",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-2-train.examples"
+        ]
+      },
+      {
+        "name": "random-split-2-train.tsv",
+        "size": 1061482,
+        "size_formatted": "1.01 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-2-train.tsv",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-2-train.tsv"
+        ]
+      },
+      {
+        "name": "random-split-3-train.examples",
+        "size": 2333788,
+        "size_formatted": "2.23 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-3-train.examples",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-3-train.examples"
+        ]
+      },
+      {
+        "name": "random-split-3-train.tsv",
+        "size": 1062439,
+        "size_formatted": "1.01 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-3-train.tsv",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-3-train.tsv"
+        ]
+      },
+      {
+        "name": "random-split-4-train.examples",
+        "size": 2332563,
+        "size_formatted": "2.22 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-4-train.examples",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-4-train.examples"
+        ]
+      },
+      {
+        "name": "random-split-4-train.tsv",
+        "size": 1060951,
+        "size_formatted": "1.01 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-4-train.tsv",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-4-train.tsv"
+        ]
+      },
+      {
+        "name": "random-split-5-train.examples",
+        "size": 2333218,
+        "size_formatted": "2.23 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-5-train.examples",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-5-train.examples"
+        ]
+      },
+      {
+        "name": "random-split-5-train.tsv",
+        "size": 1061350,
+        "size_formatted": "1.01 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-5-train.tsv",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\random-split-5-train.tsv"
+        ]
+      },
+      {
+        "name": "training.examples",
+        "size": 2917267,
+        "size_formatted": "2.78 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\training.examples",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\training.examples"
+        ]
+      },
+      {
+        "name": "training.tsv",
+        "size": 1327249,
+        "size_formatted": "1.27 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\training.tsv",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\data\\training.tsv"
+        ]
+      },
+      {
+        "name": "pristine-seen-tables.tagged",
+        "size": 1100018,
+        "size_formatted": "1.05 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\tagged\\data\\pristine-seen-tables.tagged",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\tagged\\data\\pristine-seen-tables.tagged"
+        ]
+      },
+      {
+        "name": "pristine-unseen-tables.tagged",
+        "size": 1330046,
+        "size_formatted": "1.27 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\tagged\\data\\pristine-unseen-tables.tagged",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\tagged\\data\\pristine-unseen-tables.tagged"
+        ]
+      },
+      {
+        "name": "training.tagged",
+        "size": 4395327,
+        "size_formatted": "4.19 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\tagged\\data\\training.tagged",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\tables\\chain_of_table\\WikiTableQuestions\\tagged\\data\\training.tagged"
+        ]
+      },
+      {
+        "name": "Chinook.sqlite",
+        "size": 1067008,
+        "size_formatted": "1.02 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\vanna\\Chinook.sqlite",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\vanna\\Chinook.sqlite"
+        ]
+      },
+      {
+        "name": "data_level0.bin",
+        "size": 1676000,
+        "size_formatted": "1.60 MB",
+        "copies": 4,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\vanna\\11ddd709-cacf-4c77-b1bf-5197cbfe559e\\data_level0.bin",
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\vanna\\23cf28bc-20c5-44e6-9f61-e4db538105be\\data_level0.bin",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\vanna\\11ddd709-cacf-4c77-b1bf-5197cbfe559e\\data_level0.bin",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\llama_packs\\vanna\\23cf28bc-20c5-44e6-9f61-e4db538105be\\data_level0.bin"
+        ]
+      },
+      {
+        "name": "mathpaper copy.pdf",
+        "size": 2395033,
+        "size_formatted": "2.28 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\nougat_ocr\\mathpaper copy.pdf",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\nougat_ocr\\mathpaper copy.pdf"
+        ]
+      },
+      {
+        "name": "mathpaper.pdf",
+        "size": 2388411,
+        "size_formatted": "2.28 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\nougat_ocr\\mathpaper.pdf",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\nougat_ocr\\mathpaper.pdf"
+        ]
+      },
+      {
+        "name": "mathpaper-checkpoint.pdf",
+        "size": 2388411,
+        "size_formatted": "2.28 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\nougat_ocr\\.ipynb_checkpoints\\mathpaper-checkpoint.pdf",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\nougat_ocr\\.ipynb_checkpoints\\mathpaper-checkpoint.pdf"
+        ]
+      },
+      {
+        "name": "multimodal_openai_image.ipynb",
+        "size": 1213113,
+        "size_formatted": "1.16 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\tools\\notebooks\\multimodal_openai_image.ipynb",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\tools\\notebooks\\multimodal_openai_image.ipynb"
+        ]
+      },
+      {
+        "name": "openai_image_generation_agent.ipynb",
+        "size": 2035309,
+        "size_formatted": "1.94 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\tools\\notebooks\\openai_image_generation_agent.ipynb",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\tools\\notebooks\\openai_image_generation_agent.ipynb"
+        ]
+      },
+      {
+        "name": "shopify_graphql.txt",
+        "size": 1465397,
+        "size_formatted": "1.40 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\tools\\notebooks\\data\\shopify_graphql.txt",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\tools\\notebooks\\data\\shopify_graphql.txt"
+        ]
+      },
+      {
+        "name": "speech.wav",
+        "size": 11845104,
+        "size_formatted": "11.30 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub\\tools\\notebooks\\data\\speech.wav",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub\\tools\\notebooks\\data\\speech.wav"
+        ]
+      },
+      {
+        "name": "RECORD",
+        "size": 1641579,
+        "size_formatted": "1.57 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_hub-0.0.79.post1.dist-info\\RECORD",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_hub-0.0.79.post1.dist-info\\RECORD"
+        ]
+      },
+      {
+        "name": "9b5ad71b2ce5302211f9c61530b329a4922fc6a4",
+        "size": 1681126,
+        "size_formatted": "1.60 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llama_index\\core\\_static\\tiktoken_cache\\9b5ad71b2ce5302211f9c61530b329a4922fc6a4",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llama_index\\core\\_static\\tiktoken_cache\\9b5ad71b2ce5302211f9c61530b329a4922fc6a4"
+        ]
+      },
+      {
+        "name": "llvmlite.dll",
+        "size": 106614784,
+        "size_formatted": "101.68 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\llvmlite\\binding\\llvmlite.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\llvmlite\\binding\\llvmlite.dll"
+        ]
+      },
+      {
+        "name": "etree.cp311-win_amd64.pyd",
+        "size": 3837440,
+        "size_formatted": "3.66 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\lxml\\etree.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\lxml\\etree.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "objectify.cp311-win_amd64.pyd",
+        "size": 1719296,
+        "size_formatted": "1.64 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\lxml\\objectify.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\lxml\\objectify.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_multiarray_umath.cp311-win_amd64.pyd",
+        "size": 2836480,
+        "size_formatted": "2.71 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\numpy\\core\\_multiarray_umath.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\numpy\\core\\_multiarray_umath.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_simd.cp311-win_amd64.pyd",
+        "size": 2237952,
+        "size_formatted": "2.13 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\numpy\\core\\_simd.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\numpy\\core\\_simd.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll",
+        "size": 38168576,
+        "size_formatted": "36.40 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\numpy.libs\\libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\numpy.libs\\libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll"
+        ]
+      },
+      {
+        "name": "onnxruntime.dll",
+        "size": 13254200,
+        "size_formatted": "12.64 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\onnxruntime\\capi\\onnxruntime.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\onnxruntime\\capi\\onnxruntime.dll"
+        ]
+      },
+      {
+        "name": "onnxruntime_pybind11_state.pyd",
+        "size": 15436832,
+        "size_formatted": "14.72 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\onnxruntime\\capi\\onnxruntime_pybind11_state.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\onnxruntime\\capi\\onnxruntime_pybind11_state.pyd"
+        ]
+      },
+      {
+        "name": "algos.cp311-win_amd64.pyd",
+        "size": 1815552,
+        "size_formatted": "1.73 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pandas\\_libs\\algos.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pandas\\_libs\\algos.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "groupby.cp311-win_amd64.pyd",
+        "size": 2192896,
+        "size_formatted": "2.09 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pandas\\_libs\\groupby.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pandas\\_libs\\groupby.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "hashtable.cp311-win_amd64.pyd",
+        "size": 1822720,
+        "size_formatted": "1.74 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pandas\\_libs\\hashtable.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pandas\\_libs\\hashtable.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "interval.cp311-win_amd64.pyd",
+        "size": 1112576,
+        "size_formatted": "1.06 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pandas\\_libs\\interval.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pandas\\_libs\\interval.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "join.cp311-win_amd64.pyd",
+        "size": 1110528,
+        "size_formatted": "1.06 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pandas\\_libs\\join.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pandas\\_libs\\join.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_imaging.cp311-win_amd64.pyd",
+        "size": 2341888,
+        "size_formatted": "2.23 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\PIL\\_imaging.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\PIL\\_imaging.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_imagingft.cp311-win_amd64.pyd",
+        "size": 1819136,
+        "size_formatted": "1.73 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\PIL\\_imagingft.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\PIL\\_imagingft.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_figure.py",
+        "size": 1122184,
+        "size_formatted": "1.07 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\plotly\\graph_objs\\_figure.py",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\plotly\\graph_objs\\_figure.py"
+        ]
+      },
+      {
+        "name": "_figurewidget.py",
+        "size": 1123389,
+        "size_formatted": "1.07 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\plotly\\graph_objs\\_figurewidget.py",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\plotly\\graph_objs\\_figurewidget.py"
+        ]
+      },
+      {
+        "name": "plotly.min.js",
+        "size": 4558696,
+        "size_formatted": "4.35 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\plotly\\package_data\\plotly.min.js",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\plotly\\package_data\\plotly.min.js"
+        ]
+      },
+      {
+        "name": "RECORD",
+        "size": 1625554,
+        "size_formatted": "1.55 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\plotly-5.24.1.dist-info\\RECORD",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\plotly-5.24.1.dist-info\\RECORD"
+        ]
+      },
+      {
+        "name": "arrow.dll",
+        "size": 32707584,
+        "size_formatted": "31.19 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pyarrow\\arrow.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pyarrow\\arrow.dll"
+        ]
+      },
+      {
+        "name": "arrow.lib",
+        "size": 3976496,
+        "size_formatted": "3.79 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pyarrow\\arrow.lib",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pyarrow\\arrow.lib"
+        ]
+      },
+      {
+        "name": "arrow_acero.dll",
+        "size": 1243136,
+        "size_formatted": "1.19 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pyarrow\\arrow_acero.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pyarrow\\arrow_acero.dll"
+        ]
+      },
+      {
+        "name": "arrow_dataset.dll",
+        "size": 1299456,
+        "size_formatted": "1.24 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pyarrow\\arrow_dataset.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pyarrow\\arrow_dataset.dll"
+        ]
+      },
+      {
+        "name": "arrow_flight.dll",
+        "size": 10208256,
+        "size_formatted": "9.74 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pyarrow\\arrow_flight.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pyarrow\\arrow_flight.dll"
+        ]
+      },
+      {
+        "name": "arrow_python.dll",
+        "size": 1270784,
+        "size_formatted": "1.21 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pyarrow\\arrow_python.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pyarrow\\arrow_python.dll"
+        ]
+      },
+      {
+        "name": "arrow_substrait.dll",
+        "size": 2355712,
+        "size_formatted": "2.25 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pyarrow\\arrow_substrait.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pyarrow\\arrow_substrait.dll"
+        ]
+      },
+      {
+        "name": "lib.cp311-win_amd64.pyd",
+        "size": 3195392,
+        "size_formatted": "3.05 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pyarrow\\lib.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pyarrow\\lib.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "parquet.dll",
+        "size": 5799936,
+        "size_formatted": "5.53 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pyarrow\\parquet.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pyarrow\\parquet.dll"
+        ]
+      },
+      {
+        "name": "_pydantic_core.cp311-win_amd64.pyd",
+        "size": 5236736,
+        "size_formatted": "4.99 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pydantic_core\\_pydantic_core.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pydantic_core\\_pydantic_core.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "mupdf.py",
+        "size": 2298923,
+        "size_formatted": "2.19 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pymupdf\\mupdf.py",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pymupdf\\mupdf.py"
+        ]
+      },
+      {
+        "name": "mupdfcpp64.dll",
+        "size": 21421568,
+        "size_formatted": "20.43 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pymupdf\\mupdfcpp64.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pymupdf\\mupdfcpp64.dll"
+        ]
+      },
+      {
+        "name": "_mupdf.pyd",
+        "size": 12875776,
+        "size_formatted": "12.28 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pymupdf\\_mupdf.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pymupdf\\_mupdf.pyd"
+        ]
+      },
+      {
+        "name": "mupdfcpp64.lib",
+        "size": 3379738,
+        "size_formatted": "3.22 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pymupdf\\mupdf-devel\\lib\\mupdfcpp64.lib",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pymupdf\\mupdf-devel\\lib\\mupdfcpp64.lib"
+        ]
+      },
+      {
+        "name": "mfc140u.dll",
+        "size": 5664848,
+        "size_formatted": "5.40 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pythonwin\\mfc140u.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pythonwin\\mfc140u.dll"
+        ]
+      },
+      {
+        "name": "scintilla.dll",
+        "size": 1500160,
+        "size_formatted": "1.43 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pythonwin\\scintilla.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pythonwin\\scintilla.dll"
+        ]
+      },
+      {
+        "name": "win32ui.pyd",
+        "size": 1146880,
+        "size_formatted": "1.09 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\pythonwin\\win32ui.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\pythonwin\\win32ui.pyd"
+        ]
+      },
+      {
+        "name": "pypocketfft.cp311-win_amd64.pyd",
+        "size": 1105920,
+        "size_formatted": "1.05 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\fft\\_pocketfft\\pypocketfft.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\fft\\_pocketfft\\pypocketfft.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_rbfinterp_pythran.cp311-win_amd64.pyd",
+        "size": 1165312,
+        "size_formatted": "1.11 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\interpolate\\_rbfinterp_pythran.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\interpolate\\_rbfinterp_pythran.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_fmm_core.cp311-win_amd64.pyd",
+        "size": 2811904,
+        "size_formatted": "2.68 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\io\\_fast_matrix_market\\_fmm_core.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\io\\_fast_matrix_market\\_fmm_core.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_flapack.cp311-win_amd64.pyd",
+        "size": 2266624,
+        "size_formatted": "2.16 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\linalg\\_flapack.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\linalg\\_flapack.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_linalg_pythran.cp311-win_amd64.pyd",
+        "size": 1061376,
+        "size_formatted": "1.01 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\linalg\\_linalg_pythran.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\linalg\\_linalg_pythran.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_core.cp311-win_amd64.pyd",
+        "size": 5906432,
+        "size_formatted": "5.63 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\optimize\\_highspy\\_core.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\optimize\\_highspy\\_core.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_highs_options.cp311-win_amd64.pyd",
+        "size": 1241088,
+        "size_formatted": "1.18 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\optimize\\_highspy\\_highs_options.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\optimize\\_highspy\\_highs_options.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_sparsetools.cp311-win_amd64.pyd",
+        "size": 4107776,
+        "size_formatted": "3.92 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\sparse\\_sparsetools.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\sparse\\_sparsetools.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_ckdtree.cp311-win_amd64.pyd",
+        "size": 1579520,
+        "size_formatted": "1.51 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\spatial\\_ckdtree.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\spatial\\_ckdtree.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_distance_pybind.cp311-win_amd64.pyd",
+        "size": 1391616,
+        "size_formatted": "1.33 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\spatial\\_distance_pybind.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\spatial\\_distance_pybind.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "cython_special.cp311-win_amd64.pyd",
+        "size": 3020800,
+        "size_formatted": "2.88 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\special\\cython_special.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\special\\cython_special.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_gufuncs.cp311-win_amd64.pyd",
+        "size": 1515520,
+        "size_formatted": "1.45 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\special\\_gufuncs.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\special\\_gufuncs.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_special_ufuncs.cp311-win_amd64.pyd",
+        "size": 2284032,
+        "size_formatted": "2.18 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\special\\_special_ufuncs.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\special\\_special_ufuncs.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_ufuncs.cp311-win_amd64.pyd",
+        "size": 1472512,
+        "size_formatted": "1.40 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\special\\_ufuncs.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\special\\_ufuncs.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_ufuncs_cxx.cp311-win_amd64.pyd",
+        "size": 2331136,
+        "size_formatted": "2.22 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\special\\_ufuncs_cxx.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\special\\_ufuncs_cxx.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "boost.npz",
+        "size": 1270643,
+        "size_formatted": "1.21 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\special\\tests\\data\\boost.npz",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\special\\tests\\data\\boost.npz"
+        ]
+      },
+      {
+        "name": "_stats_pythran.cp311-win_amd64.pyd",
+        "size": 1086464,
+        "size_formatted": "1.04 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\stats\\_stats_pythran.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\stats\\_stats_pythran.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "unuran_wrapper.cp311-win_amd64.pyd",
+        "size": 1315840,
+        "size_formatted": "1.25 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy\\stats\\_unuran\\unuran_wrapper.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy\\stats\\_unuran\\unuran_wrapper.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "libscipy_openblas-48c358d105077551cc9cc3ba79387ed5.dll",
+        "size": 20265472,
+        "size_formatted": "19.33 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-48c358d105077551cc9cc3ba79387ed5.dll",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-48c358d105077551cc9cc3ba79387ed5.dll"
+        ]
+      },
+      {
+        "name": "_loss.cp311-win_amd64.pyd",
+        "size": 1813504,
+        "size_formatted": "1.73 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\sklearn\\_loss\\_loss.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\sklearn\\_loss\\_loss.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "tantivy.cp311-win_amd64.pyd",
+        "size": 8943104,
+        "size_formatted": "8.53 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\tantivy\\tantivy.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\tantivy\\tantivy.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "_tiktoken.cp311-win_amd64.pyd",
+        "size": 2330112,
+        "size_formatted": "2.22 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\tiktoken\\_tiktoken.cp311-win_amd64.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\tiktoken\\_tiktoken.cp311-win_amd64.pyd"
+        ]
+      },
+      {
+        "name": "tokenizers.pyd",
+        "size": 7642112,
+        "size_formatted": "7.29 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\tokenizers\\tokenizers.pyd",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\tokenizers\\tokenizers.pyd"
+        ]
+      },
+      {
+        "name": "ruff.exe",
+        "size": 31973376,
+        "size_formatted": "30.49 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Scripts\\ruff.exe",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Scripts\\ruff.exe"
+        ]
+      },
+      {
+        "name": "chat-demo.gif",
+        "size": 7110362,
+        "size_formatted": "6.78 MB",
+        "copies": 3,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\docs\\images\\chat-demo.gif",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\docs\\images\\chat-demo.gif",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-main\\kotaemon-main\\docs\\images\\chat-demo.gif"
+        ]
+      },
+      {
+        "name": "uv.lock",
+        "size": 1360774,
+        "size_formatted": "1.30 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\uv.lock",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-main\\kotaemon-main\\uv.lock"
+        ]
+      },
+      {
+        "name": "0c6d51770cf68805bbc8b3a60d087aab284658",
+        "size": 5790396,
+        "size_formatted": "5.52 MB",
+        "copies": 2,
+        "paths": [
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.git\\objects\\1a\\0c6d51770cf68805bbc8b3a60d087aab284658",
+          "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-main\\kotaemon-main\\.git\\objects\\1a\\0c6d51770cf68805bbc8b3a60d087aab284658"
+        ]
+      }
+    ]
+  },
+  "appdata_by_application": {
+    "Antigravity & Gemini": {
+      "category": "AI Development Agent",
+      "total_size": 512519979,
+      "total_size_formatted": "488.78 MB",
+      "recent_30d_size": 922967,
+      "recent_30d_size_formatted": "901.33 KB",
+      "file_count": 490,
+      "directories": [
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Antigravity",
+          "size": 503539952,
+          "size_formatted": "480.21 MB",
+          "recent_30d_size_formatted": "0.00 B",
+          "file_count": 79
+        },
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\antigravity",
+          "size": 0,
+          "size_formatted": "0.00 B",
+          "recent_30d_size_formatted": "0.00 B",
+          "file_count": 0
+        },
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Roaming\\Antigravity",
+          "size": 8980027,
+          "size_formatted": "8.56 MB",
+          "recent_30d_size_formatted": "901.33 KB",
+          "file_count": 411
+        }
+      ]
+    },
+    "VS Code": {
+      "category": "Code Editor / IDE",
+      "total_size": 1682224482,
+      "total_size_formatted": "1.57 GB",
+      "recent_30d_size": 1273523650,
+      "recent_30d_size_formatted": "1.19 GB",
+      "file_count": 234,
+      "directories": [
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Microsoft VS Code",
+          "size": 497899404,
+          "size_formatted": "474.83 MB",
+          "recent_30d_size_formatted": "474.83 MB",
+          "file_count": 102
+        },
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Roaming\\Code",
+          "size": 1184325078,
+          "size_formatted": "1.10 GB",
+          "recent_30d_size_formatted": "739.69 MB",
+          "file_count": 132
+        }
+      ]
+    },
+    "Cursor": {
+      "category": "AI Code Editor",
+      "total_size": 450638607,
+      "total_size_formatted": "429.76 MB",
+      "recent_30d_size": 429515333,
+      "recent_30d_size_formatted": "409.62 MB",
+      "file_count": 140,
+      "directories": [
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\cursor",
+          "size": 395112353,
+          "size_formatted": "376.81 MB",
+          "recent_30d_size_formatted": "376.69 MB",
+          "file_count": 80
+        },
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Roaming\\Cursor",
+          "size": 55526254,
+          "size_formatted": "52.95 MB",
+          "recent_30d_size_formatted": "32.92 MB",
+          "file_count": 60
+        }
+      ]
+    },
+    "Node & Package Managers (npm, pnpm, yarn)": {
+      "category": "Node Package Cache",
+      "total_size": 1099778,
+      "total_size_formatted": "1.05 MB",
+      "recent_30d_size": 93066,
+      "recent_30d_size_formatted": "90.88 KB",
+      "file_count": 17,
+      "directories": [
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\npm-cache",
+          "size": 1098182,
+          "size_formatted": "1.05 MB",
+          "recent_30d_size_formatted": "90.88 KB",
+          "file_count": 14
+        },
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Roaming\\npm",
+          "size": 1596,
+          "size_formatted": "1.56 KB",
+          "recent_30d_size_formatted": "0.00 B",
+          "file_count": 3
+        }
+      ]
+    },
+    "Python & UV Tooling": {
+      "category": "Python Package Cache",
+      "total_size": 95178533,
+      "total_size_formatted": "90.77 MB",
+      "recent_30d_size": 193350,
+      "recent_30d_size_formatted": "188.82 KB",
+      "file_count": 4922,
+      "directories": [
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\pip",
+          "size": 0,
+          "size_formatted": "0.00 B",
+          "recent_30d_size_formatted": "0.00 B",
+          "file_count": 0
+        },
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv",
+          "size": 0,
+          "size_formatted": "0.00 B",
+          "recent_30d_size_formatted": "0.00 B",
+          "file_count": 0
+        },
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Python",
+          "size": 95178533,
+          "size_formatted": "90.77 MB",
+          "recent_30d_size_formatted": "188.82 KB",
+          "file_count": 4922
+        }
+      ]
+    },
+    "Docker & Container Data": {
+      "category": "Virtualization / Containers",
+      "total_size": 450988,
+      "total_size_formatted": "440.42 KB",
+      "recent_30d_size": 67759,
+      "recent_30d_size_formatted": "66.17 KB",
+      "file_count": 21,
+      "directories": [
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Docker",
+          "size": 1111,
+          "size_formatted": "1.08 KB",
+          "recent_30d_size_formatted": "92.00 B",
+          "file_count": 9
+        },
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Roaming\\Docker",
+          "size": 449877,
+          "size_formatted": "439.33 KB",
+          "recent_30d_size_formatted": "66.08 KB",
+          "file_count": 12
+        }
+      ]
+    },
+    "Google Chrome": {
+      "category": "Web Browser",
+      "total_size": 120547261,
+      "total_size_formatted": "114.96 MB",
+      "recent_30d_size": 86627964,
+      "recent_30d_size_formatted": "82.61 MB",
+      "file_count": 577,
+      "directories": [
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Google\\Chrome",
+          "size": 120547261,
+          "size_formatted": "114.96 MB",
+          "recent_30d_size_formatted": "82.61 MB",
+          "file_count": 577
+        }
+      ]
+    },
+    "Microsoft Edge": {
+      "category": "Web Browser",
+      "total_size": 461876017,
+      "total_size_formatted": "440.48 MB",
+      "recent_30d_size": 239305963,
+      "recent_30d_size_formatted": "228.22 MB",
+      "file_count": 572,
+      "directories": [
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Microsoft\\Edge",
+          "size": 461876017,
+          "size_formatted": "440.48 MB",
+          "recent_30d_size_formatted": "228.22 MB",
+          "file_count": 572
+        }
+      ]
+    },
+    "Windows Temporary Data": {
+      "category": "System & Application Temp",
+      "total_size": 1073929745,
+      "total_size_formatted": "1.00 GB",
+      "recent_30d_size": 1073929745,
+      "recent_30d_size_formatted": "1.00 GB",
+      "file_count": 693,
+      "directories": [
+        {
+          "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp",
+          "size": 1073929745,
+          "size_formatted": "1.00 GB",
+          "recent_30d_size_formatted": "1.00 GB",
+          "file_count": 693
+        }
+      ]
+    }
+  },
+  "top_50_largest_folders": [
+    {
+      "path": "C:\\Users\\shubhra jadhav",
+      "size": 97121096431,
+      "size_formatted": "90.45 GB",
+      "recent_30d_size": 4231671264,
+      "recent_30d_size_formatted": "3.94 GB",
+      "file_count": 1255,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Age.of.Empires.II.Definitive.Edition-CODEX",
+      "size": 38872487552,
+      "size_formatted": "36.20 GB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 3,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Telegram Desktop",
+      "size": 23176205458,
+      "size_formatted": "21.58 GB",
+      "recent_30d_size": 1975517184,
+      "recent_30d_size_formatted": "1.84 GB",
+      "file_count": 14,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\IndexedDB\\https_www.youtube.com_0.indexeddb.blob\\1b",
+      "size": 11098913728,
+      "size_formatted": "10.34 GB",
+      "recent_30d_size": 1345175444,
+      "recent_30d_size_formatted": "1.25 GB",
+      "file_count": 10860,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\2nd The Echo of Silence PVG-COET Pune\\2nd The Echo of Silence PVG-COET Pune",
+      "size": 7496177886,
+      "size_formatted": "6.98 GB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 66,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\2nd The Echo of Silence PVG-COET Pune\\2nd The Echo of Silence PVG-COET Pune\\videos",
+      "size": 7233847296,
+      "size_formatted": "6.74 GB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 4,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Microsoft\\vscode-cpptools\\ipch",
+      "size": 5328405368,
+      "size_formatted": "4.96 GB",
+      "recent_30d_size": 1238892664,
+      "recent_30d_size_formatted": "1.15 GB",
+      "file_count": 222,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\wsl\\{499c3e9f-9889-43e3-a608-526d3ce413d5}",
+      "size": 4731180342,
+      "size_formatted": "4.41 GB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 2,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\wsl",
+      "size": 4731180342,
+      "size_formatted": "4.41 GB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 2,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs",
+      "size": 3224192204,
+      "size_formatted": "3.00 GB",
+      "recent_30d_size": 2249898796,
+      "recent_30d_size_formatted": "2.10 GB",
+      "file_count": 895,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-23-20260920T185943Z-1-001\\day-23",
+      "size": 1441992740,
+      "size_formatted": "1.34 GB",
+      "recent_30d_size": 1441992740,
+      "recent_30d_size_formatted": "1.34 GB",
+      "file_count": 16,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-23-20260920T185943Z-1-001",
+      "size": 1441992740,
+      "size_formatted": "1.34 GB",
+      "recent_30d_size": 1441992740,
+      "recent_30d_size_formatted": "1.34 GB",
+      "file_count": 16,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311",
+      "size": 1381888174,
+      "size_formatted": "1.29 GB",
+      "recent_30d_size": 244341974,
+      "recent_30d_size_formatted": "233.02 MB",
+      "file_count": 34896,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages",
+      "size": 1344590425,
+      "size_formatted": "1.25 GB",
+      "recent_30d_size": 211347581,
+      "recent_30d_size_formatted": "201.56 MB",
+      "file_count": 34837,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages",
+      "size": 1343175880,
+      "size_formatted": "1.25 GB",
+      "recent_30d_size": 1343175880,
+      "recent_30d_size_formatted": "1.25 GB",
+      "file_count": 49859,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib",
+      "size": 1343175880,
+      "size_formatted": "1.25 GB",
+      "recent_30d_size": 1343175880,
+      "recent_30d_size_formatted": "1.25 GB",
+      "file_count": 49859,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages",
+      "size": 1298086774,
+      "size_formatted": "1.21 GB",
+      "recent_30d_size": 1298086774,
+      "recent_30d_size_formatted": "1.21 GB",
+      "file_count": 45501,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib",
+      "size": 1298086774,
+      "size_formatted": "1.21 GB",
+      "recent_30d_size": 1298086774,
+      "recent_30d_size_formatted": "1.21 GB",
+      "file_count": 45501,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Roaming\\Code",
+      "size": 1184325078,
+      "size_formatted": "1.10 GB",
+      "recent_30d_size": 775624246,
+      "recent_30d_size_formatted": "739.69 MB",
+      "file_count": 132,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\VN",
+      "size": 1079487538,
+      "size_formatted": "1.01 GB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 420,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp",
+      "size": 1073929745,
+      "size_formatted": "1.00 GB",
+      "recent_30d_size": 1073929745,
+      "recent_30d_size_formatted": "1.00 GB",
+      "file_count": 693,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Perplexity\\Comet",
+      "size": 1002985399,
+      "size_formatted": "956.52 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 352,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-10-20260920T023945Z-1-001\\day-10",
+      "size": 926290054,
+      "size_formatted": "883.38 MB",
+      "recent_30d_size": 926290054,
+      "recent_30d_size_formatted": "883.38 MB",
+      "file_count": 21,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-10-20260920T023945Z-1-001",
+      "size": 926290054,
+      "size_formatted": "883.38 MB",
+      "recent_30d_size": 926290054,
+      "recent_30d_size_formatted": "883.38 MB",
+      "file_count": 21,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Perplexity\\Comet\\Application",
+      "size": 924510199,
+      "size_formatted": "881.68 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 76,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Perplexity\\Comet\\Application\\141.1.7390.25831",
+      "size": 919689556,
+      "size_formatted": "877.08 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 73,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\MongoDBCompass",
+      "size": 883751035,
+      "size_formatted": "842.81 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 160,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\360extremebrowser\\Chrome",
+      "size": 805749032,
+      "size_formatted": "768.42 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 241,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Roaming\\Code\\CachedExtensionVSIXs",
+      "size": 802804502,
+      "size_formatted": "765.61 MB",
+      "recent_30d_size": 676366140,
+      "recent_30d_size_formatted": "645.03 MB",
+      "file_count": 36,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\360extremebrowser\\Chrome\\Application",
+      "size": 791295410,
+      "size_formatted": "754.64 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 90,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\360extremebrowser\\Chrome\\Application\\22.3.5116.64",
+      "size": 788774186,
+      "size_formatted": "752.23 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 89,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-22-20260920T185942Z-1-001\\day-22",
+      "size": 735599276,
+      "size_formatted": "701.52 MB",
+      "recent_30d_size": 735599276,
+      "recent_30d_size_formatted": "701.52 MB",
+      "file_count": 10,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-22-20260920T185942Z-1-001",
+      "size": 735599276,
+      "size_formatted": "701.52 MB",
+      "recent_30d_size": 735599276,
+      "recent_30d_size_formatted": "701.52 MB",
+      "file_count": 10,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Microsoft\\Office\\SolutionPackages",
+      "size": 675553810,
+      "size_formatted": "644.26 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 5170,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Packages\\TheBrowserCompany.Arc_ttt1ap7aakyb4\\LocalCache\\Local\\Arc\\User Data\\Default\\Service Worker\\CacheStorage",
+      "size": 674908071,
+      "size_formatted": "643.64 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 6317,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Roaming\\Cursor\\User\\globalStorage\\anysphere.cursor-agent-worker\\agent-cli\\.local\\share\\cursor-agent\\versions",
+      "size": 552084138,
+      "size_formatted": "526.51 MB",
+      "recent_30d_size": 208613101,
+      "recent_30d_size_formatted": "198.95 MB",
+      "file_count": 277,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-9-20260920T165956Z-1-001\\day-9",
+      "size": 546826262,
+      "size_formatted": "521.49 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 11,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-9-20260920T165956Z-1-001",
+      "size": 546826262,
+      "size_formatted": "521.49 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 11,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-11-20260920T170010Z-1-001\\day-11",
+      "size": 542088575,
+      "size_formatted": "516.98 MB",
+      "recent_30d_size": 542088575,
+      "recent_30d_size_formatted": "516.98 MB",
+      "file_count": 12,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-11-20260920T170010Z-1-001",
+      "size": 542088575,
+      "size_formatted": "516.98 MB",
+      "recent_30d_size": 542088575,
+      "recent_30d_size_formatted": "516.98 MB",
+      "file_count": 12,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\@codebufffreebuff-desktop",
+      "size": 518770561,
+      "size_formatted": "494.74 MB",
+      "recent_30d_size": 518770561,
+      "recent_30d_size_formatted": "494.74 MB",
+      "file_count": 172,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\ProtonPass",
+      "size": 508088505,
+      "size_formatted": "484.55 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 93,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Antigravity",
+      "size": 503539952,
+      "size_formatted": "480.21 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 79,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Microsoft VS Code",
+      "size": 497899404,
+      "size_formatted": "474.83 MB",
+      "recent_30d_size": 497899404,
+      "recent_30d_size_formatted": "474.83 MB",
+      "file_count": 102,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-21-20260920T180014Z-1-001\\day-21",
+      "size": 496968600,
+      "size_formatted": "473.95 MB",
+      "recent_30d_size": 496968600,
+      "recent_30d_size_formatted": "473.95 MB",
+      "file_count": 15,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-21-20260920T180014Z-1-001",
+      "size": 496968600,
+      "size_formatted": "473.95 MB",
+      "recent_30d_size": 496968600,
+      "recent_30d_size_formatted": "473.95 MB",
+      "file_count": 15,
+      "location": "Downloads"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\LocalLow\\NVIDIA\\PerDriverVersion\\DXCache",
+      "size": 487828480,
+      "size_formatted": "465.23 MB",
+      "recent_30d_size": 5553152,
+      "recent_30d_size_formatted": "5.30 MB",
+      "file_count": 1175,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\LocalLow\\NVIDIA\\PerDriverVersion",
+      "size": 487828480,
+      "size_formatted": "465.23 MB",
+      "recent_30d_size": 5553152,
+      "recent_30d_size_formatted": "5.30 MB",
+      "file_count": 1175,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Opera",
+      "size": 482044257,
+      "size_formatted": "459.71 MB",
+      "recent_30d_size": 479044962,
+      "recent_30d_size_formatted": "456.85 MB",
+      "file_count": 227,
+      "location": "AppData"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Perplexity\\Comet\\Application\\141.1.7390.25831\\Installer",
+      "size": 466405470,
+      "size_formatted": "444.80 MB",
+      "recent_30d_size": 0,
+      "recent_30d_size_formatted": "0.00 B",
+      "file_count": 2,
+      "location": "AppData"
+    }
+  ],
+  "top_100_largest_files": [
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Age.of.Empires.II.Definitive.Edition-CODEX\\codex-age.of.empires.ii.definitive.edition.iso",
+      "name": "codex-age.of.empires.ii.definitive.edition.iso",
+      "size": 38872481792,
+      "mtime": 1776605467.687602,
+      "mtime_iso": "2026-04-19T13:31:07.687602+00:00",
+      "ctime": 1776272368.7577586,
+      "ctime_iso": "2026-04-15T16:59:28.757759+00:00",
+      "location": "Downloads",
+      "extension": ".iso",
+      "is_recent_30d": false,
+      "size_formatted": "36.20 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\wsl\\{499c3e9f-9889-43e3-a608-526d3ce413d5}\\ext4.vhdx",
+      "name": "ext4.vhdx",
+      "size": 4731174912,
+      "mtime": 1791995248.8347292,
+      "mtime_iso": "2026-10-14T16:27:28.834729+00:00",
+      "ctime": 1791960032.8641732,
+      "ctime_iso": "2026-10-14T06:40:32.864173+00:00",
+      "location": "AppData/Local",
+      "extension": ".vhdx",
+      "is_recent_30d": false,
+      "size_formatted": "4.41 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Telegram Desktop\\Raja.Shivaji.2026.1080p.10Bit.WEB-DL.Hindi.5.1-Marathi.5.1.H.mkv",
+      "name": "Raja.Shivaji.2026.1080p.10Bit.WEB-DL.Hindi.5.1-Marathi.5.1.H.mkv",
+      "size": 3458899477,
+      "mtime": 1783350778.6529956,
+      "mtime_iso": "2026-07-06T15:12:58.652996+00:00",
+      "ctime": 1783348394.7053926,
+      "ctime_iso": "2026-07-06T14:33:14.705393+00:00",
+      "location": "Downloads",
+      "extension": ".mkv",
+      "is_recent_30d": false,
+      "size_formatted": "3.22 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Telegram Desktop\\Chhaava.2025.1080p.Hindi.WEB-DL.5.1.HC-ESub.x264-lol.Tv.mkv",
+      "name": "Chhaava.2025.1080p.Hindi.WEB-DL.5.1.HC-ESub.x264-lol.Tv.mkv",
+      "size": 3185252888,
+      "mtime": 1784974106.0711389,
+      "mtime_iso": "2026-07-25T10:08:26.071139+00:00",
+      "ctime": 1784971985.3929687,
+      "ctime_iso": "2026-07-25T09:33:05.392969+00:00",
+      "location": "Downloads",
+      "extension": ".mkv",
+      "is_recent_30d": false,
+      "size_formatted": "2.97 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Telegram Desktop\\Enola.Holmes.3.2026.1080p.NF.WEB-DL.DD5.1.x264-lol.is.mkv",
+      "name": "Enola.Holmes.3.2026.1080p.NF.WEB-DL.DD5.1.x264-lol.is.mkv",
+      "size": 3143511629,
+      "mtime": 1783409966.7312055,
+      "mtime_iso": "2026-07-07T07:39:26.731205+00:00",
+      "ctime": 1783409135.717983,
+      "ctime_iso": "2026-07-07T07:25:35.717983+00:00",
+      "location": "Downloads",
+      "extension": ".mkv",
+      "is_recent_30d": false,
+      "size_formatted": "2.93 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Telegram Desktop\\Bajirao Mastani (2015) Hindi 1080p BluRay x264 AAC 5.1 E.mkv",
+      "name": "Bajirao Mastani (2015) Hindi 1080p BluRay x264 AAC 5.1 E.mkv",
+      "size": 2983707810,
+      "mtime": 1790326470.6502528,
+      "mtime_iso": "2026-09-25T08:54:30.650253+00:00",
+      "ctime": 1790321750.3123803,
+      "ctime_iso": "2026-09-25T07:35:50.312380+00:00",
+      "location": "Downloads",
+      "extension": ".mkv",
+      "is_recent_30d": false,
+      "size_formatted": "2.78 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Telegram Desktop\\Dune_2021_1080p_BluRay_Tam_+_Tel_+_Hin_+_Mal_+_Kan_+_Eng_DD+5_1.mkv",
+      "name": "Dune_2021_1080p_BluRay_Tam_+_Tel_+_Hin_+_Mal_+_Kan_+_Eng_DD+5_1.mkv",
+      "size": 2771894920,
+      "mtime": 1783753336.5236638,
+      "mtime_iso": "2026-07-11T07:02:16.523664+00:00",
+      "ctime": 1783749348.4266708,
+      "ctime_iso": "2026-07-11T05:55:48.426671+00:00",
+      "location": "Downloads",
+      "extension": ".mkv",
+      "is_recent_30d": false,
+      "size_formatted": "2.58 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\2nd The Echo of Silence PVG-COET Pune\\2nd The Echo of Silence PVG-COET Pune\\videos\\00004.MTS",
+      "name": "00004.MTS",
+      "size": 2125056000,
+      "mtime": 1771523348.8065934,
+      "mtime_iso": "2026-02-19T17:49:08.806593+00:00",
+      "ctime": 1770973504.0,
+      "ctime_iso": "2026-02-13T09:05:04+00:00",
+      "location": "Downloads",
+      "extension": ".mts",
+      "is_recent_30d": false,
+      "size_formatted": "1.98 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\2nd The Echo of Silence PVG-COET Pune\\2nd The Echo of Silence PVG-COET Pune\\videos\\00005.MTS",
+      "name": "00005.MTS",
+      "size": 2124920832,
+      "mtime": 1771523382.235055,
+      "mtime_iso": "2026-02-19T17:49:42.235055+00:00",
+      "ctime": 1770974260.0,
+      "ctime_iso": "2026-02-13T09:17:40+00:00",
+      "location": "Downloads",
+      "extension": ".mts",
+      "is_recent_30d": false,
+      "size_formatted": "1.98 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\2nd The Echo of Silence PVG-COET Pune\\2nd The Echo of Silence PVG-COET Pune\\videos\\00006.MTS",
+      "name": "00006.MTS",
+      "size": 2124871680,
+      "mtime": 1771523415.0765927,
+      "mtime_iso": "2026-02-19T17:50:15.076593+00:00",
+      "ctime": 1770975016.0,
+      "ctime_iso": "2026-02-13T09:30:16+00:00",
+      "location": "Downloads",
+      "extension": ".mts",
+      "is_recent_30d": false,
+      "size_formatted": "1.98 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-15-20260920T180003Z-1-001.zip",
+      "name": "day-15-20260920T180003Z-1-001.zip",
+      "size": 2065754693,
+      "mtime": 1789932192.6329582,
+      "mtime_iso": "2026-09-20T19:23:12.632958+00:00",
+      "ctime": 1789927240.5335035,
+      "ctime_iso": "2026-09-20T18:00:40.533504+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "1.92 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Telegram Desktop\\Inheritance.2020.1080p.BluRay.x264.AAC5.1-[YTS.MX].mp4.fdmdownload",
+      "name": "Inheritance.2020.1080p.BluRay.x264.AAC5.1-[YTS.MX].mp4.fdmdownload",
+      "size": 1975517184,
+      "mtime": 1742060966.0,
+      "mtime_iso": "2025-03-15T17:49:26+00:00",
+      "ctime": 1794405109.0015366,
+      "ctime_iso": "2026-11-11T13:51:49.001537+00:00",
+      "location": "Downloads",
+      "extension": ".fdmdownload",
+      "is_recent_30d": true,
+      "size_formatted": "1.84 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Telegram Desktop\\Frankenstein 2025 WebRip 720p Hindi English AAC 5.1 x264 MSu.mkv",
+      "name": "Frankenstein 2025 WebRip 720p Hindi English AAC 5.1 x264 MSu.mkv",
+      "size": 1702165942,
+      "mtime": 1789058758.7683208,
+      "mtime_iso": "2026-09-10T16:45:58.768321+00:00",
+      "ctime": 1789056851.1524107,
+      "ctime_iso": "2026-09-10T16:14:11.152411+00:00",
+      "location": "Downloads",
+      "extension": ".mkv",
+      "is_recent_30d": false,
+      "size_formatted": "1.59 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-24-20260920T185944Z-1-001.zip",
+      "name": "day-24-20260920T185944Z-1-001.zip",
+      "size": 1558784812,
+      "mtime": 1789932893.2600555,
+      "mtime_iso": "2026-09-20T19:34:53.260056+00:00",
+      "ctime": 1789930806.4111695,
+      "ctime_iso": "2026-09-20T19:00:06.411170+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "1.45 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-23-20260920T185943Z-1-001.zip",
+      "name": "day-23-20260920T185943Z-1-001.zip",
+      "size": 1527823148,
+      "mtime": 1789932892.4948752,
+      "mtime_iso": "2026-09-20T19:34:52.494875+00:00",
+      "ctime": 1789930864.7138202,
+      "ctime_iso": "2026-09-20T19:01:04.713820+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "1.42 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-20-20260920T180013Z-1-001.zip",
+      "name": "day-20-20260920T180013Z-1-001.zip",
+      "size": 1520660266,
+      "mtime": 1789931477.9962342,
+      "mtime_iso": "2026-09-20T19:11:17.996234+00:00",
+      "ctime": 1789927259.3218412,
+      "ctime_iso": "2026-09-20T18:00:59.321841+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "1.42 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-37-20260920T200018Z-1-001.zip",
+      "name": "day-37-20260920T200018Z-1-001.zip",
+      "size": 1353416191,
+      "mtime": 1789935535.8920856,
+      "mtime_iso": "2026-09-20T20:18:55.892086+00:00",
+      "ctime": 1789934441.050035,
+      "ctime_iso": "2026-09-20T20:00:41.050035+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "1.26 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-29-20260920T194316Z-1-001.zip",
+      "name": "day-29-20260920T194316Z-1-001.zip",
+      "size": 1351016838,
+      "mtime": 1789934396.5496225,
+      "mtime_iso": "2026-09-20T19:59:56.549623+00:00",
+      "ctime": 1789933467.1862354,
+      "ctime_iso": "2026-09-20T19:44:27.186235+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "1.26 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Telegram Desktop\\Hachi.A.Dogs.Tale.2009.1080p.NF.WEB-DL.DDP5.1.AV1-Saon.mkv",
+      "name": "Hachi.A.Dogs.Tale.2009.1080p.NF.WEB-DL.DDP5.1.AV1-Saon.mkv",
+      "size": 1346559067,
+      "mtime": 1783309698.7790594,
+      "mtime_iso": "2026-07-06T03:48:18.779059+00:00",
+      "ctime": 1783308681.868523,
+      "ctime_iso": "2026-07-06T03:31:21.868523+00:00",
+      "location": "Downloads",
+      "extension": ".mkv",
+      "is_recent_30d": false,
+      "size_formatted": "1.25 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-28-20260920T191956Z-1-001.zip",
+      "name": "day-28-20260920T191956Z-1-001.zip",
+      "size": 1316619387,
+      "mtime": 1789933936.8987553,
+      "mtime_iso": "2026-09-20T19:52:16.898755+00:00",
+      "ctime": 1789932022.6519225,
+      "ctime_iso": "2026-09-20T19:20:22.651922+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "1.23 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Telegram Desktop\\Whisper_oF_The_Heart_Eng+jap_Dub_1080p_HD_!TG_@New_Anime_Movie_BY'.mkv",
+      "name": "Whisper_oF_The_Heart_Eng+jap_Dub_1080p_HD_!TG_@New_Anime_Movie_BY'.mkv",
+      "size": 1303504267,
+      "mtime": 1783773610.5812297,
+      "mtime_iso": "2026-07-11T12:40:10.581230+00:00",
+      "ctime": 1783773189.664871,
+      "ctime_iso": "2026-07-11T12:33:09.664871+00:00",
+      "location": "Downloads",
+      "extension": ".mkv",
+      "is_recent_30d": false,
+      "size_formatted": "1.21 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Telegram Desktop\\The.Life.List.2025.720p.WEB-DL.HIN-ENG.x264.ESub-lol.is.mkv",
+      "name": "The.Life.List.2025.720p.WEB-DL.HIN-ENG.x264.ESub-lol.is.mkv",
+      "size": 1291757469,
+      "mtime": 1789490254.9307542,
+      "mtime_iso": "2026-09-15T16:37:34.930754+00:00",
+      "ctime": 1789489074.6083837,
+      "ctime_iso": "2026-09-15T16:17:54.608384+00:00",
+      "location": "Downloads",
+      "extension": ".mkv",
+      "is_recent_30d": false,
+      "size_formatted": "1.20 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-30-20260920T194317Z-1-001.zip",
+      "name": "day-30-20260920T194317Z-1-001.zip",
+      "size": 1180322602,
+      "mtime": 1789934349.242879,
+      "mtime_iso": "2026-09-20T19:59:09.242879+00:00",
+      "ctime": 1789933426.8356817,
+      "ctime_iso": "2026-09-20T19:43:46.835682+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "1.10 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-25-20260920T191951Z-1-001.zip",
+      "name": "day-25-20260920T191951Z-1-001.zip",
+      "size": 1152573080,
+      "mtime": 1789933712.0420587,
+      "mtime_iso": "2026-09-20T19:48:32.042059+00:00",
+      "ctime": 1789932013.5635397,
+      "ctime_iso": "2026-09-20T19:20:13.563540+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "1.07 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-38-20260920T200020Z-1-001.zip",
+      "name": "day-38-20260920T200020Z-1-001.zip",
+      "size": 1116161221,
+      "mtime": 1789935498.77466,
+      "mtime_iso": "2026-09-20T20:18:18.774660+00:00",
+      "ctime": 1789934508.503296,
+      "ctime_iso": "2026-09-20T20:01:48.503296+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "1.04 GB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-19-20260920T180011Z-1-001.zip",
+      "name": "day-19-20260920T180011Z-1-001.zip",
+      "size": 1036008872,
+      "mtime": 1789930652.5202913,
+      "mtime_iso": "2026-09-20T18:57:32.520291+00:00",
+      "ctime": 1789927232.2269194,
+      "ctime_iso": "2026-09-20T18:00:32.226919+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "988.02 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-26-20260920T191951Z-1-001.zip",
+      "name": "day-26-20260920T191951Z-1-001.zip",
+      "size": 1016806560,
+      "mtime": 1789933549.6817875,
+      "mtime_iso": "2026-09-20T19:45:49.681787+00:00",
+      "ctime": 1789932037.8199208,
+      "ctime_iso": "2026-09-20T19:20:37.819921+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "969.70 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-10-20260920T023945Z-1-001.zip",
+      "name": "day-10-20260920T023945Z-1-001.zip",
+      "size": 926399143,
+      "mtime": 1789926809.1610363,
+      "mtime_iso": "2026-09-20T17:53:29.161036+00:00",
+      "ctime": 1789872011.865178,
+      "ctime_iso": "2026-09-20T02:40:11.865178+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "883.48 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Unconfirmed 616269.crdownload",
+      "name": "Unconfirmed 616269.crdownload",
+      "size": 903872512,
+      "mtime": 1789927198.148955,
+      "mtime_iso": "2026-09-20T17:59:58.148955+00:00",
+      "ctime": 1789923614.0331442,
+      "ctime_iso": "2026-09-20T17:00:14.033144+00:00",
+      "location": "Downloads",
+      "extension": ".crdownload",
+      "is_recent_30d": false,
+      "size_formatted": "862.00 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Dark-Angels-Masquerade-of-Shadows.exe",
+      "name": "Dark-Angels-Masquerade-of-Shadows.exe",
+      "size": 889600848,
+      "mtime": 1794236298.2816405,
+      "mtime_iso": "2026-11-09T14:58:18.281641+00:00",
+      "ctime": 1794235611.4917755,
+      "ctime_iso": "2026-11-09T14:46:51.491776+00:00",
+      "location": "Downloads",
+      "extension": ".exe",
+      "is_recent_30d": true,
+      "size_formatted": "848.39 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-36-20260920T200016Z-1-001.zip",
+      "name": "day-36-20260920T200016Z-1-001.zip",
+      "size": 885409281,
+      "mtime": 1789935388.1946807,
+      "mtime_iso": "2026-09-20T20:16:28.194681+00:00",
+      "ctime": 1789934444.1151419,
+      "ctime_iso": "2026-09-20T20:00:44.115142+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "844.39 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-13-20260920T172408Z-1-001.zip",
+      "name": "day-13-20260920T172408Z-1-001.zip",
+      "size": 871614048,
+      "mtime": 1789927728.7333329,
+      "mtime_iso": "2026-09-20T18:08:48.733333+00:00",
+      "ctime": 1789925081.750174,
+      "ctime_iso": "2026-09-20T17:24:41.750174+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "831.24 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\4308-windows-0.4.4-d7bf02fa-9eca-41d6-8694-173d626847bf.exe",
+      "name": "4308-windows-0.4.4-d7bf02fa-9eca-41d6-8694-173d626847bf.exe",
+      "size": 861225552,
+      "mtime": 1791999179.3316102,
+      "mtime_iso": "2026-10-14T17:32:59.331610+00:00",
+      "ctime": 1791995887.6111543,
+      "ctime_iso": "2026-10-14T16:38:07.611154+00:00",
+      "location": "Downloads",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "821.33 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\2nd The Echo of Silence PVG-COET Pune\\2nd The Echo of Silence PVG-COET Pune\\videos\\00007.MTS",
+      "name": "00007.MTS",
+      "size": 858998784,
+      "mtime": 1771523429.0642502,
+      "mtime_iso": "2026-02-19T17:50:29.064250+00:00",
+      "ctime": 1770975320.0,
+      "ctime_iso": "2026-02-13T09:35:20+00:00",
+      "location": "Downloads",
+      "extension": ".mts",
+      "is_recent_30d": false,
+      "size_formatted": "819.21 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-27-20260920T191954Z-1-001.zip",
+      "name": "day-27-20260920T191954Z-1-001.zip",
+      "size": 846568714,
+      "mtime": 1789933370.5150125,
+      "mtime_iso": "2026-09-20T19:42:50.515013+00:00",
+      "ctime": 1789932041.5150993,
+      "ctime_iso": "2026-09-20T19:20:41.515099+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "807.35 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-18-20260920T180010Z-1-001.zip",
+      "name": "day-18-20260920T180010Z-1-001.zip",
+      "size": 844260745,
+      "mtime": 1789930323.7210991,
+      "mtime_iso": "2026-09-20T18:52:03.721099+00:00",
+      "ctime": 1789927230.3083067,
+      "ctime_iso": "2026-09-20T18:00:30.308307+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "805.15 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-15-20260920T180003Z-1-002.zip",
+      "name": "day-15-20260920T180003Z-1-002.zip",
+      "size": 785312666,
+      "mtime": 1789930203.9587727,
+      "mtime_iso": "2026-09-20T18:50:03.958773+00:00",
+      "ctime": 1789927241.6086783,
+      "ctime_iso": "2026-09-20T18:00:41.608678+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "748.93 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-33-20260920T200013Z-1-001.zip",
+      "name": "day-33-20260920T200013Z-1-001.zip",
+      "size": 749435576,
+      "mtime": 1789935291.954275,
+      "mtime_iso": "2026-09-20T20:14:51.954275+00:00",
+      "ctime": 1789934431.0069594,
+      "ctime_iso": "2026-09-20T20:00:31.006959+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "714.72 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-22-20260920T185942Z-1-001.zip",
+      "name": "day-22-20260920T185942Z-1-001.zip",
+      "size": 735694032,
+      "mtime": 1789931935.9799488,
+      "mtime_iso": "2026-09-20T19:18:55.979949+00:00",
+      "ctime": 1789930804.4054592,
+      "ctime_iso": "2026-09-20T19:00:04.405459+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "701.61 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-35-20260920T200014Z-1-001.zip",
+      "name": "day-35-20260920T200014Z-1-001.zip",
+      "size": 667292588,
+      "mtime": 1789935224.7749524,
+      "mtime_iso": "2026-09-20T20:13:44.774952+00:00",
+      "ctime": 1789934433.4890852,
+      "ctime_iso": "2026-09-20T20:00:33.489085+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "636.38 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-14-20260920T172411Z-1-001.zip",
+      "name": "day-14-20260920T172411Z-1-001.zip",
+      "size": 633279125,
+      "mtime": 1789927628.2930188,
+      "mtime_iso": "2026-09-20T18:07:08.293019+00:00",
+      "ctime": 1789925112.975405,
+      "ctime_iso": "2026-09-20T17:25:12.975405+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "603.94 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1 (2).zip",
+      "name": "kotaemon-dealwise-phase1 (2).zip",
+      "size": 596620999,
+      "mtime": 1794290024.1001122,
+      "mtime_iso": "2026-11-10T05:53:44.100112+00:00",
+      "ctime": 1794289934.4970043,
+      "ctime_iso": "2026-11-10T05:52:14.497004+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": true,
+      "size_formatted": "568.98 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-11-20260920T170010Z-1-001.zip",
+      "name": "day-11-20260920T170010Z-1-001.zip",
+      "size": 541112374,
+      "mtime": 1789927458.6288552,
+      "mtime_iso": "2026-09-20T18:04:18.628855+00:00",
+      "ctime": 1789923635.5398498,
+      "ctime_iso": "2026-09-20T17:00:35.539850+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "516.04 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-31-20260920T194318Z-1-001.zip",
+      "name": "day-31-20260920T194318Z-1-001.zip",
+      "size": 521039037,
+      "mtime": 1789934051.7076826,
+      "mtime_iso": "2026-09-20T19:54:11.707683+00:00",
+      "ctime": 1789933422.421406,
+      "ctime_iso": "2026-09-20T19:43:42.421406+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "496.90 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-21-20260920T180014Z-1-001.zip",
+      "name": "day-21-20260920T180014Z-1-001.zip",
+      "size": 497048605,
+      "mtime": 1789929495.0758908,
+      "mtime_iso": "2026-09-20T18:38:15.075891+00:00",
+      "ctime": 1789927240.612095,
+      "ctime_iso": "2026-09-20T18:00:40.612095+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "474.02 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Perplexity\\Comet\\Application\\141.1.7390.25831\\Installer\\chrome.7z",
+      "name": "chrome.7z",
+      "size": 461418726,
+      "mtime": 1762615490.976706,
+      "mtime_iso": "2025-11-08T15:24:50.976706+00:00",
+      "ctime": 1762615490.975705,
+      "ctime_iso": "2025-11-08T15:24:50.975705+00:00",
+      "location": "AppData/Local",
+      "extension": ".7z",
+      "is_recent_30d": false,
+      "size_formatted": "440.04 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-32-20260920T194318Z-1-001.zip",
+      "name": "day-32-20260920T194318Z-1-001.zip",
+      "size": 425903044,
+      "mtime": 1789933984.15296,
+      "mtime_iso": "2026-09-20T19:53:04.152960+00:00",
+      "ctime": 1789933421.8356364,
+      "ctime_iso": "2026-09-20T19:43:41.835636+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "406.17 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-5-20260920T172356Z-1-001.zip",
+      "name": "day-5-20260920T172356Z-1-001.zip",
+      "size": 416851146,
+      "mtime": 1789927394.350265,
+      "mtime_iso": "2026-09-20T18:03:14.350265+00:00",
+      "ctime": 1789925057.7823246,
+      "ctime_iso": "2026-09-20T17:24:17.782325+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "397.54 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\360extremebrowser\\Chrome\\Application\\22.3.5116.64\\installer\\chrome.7z",
+      "name": "chrome.7z",
+      "size": 405921539,
+      "mtime": 1756133599.5537827,
+      "mtime_iso": "2025-08-25T14:53:19.553783+00:00",
+      "ctime": 1756133598.9795847,
+      "ctime_iso": "2025-08-25T14:53:18.979585+00:00",
+      "location": "AppData/Local",
+      "extension": ".7z",
+      "is_recent_30d": false,
+      "size_formatted": "387.12 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-34-20260920T200013Z-1-001.zip",
+      "name": "day-34-20260920T200013Z-1-001.zip",
+      "size": 388858903,
+      "mtime": 1789934901.9891555,
+      "mtime_iso": "2026-09-20T20:08:21.989156+00:00",
+      "ctime": 1789934430.034587,
+      "ctime_iso": "2026-09-20T20:00:30.034587+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "370.84 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Roaming\\Code\\CachedExtensionVSIXs\\openai.chatgpt-26.1111.21308-win32-x64",
+      "name": "openai.chatgpt-26.1111.21308-win32-x64",
+      "size": 387703950,
+      "mtime": 1794563293.3692105,
+      "mtime_iso": "2026-11-13T09:48:13.369210+00:00",
+      "ctime": 1794563166.073435,
+      "ctime_iso": "2026-11-13T09:46:06.073435+00:00",
+      "location": "AppData/Roaming",
+      "extension": ".21308-win32-x64",
+      "is_recent_30d": true,
+      "size_formatted": "369.74 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\OpenAI\\Codex\\bin\\69066b736e1e17a4\\codex.exe",
+      "name": "codex.exe",
+      "size": 353628464,
+      "mtime": 1784910357.0230937,
+      "mtime_iso": "2026-07-24T16:25:57.023094+00:00",
+      "ctime": 1785062785.0386193,
+      "ctime_iso": "2026-07-26T10:46:25.038619+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "337.25 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Opera\\140.0.6074.18\\opera_browser.dll",
+      "name": "opera_browser.dll",
+      "size": 292389320,
+      "mtime": 1794373813.886445,
+      "mtime_iso": "2026-11-11T05:10:13.886445+00:00",
+      "ctime": 1794561695.5301335,
+      "ctime_iso": "2026-11-13T09:21:35.530133+00:00",
+      "location": "AppData/Local",
+      "extension": ".dll",
+      "is_recent_30d": true,
+      "size_formatted": "278.84 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp\\vscode-stable-user-x64\\CodeSetup-stable-69047191fc427f2f92828279aae1d90d8eeda7ab.exe",
+      "name": "CodeSetup-stable-69047191fc427f2f92828279aae1d90d8eeda7ab.exe",
+      "size": 286108864,
+      "mtime": 1794492646.7586722,
+      "mtime_iso": "2026-11-12T14:10:46.758672+00:00",
+      "ctime": 1794492502.3577,
+      "ctime_iso": "2026-11-12T14:08:22.357700+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": true,
+      "size_formatted": "272.85 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Freebuff-0.0.202-win-x64.exe",
+      "name": "Freebuff-0.0.202-win-x64.exe",
+      "size": 270923128,
+      "mtime": 1794410435.1776419,
+      "mtime_iso": "2026-11-11T15:20:35.177642+00:00",
+      "ctime": 1794410077.8225694,
+      "ctime_iso": "2026-11-11T15:14:37.822569+00:00",
+      "location": "Downloads",
+      "extension": ".exe",
+      "is_recent_30d": true,
+      "size_formatted": "258.37 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\@codebufffreebuff-desktop-updater\\installer.exe",
+      "name": "installer.exe",
+      "size": 270923128,
+      "mtime": 1794410435.1776419,
+      "mtime_iso": "2026-11-11T15:20:35.177642+00:00",
+      "ctime": 1794410961.9671855,
+      "ctime_iso": "2026-11-11T15:29:21.967185+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": true,
+      "size_formatted": "258.37 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Perplexity\\Comet\\Application\\141.1.7390.25831\\chrome.dll",
+      "name": "chrome.dll",
+      "size": 265012088,
+      "mtime": 1761054872.0,
+      "mtime_iso": "2025-10-21T13:54:32+00:00",
+      "ctime": 1762615500.103246,
+      "ctime_iso": "2025-11-08T15:25:00.103246+00:00",
+      "location": "AppData/Local",
+      "extension": ".dll",
+      "is_recent_30d": false,
+      "size_formatted": "252.74 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\wps_download\\eaf19e78da1037899ada3bfea5ffe5ae-16_setup_XA_mui_Free.exe.600.1001.exe",
+      "name": "eaf19e78da1037899ada3bfea5ffe5ae-16_setup_XA_mui_Free.exe.600.1001.exe",
+      "size": 258399256,
+      "mtime": 1751876883.0012984,
+      "mtime_iso": "2025-07-07T08:28:03.001298+00:00",
+      "ctime": 1751876764.9004881,
+      "ctime_iso": "2025-07-07T08:26:04.900488+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "246.43 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Vishnu_Sahasranamam_Full_Version_Original.mp4",
+      "name": "Vishnu_Sahasranamam_Full_Version_Original.mp4",
+      "size": 251526650,
+      "mtime": 1756577739.8645747,
+      "mtime_iso": "2025-08-30T18:15:39.864575+00:00",
+      "ctime": 1756577431.3721795,
+      "ctime_iso": "2025-08-30T18:10:31.372180+00:00",
+      "location": "Downloads",
+      "extension": ".mp4",
+      "is_recent_30d": false,
+      "size_formatted": "239.87 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Antigravity.exe",
+      "name": "Antigravity.exe",
+      "size": 245644592,
+      "mtime": 1775578067.6969888,
+      "mtime_iso": "2026-04-07T16:07:47.696989+00:00",
+      "ctime": 1775577996.9476864,
+      "ctime_iso": "2026-04-07T16:06:36.947686+00:00",
+      "location": "Downloads",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "234.26 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\cursor\\Cursor.exe",
+      "name": "Cursor.exe",
+      "size": 239315240,
+      "mtime": 1794155146.0,
+      "mtime_iso": "2026-11-08T16:25:46+00:00",
+      "ctime": 1791708269.248368,
+      "ctime_iso": "2026-10-11T08:44:29.248368+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": true,
+      "size_formatted": "228.23 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+      "name": "Code.exe",
+      "size": 238453048,
+      "mtime": 1794321412.0,
+      "mtime_iso": "2026-11-10T14:36:52+00:00",
+      "ctime": 1764520073.1866755,
+      "ctime_iso": "2025-11-30T16:27:53.186676+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": true,
+      "size_formatted": "227.41 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\VSCodeUserSetup-x64-1.139.1.exe",
+      "name": "VSCodeUserSetup-x64-1.139.1.exe",
+      "size": 232909888,
+      "mtime": 1791049434.9059765,
+      "mtime_iso": "2026-10-03T17:43:54.905977+00:00",
+      "ctime": 1791047325.0919297,
+      "ctime_iso": "2026-10-03T17:08:45.091930+00:00",
+      "location": "Downloads",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "222.12 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Proton\\Drive\\ProtonDrive.exe",
+      "name": "ProtonDrive.exe",
+      "size": 230623872,
+      "mtime": 1770805940.0,
+      "mtime_iso": "2026-02-11T10:32:20+00:00",
+      "ctime": 1770805940.0,
+      "ctime_iso": "2026-02-11T10:32:20+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "219.94 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\Antigravity IDE.exe",
+      "name": "Antigravity IDE.exe",
+      "size": 228699760,
+      "mtime": 1781681812.3772511,
+      "mtime_iso": "2026-06-17T07:36:52.377251+00:00",
+      "ctime": 1781681577.3317666,
+      "ctime_iso": "2026-06-17T07:32:57.331767+00:00",
+      "location": "Downloads",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "218.11 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Antigravity\\Antigravity.exe",
+      "name": "Antigravity.exe",
+      "size": 222855680,
+      "mtime": 1781197214.0,
+      "mtime_iso": "2026-06-11T17:00:14+00:00",
+      "ctime": 1781681397.3763144,
+      "ctime_iso": "2026-06-17T07:29:57.376314+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "212.53 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\360extremebrowser\\Chrome\\Application\\22.3.5116.64\\chrome.dll",
+      "name": "chrome.dll",
+      "size": 216496264,
+      "mtime": 1752120480.0,
+      "mtime_iso": "2025-07-10T04:08:00+00:00",
+      "ctime": 1756133598.175727,
+      "ctime_iso": "2025-08-25T14:53:18.175727+00:00",
+      "location": "AppData/Local",
+      "extension": ".dll",
+      "is_recent_30d": false,
+      "size_formatted": "206.47 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\jdk-23.0.2_windows-x64_bin.exe",
+      "name": "jdk-23.0.2_windows-x64_bin.exe",
+      "size": 215243888,
+      "mtime": 1759127799.498529,
+      "mtime_iso": "2025-09-29T06:36:39.498529+00:00",
+      "ctime": 1759127293.4671404,
+      "ctime_iso": "2025-09-29T06:28:13.467140+00:00",
+      "location": "Downloads",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "205.27 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\ProtonPass\\app-1.34.2\\ProtonPass.exe",
+      "name": "ProtonPass.exe",
+      "size": 210932464,
+      "mtime": 1772259738.5227954,
+      "mtime_iso": "2026-02-28T06:22:18.522795+00:00",
+      "ctime": 1772259734.9823072,
+      "ctime_iso": "2026-02-28T06:22:14.982307+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "201.16 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Antigravity IDE\\Antigravity IDE.exe",
+      "name": "Antigravity IDE.exe",
+      "size": 210848768,
+      "mtime": 1794355252.0,
+      "mtime_iso": "2026-11-11T00:00:52+00:00",
+      "ctime": 1794633262.2578516,
+      "ctime_iso": "2026-11-14T05:14:22.257852+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": true,
+      "size_formatted": "201.08 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp\\vscode-stable-user-x64-o0hip44byhd\\CodeSetup-stable-3.29.15.exe",
+      "name": "CodeSetup-stable-3.29.15.exe",
+      "size": 206953168,
+      "mtime": 1794283353.351375,
+      "mtime_iso": "2026-11-10T04:02:33.351375+00:00",
+      "ctime": 1794283024.801343,
+      "ctime_iso": "2026-11-10T03:57:04.801343+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": true,
+      "size_formatted": "197.37 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\MongoDBCompass\\app-1.46.11\\MongoDBCompass.exe",
+      "name": "MongoDBCompass.exe",
+      "size": 205813288,
+      "mtime": 1758261900.6774037,
+      "mtime_iso": "2025-09-19T06:05:00.677404+00:00",
+      "ctime": 1758261898.3101954,
+      "ctime_iso": "2025-09-19T06:04:58.310195+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "196.28 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\MongoDBCompass\\app-1.48.1\\MongoDBCompass.exe",
+      "name": "MongoDBCompass.exe",
+      "size": 204593192,
+      "mtime": 1762427886.8277626,
+      "mtime_iso": "2025-11-06T11:18:06.827763+00:00",
+      "ctime": 1762427883.9222033,
+      "ctime_iso": "2025-11-06T11:18:03.922203+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "195.12 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Microsoft\\OneDrive\\ListSync\\Common\\settings\\Microsoft.ListSync.Thumbnails.db",
+      "name": "Microsoft.ListSync.Thumbnails.db",
+      "size": 204406784,
+      "mtime": 1794670132.7611117,
+      "mtime_iso": "2026-11-14T15:28:52.761112+00:00",
+      "ctime": 1753853658.377223,
+      "ctime_iso": "2025-07-30T05:34:18.377223+00:00",
+      "location": "AppData/Local",
+      "extension": ".db",
+      "is_recent_30d": true,
+      "size_formatted": "194.94 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp\\antigravity-stable-user-x64\\AntigravitySetup-stable-71bedb45923debaf49871bdcb7c7d3a47918e247.exe",
+      "name": "AntigravitySetup-stable-71bedb45923debaf49871bdcb7c7d3a47918e247.exe",
+      "size": 199649432,
+      "mtime": 1794633214.3877237,
+      "mtime_iso": "2026-11-14T05:13:34.387724+00:00",
+      "ctime": 1794633115.589286,
+      "ctime_iso": "2026-11-14T05:11:55.589286+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": true,
+      "size_formatted": "190.40 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Perplexity\\Perplexity.exe",
+      "name": "Perplexity.exe",
+      "size": 188845344,
+      "mtime": 1744733406.0,
+      "mtime_iso": "2025-04-15T16:10:06+00:00",
+      "ctime": 1755326994.0789807,
+      "ctime_iso": "2025-08-16T06:49:54.078981+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "180.10 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\Freebuff.exe",
+      "name": "Freebuff.exe",
+      "size": 188826880,
+      "mtime": 1794357036.0,
+      "mtime_iso": "2026-11-11T00:30:36+00:00",
+      "ctime": 1794410881.1914704,
+      "ctime_iso": "2026-11-11T15:28:01.191470+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": true,
+      "size_formatted": "180.08 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\canva-updater\\pending\\Canva-Setup-1.116.0.exe",
+      "name": "Canva-Setup-1.116.0.exe",
+      "size": 183092224,
+      "mtime": 1758700801.228376,
+      "mtime_iso": "2025-09-24T08:00:01.228376+00:00",
+      "ctime": 1758700664.627886,
+      "ctime_iso": "2025-09-24T07:57:44.627886+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "174.61 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\canva-updater\\installer.exe",
+      "name": "installer.exe",
+      "size": 183062736,
+      "mtime": 1758002245.4264882,
+      "mtime_iso": "2025-09-16T05:57:25.426488+00:00",
+      "ctime": 1750056983.8318417,
+      "ctime_iso": "2025-06-16T06:56:23.831842+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "174.58 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-22-20260920T185942Z-1-001\\day-22\\4 Functions Scalar Multiplication & Addition TEAMWORK.mp4",
+      "name": "4 Functions Scalar Multiplication & Addition TEAMWORK.mp4",
+      "size": 180780800,
+      "mtime": 1793329835.8337655,
+      "mtime_iso": "2026-10-30T03:10:35.833766+00:00",
+      "ctime": 1767551458.0,
+      "ctime_iso": "2026-01-04T18:30:58+00:00",
+      "location": "Downloads",
+      "extension": ".mp4",
+      "is_recent_30d": true,
+      "size_formatted": "172.41 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-23-20260920T185943Z-1-001\\day-23\\11. What is Gradient Descent.mp4",
+      "name": "11. What is Gradient Descent.mp4",
+      "size": 178123199,
+      "mtime": 1793022558.8532338,
+      "mtime_iso": "2026-10-26T13:49:18.853234+00:00",
+      "ctime": 1767551534.0,
+      "ctime_iso": "2026-01-04T18:32:14+00:00",
+      "location": "Downloads",
+      "extension": ".mp4",
+      "is_recent_30d": true,
+      "size_formatted": "169.87 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Microsoft\\Edge\\User Data\\ProvenanceData\\2025.10.7.5\\vti-b-p32-visual.quant.ort",
+      "name": "vti-b-p32-visual.quant.ort",
+      "size": 176781560,
+      "mtime": 1759880114.0,
+      "mtime_iso": "2025-10-07T23:35:14+00:00",
+      "ctime": 1763804791.2951899,
+      "ctime_iso": "2025-11-22T09:46:31.295190+00:00",
+      "location": "AppData/Local",
+      "extension": ".ort",
+      "is_recent_30d": false,
+      "size_formatted": "168.59 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\VN\\models\\u2net.onnx",
+      "name": "u2net.onnx",
+      "size": 175997641,
+      "mtime": 1788274302.0,
+      "mtime_iso": "2026-09-01T14:51:42+00:00",
+      "ctime": 1788274302.0,
+      "ctime_iso": "2026-09-01T14:51:42+00:00",
+      "location": "AppData/Local",
+      "extension": ".onnx",
+      "is_recent_30d": false,
+      "size_formatted": "167.84 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Microsoft\\vscode-cpptools\\ipch\\b81fdcaffc4dd5e4\\MINIMAXI.ipch",
+      "name": "MINIMAXI.ipch",
+      "size": 174718976,
+      "mtime": 1787374109.256,
+      "mtime_iso": "2026-08-22T04:48:29.256000+00:00",
+      "ctime": 1787117573.931541,
+      "ctime_iso": "2026-08-19T05:32:53.931541+00:00",
+      "location": "AppData/Local",
+      "extension": ".ipch",
+      "is_recent_30d": false,
+      "size_formatted": "166.62 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\antigravity-updater\\pending\\Antigravity-x64.exe",
+      "name": "Antigravity-x64.exe",
+      "size": 173870872,
+      "mtime": 1794577141.145592,
+      "mtime_iso": "2026-11-13T13:39:01.145592+00:00",
+      "ctime": 1794577084.8960047,
+      "ctime_iso": "2026-11-13T13:38:04.896005+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": true,
+      "size_formatted": "165.82 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\MongoDBCompass\\packages\\MongoDBCompass-1.48.1-full.nupkg",
+      "name": "MongoDBCompass-1.48.1-full.nupkg",
+      "size": 166335612,
+      "mtime": 1762427881.445873,
+      "mtime_iso": "2025-11-06T11:18:01.445873+00:00",
+      "ctime": 1762427340.9345078,
+      "ctime_iso": "2025-11-06T11:09:00.934508+00:00",
+      "location": "AppData/Local",
+      "extension": ".nupkg",
+      "is_recent_30d": false,
+      "size_formatted": "158.63 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Microsoft\\Edge\\User Data\\component_crx_cache\\f081de18a604e95a175eaf4dd91b35b7f17ad4de24ee2f20eeb034c979bbcccb",
+      "name": "f081de18a604e95a175eaf4dd91b35b7f17ad4de24ee2f20eeb034c979bbcccb",
+      "size": 163024286,
+      "mtime": 1759882353.0,
+      "mtime_iso": "2025-10-08T00:12:33+00:00",
+      "ctime": 1759882353.0,
+      "ctime_iso": "2025-10-08T00:12:33+00:00",
+      "location": "AppData/Local",
+      "extension": "",
+      "is_recent_30d": false,
+      "size_formatted": "155.47 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-22-20260920T185942Z-1-001\\day-22\\6 Differentiation TEAMWORK.mp4",
+      "name": "6 Differentiation TEAMWORK.mp4",
+      "size": 159708632,
+      "mtime": 1793329839.5687633,
+      "mtime_iso": "2026-10-30T03:10:39.568763+00:00",
+      "ctime": 1767551456.0,
+      "ctime_iso": "2026-01-04T18:30:56+00:00",
+      "location": "Downloads",
+      "extension": ".mp4",
+      "is_recent_30d": true,
+      "size_formatted": "152.31 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-23-20260920T185943Z-1-001\\day-23\\8. What is Best Fit Line.mp4",
+      "name": "8. What is Best Fit Line.mp4",
+      "size": 157098254,
+      "mtime": 1793022562.845297,
+      "mtime_iso": "2026-10-26T13:49:22.845297+00:00",
+      "ctime": 1767551518.0,
+      "ctime_iso": "2026-01-04T18:31:58+00:00",
+      "location": "Downloads",
+      "extension": ".mp4",
+      "is_recent_30d": true,
+      "size_formatted": "149.82 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp\\vscode-stable-user-x64-n1pwdvtc09h\\CodeSetup-stable-3.29.15.exe.tmp",
+      "name": "CodeSetup-stable-3.29.15.exe.tmp",
+      "size": 154057789,
+      "mtime": 1794245754.2661479,
+      "mtime_iso": "2026-11-09T17:35:54.266148+00:00",
+      "ctime": 1794245383.891214,
+      "ctime_iso": "2026-11-09T17:29:43.891214+00:00",
+      "location": "AppData/Local",
+      "extension": ".tmp",
+      "is_recent_30d": true,
+      "size_formatted": "146.92 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\agy\\bin\\agy.exe",
+      "name": "agy.exe",
+      "size": 152573080,
+      "mtime": 1782545264.380378,
+      "mtime_iso": "2026-06-27T07:27:44.380378+00:00",
+      "ctime": 1782545265.559449,
+      "ctime_iso": "2026-06-27T07:27:45.559449+00:00",
+      "location": "AppData/Local",
+      "extension": ".exe",
+      "is_recent_30d": false,
+      "size_formatted": "145.51 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-23-20260920T185943Z-1-001\\day-23\\4. Supervised Machine Learning.mp4",
+      "name": "4. Supervised Machine Learning.mp4",
+      "size": 150442123,
+      "mtime": 1793022560.7806413,
+      "mtime_iso": "2026-10-26T13:49:20.780641+00:00",
+      "ctime": 1767551494.0,
+      "ctime_iso": "2026-01-04T18:31:34+00:00",
+      "location": "Downloads",
+      "extension": ".mp4",
+      "is_recent_30d": true,
+      "size_formatted": "143.47 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\DealWise-phase2\\DealWise\\.venv\\Lib\\site-packages\\lance\\lance.pyd",
+      "name": "lance.pyd",
+      "size": 148376064,
+      "mtime": 1794228757.4891207,
+      "mtime_iso": "2026-11-09T12:52:37.489121+00:00",
+      "ctime": 1794228543.2085562,
+      "ctime_iso": "2026-11-09T12:49:03.208556+00:00",
+      "location": "Downloads",
+      "extension": ".pyd",
+      "is_recent_30d": true,
+      "size_formatted": "141.50 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\kotaemon-dealwise-phase1\\kotaemon-main\\.venv\\Lib\\site-packages\\lance\\lance.pyd",
+      "name": "lance.pyd",
+      "size": 148376064,
+      "mtime": 1794228757.4891207,
+      "mtime_iso": "2026-11-09T12:52:37.489121+00:00",
+      "ctime": 1794228543.2085562,
+      "ctime_iso": "2026-11-09T12:49:03.208556+00:00",
+      "location": "Downloads",
+      "extension": ".pyd",
+      "is_recent_30d": true,
+      "size_formatted": "141.50 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\VN\\models\\ggml-base.bin",
+      "name": "ggml-base.bin",
+      "size": 147951465,
+      "mtime": 1786535982.0,
+      "mtime_iso": "2026-08-12T11:59:42+00:00",
+      "ctime": 1786535982.0,
+      "ctime_iso": "2026-08-12T11:59:42+00:00",
+      "location": "AppData/Local",
+      "extension": ".bin",
+      "is_recent_30d": false,
+      "size_formatted": "141.10 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\ProtonPass\\packages\\ProtonPass-1.34.2-full.nupkg",
+      "name": "ProtonPass-1.34.2-full.nupkg",
+      "size": 146016002,
+      "mtime": 1770351242.0,
+      "mtime_iso": "2026-02-06T04:14:02+00:00",
+      "ctime": 1772259720.777783,
+      "ctime_iso": "2026-02-28T06:22:00.777783+00:00",
+      "location": "AppData/Local",
+      "extension": ".nupkg",
+      "is_recent_30d": false,
+      "size_formatted": "139.25 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-12-20260920T172406Z-1-001.zip",
+      "name": "day-12-20260920T172406Z-1-001.zip",
+      "size": 145757439,
+      "mtime": 1789926689.1608768,
+      "mtime_iso": "2026-09-20T17:51:29.160877+00:00",
+      "ctime": 1789925068.3355489,
+      "ctime_iso": "2026-09-20T17:24:28.335549+00:00",
+      "location": "Downloads",
+      "extension": ".zip",
+      "is_recent_30d": false,
+      "size_formatted": "139.01 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\xgboost\\lib\\xgboost.dll",
+      "name": "xgboost.dll",
+      "size": 143588352,
+      "mtime": 1781277141.3051248,
+      "mtime_iso": "2026-06-12T15:12:21.305125+00:00",
+      "ctime": 1781277139.6904945,
+      "ctime_iso": "2026-06-12T15:12:19.690495+00:00",
+      "location": "AppData/Local",
+      "extension": ".dll",
+      "is_recent_30d": false,
+      "size_formatted": "136.94 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Microsoft VS Code\\69047191fc\\resources\\app\\node_modules.asar.unpacked\\@github\\copilot-sdk-win32-x64\\prebuilds\\win32-x64\\runtime.node",
+      "name": "runtime.node",
+      "size": 142354744,
+      "mtime": 1794321342.0,
+      "mtime_iso": "2026-11-10T14:35:42+00:00",
+      "ctime": 1794492695.8582127,
+      "ctime_iso": "2026-11-12T14:11:35.858213+00:00",
+      "location": "AppData/Local",
+      "extension": ".node",
+      "is_recent_30d": true,
+      "size_formatted": "135.76 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Downloads\\day-9-20260920T165956Z-1-001\\day-9\\12._Multi-dimensional_Arrays_&_Axes.mp4",
+      "name": "12._Multi-dimensional_Arrays_&_Axes.mp4",
+      "size": 136163829,
+      "mtime": 1790744677.5074587,
+      "mtime_iso": "2026-09-30T05:04:37.507459+00:00",
+      "ctime": 1767549672.0,
+      "ctime_iso": "2026-01-04T18:01:12+00:00",
+      "location": "Downloads",
+      "extension": ".mp4",
+      "is_recent_30d": false,
+      "size_formatted": "129.86 MB"
+    }
+  ]
+}

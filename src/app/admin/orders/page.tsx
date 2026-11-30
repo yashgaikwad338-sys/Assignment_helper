@@ -11,6 +11,9 @@ import {
   getEnquiries,
   createEnquiry,
   getOrderById,
+  regenerateOrderTrackingToken,
+  getEnquiryFileSignedUrl,
+  updateOrderDeliveryDetails,
 } from '@/app/actions/orders'
 import { getCustomers } from '@/app/actions/customers'
 import { getWriters, WriterWithMetrics } from '@/app/actions/writers'
@@ -29,6 +32,7 @@ import {
   PaymentMethod,
   OrderFile,
   OrderFileType,
+  DeliveryMethod,
 } from '@/lib/types'
 import { attachOrderFile, deleteOrderFile } from '@/app/actions/order-files'
 import { formatPaise, rupeesToPaise, paiseToRupees } from '@/lib/currency'
@@ -133,6 +137,8 @@ export default function OrdersPage() {
   } | null>(null)
   const [loadingDetails, setLoadingDetails] = useState(false)
   const [settings, setSettings] = useState<AppSettings | null>(null)
+  const [copiedOrderId, setCopiedOrderId] = useState<string | null>(null)
+  const [isRegeneratingToken, setIsRegeneratingToken] = useState(false)
 
   // Attach File Modal state
   const [showAttachFileModal, setShowAttachFileModal] = useState(false)
@@ -155,6 +161,7 @@ export default function OrdersPage() {
   const [isPending, startTransition] = useTransition()
 
   // Form states for New Order
+  const [orderEnquiryId, setOrderEnquiryId] = useState<string | null>(null)
   const [orderCustomerType, setOrderCustomerType] = useState<'existing' | 'new'>('existing')
   const [selectedCustomerId, setSelectedCustomerId] = useState('')
   const [newCustName, setNewCustName] = useState('')
@@ -174,6 +181,14 @@ export default function OrdersPage() {
     internalDeadline?: string
     general?: string
   }>({})
+
+  // Delivery Management States
+  const [isEditingDelivery, setIsEditingDelivery] = useState(false)
+  const [deliveryMethodInput, setDeliveryMethodInput] = useState<DeliveryMethod>('digital_only')
+  const [deliveryAddressInput, setDeliveryAddressInput] = useState('')
+  const [deliveryNotesInput, setDeliveryNotesInput] = useState('')
+  const [deliveryActionNote, setDeliveryActionNote] = useState('')
+  const [showDeliveryActionModal, setShowDeliveryActionModal] = useState<'deliver' | 'reschedule' | null>(null)
 
   const getOrderAdvanceInfo = (order: Order) => {
     const confirmed = (order.customer_payments || [])
@@ -397,11 +412,13 @@ export default function OrdersPage() {
         deliveryAddress: orderDeliveryAddress,
         deliveryNotes: orderDeliveryNotes,
         initialStatus: 'awaiting_advance',
+        enquiryId: orderEnquiryId || undefined,
       })
 
       if (res.success && res.data) {
         setShowNewOrderModal(false)
         // Reset form
+        setOrderEnquiryId(null)
         setOrderSubject('')
         setNewCustName('')
         setNewCustPhone('')
@@ -507,8 +524,88 @@ export default function OrdersPage() {
     setLoadingDetails(false)
     if (res.success && res.data) {
       setSelectedOrderDetails(res.data)
+      setDeliveryMethodInput((res.data.order.delivery_method as DeliveryMethod) || 'digital_only')
+      setDeliveryAddressInput(res.data.order.delivery_address || '')
+      setDeliveryNotesInput(res.data.order.delivery_notes || '')
+      setIsEditingDelivery(false)
     } else {
       setError(res.error || 'Could not load order details')
+    }
+  }
+
+  // Save Delivery Details
+  const handleSaveDeliveryDetails = () => {
+    if (!selectedOrderDetails) return
+    startTransition(async () => {
+      setError(null)
+      const res = await updateOrderDeliveryDetails({
+        orderId: selectedOrderDetails.order.id,
+        deliveryMethod: deliveryMethodInput,
+        deliveryAddress: deliveryAddressInput,
+        deliveryNotes: deliveryNotesInput,
+      })
+      if (res.success) {
+        flashSuccess('Delivery details updated successfully!')
+        setIsEditingDelivery(false)
+        loadData()
+        viewOrderDetails(selectedOrderDetails.order.id)
+      } else {
+        setError(res.error || 'Failed to update delivery details')
+      }
+    })
+  }
+
+  // Submit Delivery Action (Delivered or Reschedule)
+  const handleDeliveryActionSubmit = (action: 'deliver' | 'reschedule') => {
+    if (!selectedOrderDetails) return
+    startTransition(async () => {
+      setError(null)
+      const newStatus = action === 'deliver' ? 'delivered' : 'ready_for_delivery'
+      const auditNote =
+        action === 'deliver'
+          ? `Delivered to student. Proof/Notes: ${deliveryActionNote.trim() || 'Handed over successfully.'}`
+          : `Delivery attempt rescheduled. Reason: ${deliveryActionNote.trim() || 'Student unavailable, rescheduled.'}`
+
+      const res = await updateOrderDeliveryDetails({
+        orderId: selectedOrderDetails.order.id,
+        deliveryMethod: (selectedOrderDetails.order.delivery_method as DeliveryMethod) || 'digital_only',
+        newStatus,
+        note: auditNote,
+      })
+      if (res.success) {
+        flashSuccess(
+          action === 'deliver'
+            ? 'Order marked as Delivered successfully!'
+            : 'Delivery rescheduled. Order kept in Ready for Delivery.'
+        )
+        setShowDeliveryActionModal(null)
+        setDeliveryActionNote('')
+        loadData()
+        viewOrderDetails(selectedOrderDetails.order.id)
+      } else {
+        setError(res.error || 'Failed to update delivery status')
+      }
+    })
+  }
+
+  // Tracking Token Revocation & Regeneration
+  const handleRegenerateToken = async (orderId: string) => {
+    if (
+      !window.confirm(
+        'Are you sure you want to revoke the existing tracking link? The customer will immediately lose access through the old link.'
+      )
+    ) {
+      return
+    }
+    setIsRegeneratingToken(true)
+    const res = await regenerateOrderTrackingToken(orderId)
+    setIsRegeneratingToken(false)
+    if (res.success && res.data) {
+      flashSuccess('Tracking link revoked and regenerated! New link is active.')
+      await viewOrderDetails(orderId)
+      loadData()
+    } else {
+      setError(res.error || 'Failed to regenerate tracking link.')
     }
   }
 
@@ -632,7 +729,10 @@ export default function OrdersPage() {
             + Record Enquiry
           </button>
           <button
-            onClick={() => setShowNewOrderModal(true)}
+            onClick={() => {
+              setOrderEnquiryId(null)
+              setShowNewOrderModal(true)
+            }}
             className="text-xs font-semibold px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 shadow-sm transition-colors flex items-center gap-1.5"
           >
             <span>➕</span>
@@ -730,7 +830,10 @@ export default function OrdersPage() {
                     : 'Get started by creating your first order or converting an enquiry.'}
                 </p>
                 <button
-                  onClick={() => setShowNewOrderModal(true)}
+                  onClick={() => {
+                    setOrderEnquiryId(null)
+                    setShowNewOrderModal(true)
+                  }}
                   className="mt-4 px-4 py-2 bg-gray-900 text-white rounded-lg text-xs font-semibold hover:bg-gray-800"
                 >
                   + Create New Order
@@ -981,6 +1084,31 @@ export default function OrdersPage() {
                         <span>Deadline: {new Date(enq.requested_deadline).toLocaleDateString()}</span>
                       )}
                     </div>
+                    {/* Enquiry Attachments Badges with Direct Signed Preview */}
+                    {enq.attachments && Array.isArray(enq.attachments) && enq.attachments.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mt-2">
+                        {enq.attachments.map((att: any, idx: number) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={async () => {
+                              const urlRes = await getEnquiryFileSignedUrl(att.storage_path)
+                              if (urlRes.success && urlRes.data?.signedUrl) {
+                                window.open(urlRes.data.signedUrl, '_blank')
+                              } else {
+                                setError(urlRes.error || 'Failed to open file preview')
+                              }
+                            }}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-[11px] font-medium transition-colors"
+                            title="Click to preview/download customer file"
+                          >
+                            <span>📎</span>
+                            <span className="truncate max-w-[140px]">{att.file_name}</span>
+                            <span className="text-[10px] text-indigo-400">({(att.file_size / 1024).toFixed(0)} KB)</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                   <div className="flex items-center gap-2">
                     <a
@@ -996,6 +1124,7 @@ export default function OrdersPage() {
                     {enq.status !== 'converted' && (
                       <button
                         onClick={() => {
+                          setOrderEnquiryId(enq.id)
                           setOrderCustomerType('new')
                           setNewCustName(enq.customer_name)
                           setNewCustPhone(enq.customer_phone)
@@ -1701,6 +1830,300 @@ export default function OrdersPage() {
                   )
                 })()}
               </div>
+            </div>
+
+            {/* Doorstep Delivery & Fulfillment Card */}
+            <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-3">
+              <div className="flex items-center justify-between border-b pb-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-base">
+                    {selectedOrderDetails.order.delivery_method === 'digital_only'
+                      ? '💻'
+                      : selectedOrderDetails.order.delivery_method === 'hand_delivery'
+                      ? '🛵'
+                      : selectedOrderDetails.order.delivery_method === 'courier'
+                      ? '📦'
+                      : '🏪'}
+                  </span>
+                  <div>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-gray-800">
+                      Doorstep Delivery & Fulfillment
+                    </h4>
+                    <p className="text-[11px] text-gray-500">
+                      Method: <span className="font-semibold text-gray-700 capitalize">
+                        {(selectedOrderDetails.order.delivery_method || 'digital_only').replace(/_/g, ' ')}
+                      </span>
+                      {selectedOrderDetails.order.delivered_at && (
+                        <span> • Delivered on {new Date(selectedOrderDetails.order.delivered_at).toLocaleString('en-IN')}</span>
+                      )}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+                      selectedOrderDetails.order.delivered_at ||
+                      selectedOrderDetails.order.status === 'delivered' ||
+                      selectedOrderDetails.order.status === 'completed'
+                        ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                        : selectedOrderDetails.order.status === 'ready_for_delivery'
+                        ? 'bg-cyan-100 text-cyan-800 border-cyan-300'
+                        : 'bg-gray-100 text-gray-600 border-gray-200'
+                    }`}
+                  >
+                    {selectedOrderDetails.order.delivered_at ||
+                    selectedOrderDetails.order.status === 'delivered' ||
+                    selectedOrderDetails.order.status === 'completed'
+                      ? 'Delivered ✓'
+                      : selectedOrderDetails.order.status === 'ready_for_delivery'
+                      ? 'Ready for Dispatch'
+                      : 'Scheduled'}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsEditingDelivery(!isEditingDelivery)}
+                    className="text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded hover:bg-indigo-100"
+                  >
+                    {isEditingDelivery ? 'Cancel' : 'Edit'}
+                  </button>
+                </div>
+              </div>
+
+              {/* Delivery Details Editor or Display */}
+              {isEditingDelivery ? (
+                <div className="bg-gray-50 p-3 rounded-lg border border-gray-200 space-y-3 text-xs">
+                  <div>
+                    <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                      Fulfillment Method
+                    </label>
+                    <select
+                      value={deliveryMethodInput}
+                      onChange={(e) => setDeliveryMethodInput(e.target.value as DeliveryMethod)}
+                      className="w-full px-2.5 py-1.5 border border-gray-300 rounded bg-white text-xs"
+                    >
+                      <option value="digital_only">Digital Only (Scan & PDF Download)</option>
+                      <option value="hand_delivery">Hand Delivery (Pune Doorstep / Campus)</option>
+                      <option value="courier">Speed Courier (Tracked Dispatch)</option>
+                      <option value="pickup">Self-Pickup (Pune Center)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                      Delivery Address / Location
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={deliveryAddressInput}
+                      onChange={(e) => setDeliveryAddressInput(e.target.value)}
+                      placeholder="Hostel, apartment, college gate or landmark in Pune..."
+                      className="w-full px-2.5 py-1.5 border border-gray-300 rounded bg-white text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-gray-700 mb-1">
+                      Delivery Instructions & Courier / Handover Notes
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={deliveryNotesInput}
+                      onChange={(e) => setDeliveryNotesInput(e.target.value)}
+                      placeholder="Contact person, phone on arrival, gate number, or courier tracking #..."
+                      className="w-full px-2.5 py-1.5 border border-gray-300 rounded bg-white text-xs"
+                    />
+                  </div>
+
+                  <div className="flex justify-end gap-2 pt-1 border-t">
+                    <button
+                      type="button"
+                      onClick={() => setIsEditingDelivery(false)}
+                      className="px-3 py-1 text-xs border border-gray-300 rounded text-gray-600 hover:bg-gray-100"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isPending}
+                      onClick={handleSaveDeliveryDetails}
+                      className="px-4 py-1 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded disabled:opacity-50"
+                    >
+                      Save Delivery Info
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-2 text-xs">
+                  {selectedOrderDetails.order.delivery_address ? (
+                    <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                      <span className="text-[10px] font-bold text-slate-500 uppercase block mb-0.5">
+                        Delivery Address
+                      </span>
+                      <p className="font-medium text-slate-800 whitespace-pre-wrap">
+                        {selectedOrderDetails.order.delivery_address}
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="text-gray-400 italic text-[11px]">No delivery address specified.</p>
+                  )}
+
+                  {selectedOrderDetails.order.delivery_notes && (
+                    <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                      <span className="text-[10px] font-bold text-slate-500 uppercase block mb-0.5">
+                        Instructions / Tracking Notes
+                      </span>
+                      <p className="font-medium text-slate-800 whitespace-pre-wrap">
+                        {selectedOrderDetails.order.delivery_notes}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Delivery Workflow Actions */}
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-100">
+                    {selectedOrderDetails.order.status === 'ready_for_delivery' && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDeliveryActionNote('')
+                            setShowDeliveryActionModal('deliver')
+                          }}
+                          className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg shadow-sm flex items-center gap-1"
+                        >
+                          <span>✓</span>
+                          <span>Record Successful Delivery</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDeliveryActionNote('')
+                            setShowDeliveryActionModal('reschedule')
+                          }}
+                          className="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-semibold text-xs rounded-lg flex items-center gap-1"
+                        >
+                          <span>⚠️</span>
+                          <span>Reschedule Delivery Attempt</span>
+                        </button>
+                      </>
+                    )}
+
+                    {selectedOrderDetails.order.status === 'delivered' && (
+                      <button
+                        type="button"
+                        onClick={() => handleStatusChange(selectedOrderDetails.order.id, 'completed')}
+                        className="px-3.5 py-1.5 bg-gray-900 hover:bg-gray-800 text-white font-bold text-xs rounded-lg shadow-sm flex items-center gap-1"
+                      >
+                        <span>🎉</span>
+                        <span>Complete Order</span>
+                      </button>
+                    )}
+
+                    {selectedOrderDetails.order.customer?.phone && (
+                      <a
+                        href={`https://wa.me/${selectedOrderDetails.order.customer.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
+                          `Hello ${selectedOrderDetails.order.customer.name}, update regarding your delivery for ${selectedOrderDetails.order.order_code}: Method is ${selectedOrderDetails.order.delivery_method?.replace(/_/g, ' ') || 'Digital'}. Status: ${selectedOrderDetails.order.status.replace(/_/g, ' ')}.`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-2.5 py-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 font-bold text-xs rounded-lg flex items-center gap-1 ml-auto"
+                      >
+                        <span>💬</span>
+                        <span>Delivery WhatsApp</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Customer Tracking Link & Communication */}
+            <div className="bg-blue-50/70 p-4 rounded-xl border border-blue-200 shadow-sm space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-blue-700 text-sm">🔗</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-blue-900">
+                    Customer Tracking Link
+                  </span>
+                </div>
+                {selectedOrderDetails.order.tracking_token && (
+                  <span className="text-[10px] bg-blue-100 text-blue-800 font-mono px-2 py-0.5 rounded border border-blue-200">
+                    256-bit CSPRNG Active
+                  </span>
+                )}
+              </div>
+
+              {selectedOrderDetails.order.tracking_token ? (
+                <>
+                  <div className="bg-white p-2.5 rounded-lg border border-blue-200 flex items-center justify-between gap-2">
+                    <span className="text-xs font-mono text-gray-600 truncate select-all">
+                      {typeof window !== 'undefined'
+                        ? `${window.location.origin}/track?token=${selectedOrderDetails.order.tracking_token}`
+                        : `/track?token=${selectedOrderDetails.order.tracking_token}`}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const url = `${window.location.origin}/track?token=${selectedOrderDetails.order.tracking_token}`
+                        navigator.clipboard.writeText(url)
+                        setCopiedOrderId(selectedOrderDetails.order.id)
+                        setTimeout(() => setCopiedOrderId(null), 2500)
+                      }}
+                      className="px-2.5 py-1 text-xs font-bold rounded bg-blue-600 text-white hover:bg-blue-700 transition shrink-0"
+                    >
+                      {copiedOrderId === selectedOrderDetails.order.id ? '✓ Copied' : 'Copy Link'}
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <a
+                      href={`/track?token=${selectedOrderDetails.order.tracking_token}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 flex items-center gap-1 transition"
+                    >
+                      <span>↗</span> Open Tracking Page
+                    </a>
+
+                    {selectedOrderDetails.order.customer?.phone && (
+                      <a
+                        href={`https://wa.me/${selectedOrderDetails.order.customer.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
+                          `Hello ${selectedOrderDetails.order.customer.name}, your assignment order ${selectedOrderDetails.order.order_code} (${selectedOrderDetails.order.subject}) is currently ${STATUS_CONFIG[selectedOrderDetails.order.status]?.label || selectedOrderDetails.order.status}. You can track live progress and submit payment updates here: ${typeof window !== 'undefined' ? window.location.origin : ''}/track?token=${selectedOrderDetails.order.tracking_token}`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-1 transition"
+                      >
+                        <span>💬</span> WhatsApp Tracking Link
+                      </a>
+                    )}
+
+                    <button
+                      type="button"
+                      disabled={isRegeneratingToken}
+                      onClick={() => handleRegenerateToken(selectedOrderDetails.order.id)}
+                      className="px-2.5 py-1.5 text-xs font-medium rounded-lg text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 ml-auto transition disabled:opacity-50"
+                      title="Revoke the existing token and generate a new 256-bit link"
+                    >
+                      {isRegeneratingToken ? 'Regenerating...' : '🔄 Revoke & Regenerate'}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="flex items-center justify-between">
+                  <p className="text-xs text-amber-700 italic">No tracking token assigned to this order.</p>
+                  <button
+                    type="button"
+                    disabled={isRegeneratingToken}
+                    onClick={() => handleRegenerateToken(selectedOrderDetails.order.id)}
+                    className="px-3 py-1 text-xs font-bold rounded bg-blue-600 text-white hover:bg-blue-700 transition"
+                  >
+                    Generate Tracking Link
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Financial Ledger Details */}
@@ -2478,6 +2901,103 @@ export default function OrdersPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* MODAL: Delivery Action (Delivered or Reschedule) */}
+      {/* ========================================================================= */}
+      {showDeliveryActionModal && selectedOrderDetails && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b pb-3">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">
+                  {showDeliveryActionModal === 'deliver' ? '🛵' : '⚠️'}
+                </span>
+                <div>
+                  <h3 className="text-base font-bold text-gray-900">
+                    {showDeliveryActionModal === 'deliver'
+                      ? 'Confirm Delivery Handover'
+                      : 'Reschedule Delivery Attempt'}
+                  </h3>
+                  <p className="text-xs text-gray-500 font-mono">
+                    {selectedOrderDetails.order.order_code} • {selectedOrderDetails.order.customer?.name}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowDeliveryActionModal(null)}
+                className="text-gray-400 hover:text-gray-600 text-lg"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-3 text-xs">
+              <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <span className="text-[10px] font-bold text-slate-500 uppercase block mb-1">
+                  Destination & Method
+                </span>
+                <p className="font-semibold text-slate-900 capitalize">
+                  {(selectedOrderDetails.order.delivery_method || 'digital_only').replace(/_/g, ' ')}
+                </p>
+                {selectedOrderDetails.order.delivery_address && (
+                  <p className="text-slate-700 mt-1 whitespace-pre-wrap">
+                    {selectedOrderDetails.order.delivery_address}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
+                  {showDeliveryActionModal === 'deliver'
+                    ? 'Delivery Notes & Proof (e.g. Handed to student, recipient name, signature reference)'
+                    : 'Rescheduling Reason (e.g. Student phone unreachable, room locked, requested postponement)'}
+                </label>
+                <textarea
+                  rows={3}
+                  required
+                  value={deliveryActionNote}
+                  onChange={(e) => setDeliveryActionNote(e.target.value)}
+                  placeholder={
+                    showDeliveryActionModal === 'deliver'
+                      ? 'Handed to student personally at Pune campus; verified physical handwriting.'
+                      : 'Student was writing an exam; called back and requested delivery at 5:00 PM.'
+                  }
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div className="flex gap-2 justify-end pt-2 border-t">
+                <button
+                  type="button"
+                  onClick={() => setShowDeliveryActionModal(null)}
+                  disabled={isPending}
+                  className="px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-xs font-semibold hover:bg-gray-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={isPending || !deliveryActionNote.trim()}
+                  onClick={() => handleDeliveryActionSubmit(showDeliveryActionModal)}
+                  className={`px-4 py-2 text-white font-bold text-xs rounded-lg shadow-sm disabled:opacity-50 ${
+                    showDeliveryActionModal === 'deliver'
+                      ? 'bg-emerald-600 hover:bg-emerald-700'
+                      : 'bg-amber-600 hover:bg-amber-700'
+                  }`}
+                >
+                  {isPending
+                    ? 'Updating...'
+                    : showDeliveryActionModal === 'deliver'
+                    ? 'Confirm Delivered'
+                    : 'Record Reschedule'}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

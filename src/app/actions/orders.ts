@@ -1,10 +1,12 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { getUserProfile } from '@/lib/auth'
 import { revalidatePath } from 'next/cache'
 import { randomBytes } from 'crypto'
-import { Order, OrderStatus, OrderStatusHistory, Enquiry, OrderFile } from '@/lib/types'
+import { Order, OrderStatus, OrderStatusHistory, Enquiry, OrderFile, EnquiryAttachment, DeliveryMethod } from '@/lib/types'
+import { validateFileMagicBytes } from '@/lib/file-validation'
 import {
   calculateCustomerTotal,
   calculateWriterTotal,
@@ -247,6 +249,31 @@ export async function createOrder(input: {
       return { success: false, error: 'Customer is required' }
     }
 
+    // When converting an enquiry, execute atomic conversion RPC with row locking
+    if (input.enquiryId) {
+      const orderCode = await getNextOrderCode(supabase)
+      const { data: convData, error: convErr } = await supabase.rpc('convert_enquiry_to_order_atomic', {
+        p_enquiry_id: input.enquiryId,
+        p_order_code: orderCode,
+        p_customer_id: customerId,
+        p_customer_rate: input.customerRatePerPagePaise,
+        p_customer_deadline: new Date(input.customerDeadline!).toISOString(),
+        p_internal_deadline: new Date(input.internalDeadline!).toISOString(),
+        p_delivery_method: input.deliveryMethod || 'digital_only',
+        p_delivery_address: input.deliveryAddress || null,
+        p_delivery_notes: input.deliveryNotes || null,
+      })
+
+      if (convErr || !convData || convData.length === 0) {
+        return { success: false, error: convErr?.message || 'Atomic enquiry conversion failed' }
+      }
+
+      const res = await getOrderById(convData[0].order_id)
+      revalidatePath('/admin')
+      revalidatePath('/admin/orders')
+      return { success: true, data: res.data?.order as Order }
+    }
+
     const orderCode = await getNextOrderCode(supabase)
     const customerTotal = calculateCustomerTotal(input.pageCount, input.customerRatePerPagePaise)
     const allowedInitial: OrderStatus[] = ['awaiting_advance', 'new_enquiry', 'quoted']
@@ -294,15 +321,39 @@ export async function createOrder(input: {
       note: 'Order created',
     })
 
-    // If originated from enquiry, mark enquiry as converted
+    // If originated from enquiry, mark enquiry as converted and transfer attachments as instruction files
     if (input.enquiryId) {
-      await supabase
+      const { data: enquiryData } = await supabase
         .from('enquiries')
-        .update({
-          status: 'converted',
-          converted_order_id: order.id,
-        })
+        .select('status, attachments')
         .eq('id', input.enquiryId)
+        .single()
+
+      if (enquiryData?.status === 'converted') {
+        console.warn(`[createOrder] Enquiry ${input.enquiryId} is already converted. Skipping duplicate attachment transfer.`)
+      } else {
+        if (enquiryData?.attachments && Array.isArray(enquiryData.attachments)) {
+          for (const att of enquiryData.attachments) {
+            if (att?.file_name && att?.storage_path) {
+              await supabase.from('order_files').insert({
+                order_id: order.id,
+                uploaded_by: profile?.id || null,
+                file_type: 'instruction',
+                file_name: att.file_name,
+                storage_path: att.storage_path,
+              })
+            }
+          }
+        }
+
+        await supabase
+          .from('enquiries')
+          .update({
+            status: 'converted',
+            converted_order_id: order.id,
+          })
+          .eq('id', input.enquiryId)
+      }
     }
 
     revalidatePath('/admin')
@@ -409,6 +460,89 @@ export async function updateOrderStatus(
     return { success: true }
   } catch (err: any) {
     return { success: false, error: err.message || 'Failed to update order status' }
+  }
+}
+
+export async function updateOrderDeliveryDetails(input: {
+  orderId: string
+  deliveryMethod: DeliveryMethod
+  deliveryAddress?: string | null
+  deliveryNotes?: string | null
+  newStatus?: OrderStatus
+  note?: string
+}): Promise<ActionResult<void>> {
+  try {
+    const profile = await getUserProfile()
+    if (!profile || profile.role !== 'admin') {
+      return { success: false, error: 'Unauthorized: Admin access required.' }
+    }
+
+    const { orderId, deliveryMethod, deliveryAddress, deliveryNotes, newStatus, note } = input
+    if (!orderId?.trim()) {
+      return { success: false, error: 'Order ID is required.' }
+    }
+
+    const supabase = await createClient()
+
+    const { data: currentOrder, error: fetchErr } = await supabase
+      .from('orders')
+      .select('id, status, delivery_method, delivery_address, delivery_notes')
+      .eq('id', orderId)
+      .single()
+
+    if (fetchErr || !currentOrder) {
+      return { success: false, error: 'Order not found.' }
+    }
+
+    const updatePayload: Record<string, any> = {
+      delivery_method: deliveryMethod,
+      delivery_address: deliveryAddress !== undefined ? deliveryAddress?.trim() || null : currentOrder.delivery_address,
+      delivery_notes: deliveryNotes !== undefined ? deliveryNotes?.trim() || null : currentOrder.delivery_notes,
+      updated_at: new Date().toISOString(),
+    }
+
+    const previousStatus = currentOrder.status
+    let statusChanged = false
+
+    if (newStatus && newStatus !== currentOrder.status) {
+      updatePayload.status = newStatus
+      statusChanged = true
+      if (newStatus === 'delivered' || newStatus === 'completed') {
+        updatePayload.delivered_at = new Date().toISOString()
+      }
+    }
+
+    const { error: updateErr } = await supabase
+      .from('orders')
+      .update(updatePayload)
+      .eq('id', orderId)
+
+    if (updateErr) {
+      return { success: false, error: `Failed to update delivery details: ${updateErr.message}` }
+    }
+
+    // Record audit trail in order_status_history
+    const auditNote = note?.trim() || (
+      statusChanged
+        ? `Delivery updated (${deliveryMethod.replace(/_/g, ' ')}). Status changed from ${previousStatus} to ${newStatus}.`
+        : `Delivery details updated: Method=${deliveryMethod.replace(/_/g, ' ')}.`
+    )
+
+    await supabase.from('order_status_history').insert({
+      order_id: orderId,
+      previous_status: previousStatus,
+      new_status: statusChanged ? newStatus! : previousStatus,
+      changed_by: profile.id,
+      note: auditNote,
+    })
+
+    revalidatePath('/admin')
+    revalidatePath('/admin/orders')
+    revalidatePath('/track')
+    return { success: true }
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : 'Error updating delivery details.'
+    return { success: false, error: msg }
   }
 }
 
@@ -537,6 +671,7 @@ export async function getEnquiries(params?: {
 }
 
 export async function createEnquiry(input: {
+  enquiryId?: string
   customerName: string
   customerPhone: string
   customerEmail?: string
@@ -544,34 +679,237 @@ export async function createEnquiry(input: {
   estimatedPages?: number
   requestedDeadline?: string
   description?: string
+  attachments?: EnquiryAttachment[]
 }): Promise<ActionResult<Enquiry>> {
   try {
-    const supabase = await createClient()
+    const name = input.customerName?.trim()
+    if (!name) {
+      return { success: false, error: 'Please enter your full name.' }
+    }
+    const cleanPhone = (input.customerPhone || '').replace(/\D/g, '')
+    if (cleanPhone.length < 10) {
+      return { success: false, error: 'Please enter a valid 10-digit phone number.' }
+    }
+    const subject = input.subject?.trim()
+    if (!subject) {
+      return { success: false, error: 'Please specify the assignment subject.' }
+    }
+    if (input.customerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.customerEmail.trim())) {
+      return { success: false, error: 'Please provide a valid email address.' }
+    }
 
-    const { data, error } = await supabase
+    const supabase = await createClient()
+    const enquiryId = input.enquiryId || crypto.randomUUID()
+    const attachments = input.attachments || []
+
+    if (attachments.length > 10) {
+      return { success: false, error: 'A maximum of 10 attachments is permitted per enquiry.' }
+    }
+
+    const { error } = await supabase
       .from('enquiries')
       .insert({
-        customer_name: input.customerName,
-        customer_phone: input.customerPhone,
-        customer_email: input.customerEmail || null,
-        subject: input.subject,
+        id: enquiryId,
+        customer_name: name,
+        customer_phone: cleanPhone,
+        customer_email: input.customerEmail?.trim() || null,
+        subject: subject,
         estimated_pages: input.estimatedPages || null,
         requested_deadline: input.requestedDeadline || null,
-        description: input.description || null,
+        description: input.description?.trim() || null,
+        attachments: attachments,
         status: 'new',
       })
-      .select()
-      .single()
 
-    if (error || !data) {
-      return { success: false, error: error?.message || 'Failed to create enquiry' }
+    if (error) {
+      console.error('[createEnquiry] Database error:', error)
+      return {
+        success: false,
+        error: 'Unable to submit your enquiry at this moment. Please check your information and try again.',
+      }
     }
 
     revalidatePath('/admin')
     revalidatePath('/admin/orders')
-    return { success: true, data: data as Enquiry }
+
+    return {
+      success: true,
+      data: {
+        id: enquiryId,
+        customer_name: name,
+        customer_phone: cleanPhone,
+        customer_email: input.customerEmail?.trim() || null,
+        subject: subject,
+        estimated_pages: input.estimatedPages || null,
+        requested_deadline: input.requestedDeadline || null,
+        description: input.description?.trim() || null,
+        attachments: attachments,
+        status: 'new',
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      } as Enquiry,
+    }
   } catch (err: any) {
-    return { success: false, error: err.message }
+    console.error('[createEnquiry] Unexpected error:', err)
+    return {
+      success: false,
+      error: 'An unexpected error occurred while processing your request. Please try again.',
+    }
   }
 }
+
+export async function uploadEnquiryFile(
+  formData: FormData
+): Promise<ActionResult<EnquiryAttachment>> {
+  try {
+    const file = formData.get('file') as File | null
+    const enquiryId = formData.get('enquiryId') as string | null
+
+    if (!file || !(file instanceof File)) {
+      return { success: false, error: 'No valid file provided.' }
+    }
+    if (!enquiryId || !/^[0-9a-fA-F-]{36}$/.test(enquiryId)) {
+      return { success: false, error: 'Invalid or missing enquiry ID.' }
+    }
+
+    // Strict Magic Byte & Extension & Size validation
+    const validation = await validateFileMagicBytes(file, file.name)
+    if (!validation.valid || !validation.detectedType || !validation.sanitizedFileName) {
+      return { success: false, error: validation.error || 'File validation failed.' }
+    }
+
+    // Generate strict server-controlled storage path
+    const fileUuid = crypto.randomUUID()
+    const storagePath = `enquiries/${enquiryId}/attachment/${fileUuid}_${validation.sanitizedFileName}`
+
+    // Upload to Supabase Storage using dedicated server-only administrative client
+    const supabase = createAdminClient()
+    const buffer = Buffer.from(await file.arrayBuffer())
+
+    const { error: uploadError } = await supabase.storage
+      .from('order-files')
+      .upload(storagePath, buffer, {
+        contentType: validation.detectedType,
+        upsert: false,
+      })
+
+    if (uploadError) {
+      console.error('[uploadEnquiryFile] Storage upload error:', uploadError)
+      return {
+        success: false,
+        error: `Upload failed: ${uploadError.message}`,
+      }
+    }
+
+    const attachment: EnquiryAttachment = {
+      id: fileUuid,
+      file_name: validation.sanitizedFileName,
+      storage_path: storagePath,
+      file_size: file.size,
+      mime_type: validation.detectedType,
+      uploaded_at: new Date().toISOString(),
+    }
+
+    return { success: true, data: attachment }
+  } catch (err: any) {
+    console.error('[uploadEnquiryFile] Error:', err)
+    return { success: false, error: err.message || 'Failed to upload attachment.' }
+  }
+}
+
+export async function getEnquiryFileSignedUrl(
+  storagePath: string
+): Promise<ActionResult<{ signedUrl: string }>> {
+  try {
+    const profile = await getUserProfile()
+    if (!profile || profile.role !== 'admin') {
+      return { success: false, error: 'Unauthorized: Admin access required.' }
+    }
+
+    const supabase = await createClient()
+    const { data, error } = await supabase.storage
+      .from('order-files')
+      .createSignedUrl(storagePath, 300)
+
+    if (error || !data?.signedUrl) {
+      return { success: false, error: error?.message || 'Failed to create preview link' }
+    }
+
+    return { success: true, data: { signedUrl: data.signedUrl } }
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Error generating download link' }
+  }
+}
+
+export async function regenerateOrderTrackingToken(
+  orderId: string
+): Promise<ActionResult<{ trackingToken: string }>> {
+  try {
+    const profile = await getUserProfile()
+    if (!profile || profile.role !== 'admin') {
+      return {
+        success: false,
+        error: 'Unauthorized: Admin privileges required to regenerate tracking links.',
+      }
+    }
+
+    if (!orderId?.trim()) {
+      return { success: false, error: 'Order ID is required.' }
+    }
+
+    const newToken = 'ah_trk_' + randomBytes(32).toString('hex')
+
+    if (process.env.NEXT_PUBLIC_DEMO_MODE === 'true') {
+      return { success: true, data: { trackingToken: newToken } }
+    }
+
+    const supabase = await createClient()
+
+    // 1. Fetch current order
+    const { data: currentOrder, error: fetchErr } = await supabase
+      .from('orders')
+      .select('id, status, tracking_token')
+      .eq('id', orderId)
+      .single()
+
+    if (fetchErr || !currentOrder) {
+      return { success: false, error: 'Order not found.' }
+    }
+
+    // 2. Update orders table with new token
+    const { error: updateErr } = await supabase
+      .from('orders')
+      .update({
+        tracking_token: newToken,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', orderId)
+
+    if (updateErr) {
+      return { success: false, error: `Failed to regenerate tracking token: ${updateErr.message}` }
+    }
+
+    // 3. Audit trail in order_status_history
+    await supabase.from('order_status_history').insert({
+      order_id: orderId,
+      previous_status: currentOrder.status,
+      new_status: currentOrder.status,
+      changed_by: profile.id,
+      note: 'Tracking link revoked and regenerated by admin for security.',
+    })
+
+    try {
+      revalidatePath('/admin/orders')
+      revalidatePath('/track')
+    } catch {
+      // Ignore outside request context
+    }
+
+    return { success: true, data: { trackingToken: newToken } }
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Error regenerating tracking link.'
+    return { success: false, error: message }
+  }
+}
+
 

@@ -1,0 +1,583 @@
+{
+  "audit_metadata": {
+    "timestamp": "2026-11-14T18:40:06.466552+00:00",
+    "type": "Targeted Read-Only Storage Investigation",
+    "scope": [
+      "C:\\Users\\shubhra jadhav\\Samsung",
+      "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv",
+      "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp"
+    ],
+    "exclusions_strictly_respected": [
+      "Downloads",
+      "OneDrive",
+      "D:\\Movies",
+      "D:\\Pirates.Of.The.Caribbean...",
+      "D:\\shubhra jadhav"
+    ]
+  },
+  "summary": {
+    "samsung_workspace": {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung",
+      "bytes": 33333395917,
+      "formatted": "31.04 GB",
+      "file_count": 30343,
+      "dir_count": 2726
+    },
+    "uv_cache": {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv",
+      "bytes": 3348973876,
+      "formatted": "3.12 GB",
+      "file_count": 97284,
+      "dir_count": 9793
+    },
+    "windows_temp": {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp",
+      "bytes": 1861474696,
+      "formatted": "1.73 GB",
+      "file_count": 18569,
+      "dir_count": 2742
+    },
+    "total_investigated_bytes": 38543844489,
+    "total_investigated_formatted": "35.90 GB"
+  },
+  "samsung_projects_breakdown": {
+    "assignment": {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\assignment",
+      "total_size": 1123364592,
+      "total_size_formatted": "1.05 GB",
+      "breakdown": {
+        "other_files": 163454,
+        "source_code": 1098958,
+        "git_history": 427087,
+        "build_output_nextjs": 615848201,
+        "dependencies_node_modules": 505811806,
+        "images_assets": 15086
+      },
+      "breakdown_formatted": {
+        "other_files": "159.62 KB",
+        "source_code": "1.05 MB",
+        "git_history": "417.08 KB",
+        "build_output_nextjs": "587.32 MB",
+        "dependencies_node_modules": "482.38 MB",
+        "images_assets": "14.73 KB"
+      }
+    },
+    "cam": {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam",
+      "total_size": 22153536909,
+      "total_size_formatted": "20.63 GB",
+      "breakdown": {
+        "images_assets": 4913051059,
+        "media_videos": 7850500375,
+        "other_files": 9389985475
+      },
+      "breakdown_formatted": {
+        "images_assets": "4.58 GB",
+        "media_videos": "7.31 GB",
+        "other_files": "8.75 GB"
+      }
+    },
+    "New folder": {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\New folder",
+      "total_size": 9339043788,
+      "total_size_formatted": "8.70 GB",
+      "breakdown": {
+        "images_assets": 6392569024,
+        "media_videos": 2946474764
+      },
+      "breakdown_formatted": {
+        "images_assets": "5.95 GB",
+        "media_videos": "2.74 GB"
+      }
+    },
+    "wp videos": {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\wp videos",
+      "total_size": 717450628,
+      "total_size_formatted": "684.21 MB",
+      "breakdown": {
+        "media_videos": 717450547,
+        "other_files": 81
+      },
+      "breakdown_formatted": {
+        "media_videos": "684.21 MB",
+        "other_files": "81.00 B"
+      }
+    }
+  },
+  "uv_cache_breakdown": {
+    "raw_bytes": {
+      "cache": 44,
+      ".tmp26DbIs": 1955,
+      ".tmpTbVyWl": 76227203,
+      ".tmpYa0FAX": 38933138,
+      "archive-v0": 3162425392,
+      "environments-v2": 27,
+      "interpreter-v4": 13038,
+      "sdists-v10": 1959758,
+      "sdists-v9": 0,
+      "simple-v22": 8800,
+      "simple-v27": 67802408,
+      "wheels-v6": 1224,
+      "wheels-v7": 1600889
+    },
+    "formatted": {
+      "cache": "44.00 B",
+      ".tmp26DbIs": "1.91 KB",
+      ".tmpTbVyWl": "72.70 MB",
+      ".tmpYa0FAX": "37.13 MB",
+      "archive-v0": "2.95 GB",
+      "environments-v2": "27.00 B",
+      "interpreter-v4": "12.73 KB",
+      "sdists-v10": "1.87 MB",
+      "sdists-v9": "0.00 B",
+      "simple-v22": "8.59 KB",
+      "simple-v27": "64.66 MB",
+      "wheels-v6": "1.20 KB",
+      "wheels-v7": "1.53 MB"
+    }
+  },
+  "windows_temp_breakdown": {
+    "by_age": {
+      "older_than_30_days": 130467579,
+      "7_to_30_days": 378067678,
+      "1_to_7_days": 833357735,
+      "less_than_24_hours": 519581704
+    },
+    "by_age_formatted": {
+      "older_than_30_days": "124.42 MB",
+      "7_to_30_days": "360.55 MB",
+      "1_to_7_days": "794.75 MB",
+      "less_than_24_hours": "495.51 MB"
+    },
+    "by_application": {
+      "Other Temporary Files": 785317674,
+      "Crash Dumps & Error Reports": 33406,
+      "Application Logs": 17680310,
+      "Installer Packages & Logs": 94346002,
+      "Opera Browser Temp/Crash": 403209,
+      "Microsoft Edge Temp": 4388501,
+      "VS Code / Electron Temp": 751537755,
+      "Antigravity Agent Temp": 203276761,
+      "Google Chrome Temp": 4331576,
+      "Package Manager Temp": 159502
+    },
+    "by_application_formatted": {
+      "Other Temporary Files": "748.94 MB",
+      "VS Code / Electron Temp": "716.72 MB",
+      "Antigravity Agent Temp": "193.86 MB",
+      "Installer Packages & Logs": "89.98 MB",
+      "Application Logs": "16.86 MB",
+      "Microsoft Edge Temp": "4.19 MB",
+      "Google Chrome Temp": "4.13 MB",
+      "Opera Browser Temp/Crash": "393.76 KB",
+      "Package Manager Temp": "155.76 KB",
+      "Crash Dumps & Error Reports": "32.62 KB"
+    }
+  },
+  "top_30_largest_folders": [
+    {
+      "path": "C:\\Users\\shubhra jadhav",
+      "size": 33333395917,
+      "size_formatted": "31.04 GB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam",
+      "size": 22153536909,
+      "size_formatted": "20.63 GB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\New folder",
+      "size": 9339043788,
+      "size_formatted": "8.70 GB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache",
+      "size": 3348973876,
+      "size_formatted": "3.12 GB",
+      "location": "UV Cache"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local",
+      "size": 3348973876,
+      "size_formatted": "3.12 GB",
+      "location": "UV Cache"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0",
+      "size": 3162425392,
+      "size_formatted": "2.95 GB",
+      "location": "UV Cache"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local",
+      "size": 1861474696,
+      "size_formatted": "1.73 GB",
+      "location": "Windows Temp"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\assignment",
+      "size": 1123364592,
+      "size_formatted": "1.05 GB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\wp videos",
+      "size": 717450628,
+      "size_formatted": "684.21 MB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\.next",
+      "size": 615848201,
+      "size_formatted": "587.32 MB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules",
+      "size": 505811806,
+      "size_formatted": "482.38 MB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\wp videos\\sent",
+      "size": 445176739,
+      "size_formatted": "424.55 MB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\.next\\cache",
+      "size": 340991055,
+      "size_formatted": "325.19 MB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp\\vscode-stable-user-x64",
+      "size": 286109347,
+      "size_formatted": "272.86 MB",
+      "location": "Windows Temp"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\.next\\cache\\webpack",
+      "size": 281266974,
+      "size_formatted": "268.24 MB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\ioylT97_RQTz3iFN",
+      "size": 278145444,
+      "size_formatted": "265.26 MB",
+      "location": "UV Cache"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\ioylT97_RQTz3iFN\\lance",
+      "size": 277032093,
+      "size_formatted": "264.20 MB",
+      "location": "UV Cache"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\.next\\dev",
+      "size": 268273846,
+      "size_formatted": "255.85 MB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\xuWHUhbGYgT1Sq3W",
+      "size": 251281865,
+      "size_formatted": "239.64 MB",
+      "location": "UV Cache"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\xuWHUhbGYgT1Sq3W\\llama_hub",
+      "size": 249622055,
+      "size_formatted": "238.06 MB",
+      "location": "UV Cache"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\AXTj73rBL-lE_C1j",
+      "size": 244830636,
+      "size_formatted": "233.49 MB",
+      "location": "UV Cache"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\AXTj73rBL-lE_C1j\\lancedb",
+      "size": 243713394,
+      "size_formatted": "232.42 MB",
+      "location": "UV Cache"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\.next\\dev\\cache",
+      "size": 226890520,
+      "size_formatted": "216.38 MB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\xuWHUhbGYgT1Sq3W\\llama_hub\\llama_packs",
+      "size": 220674718,
+      "size_formatted": "210.45 MB",
+      "location": "UV Cache"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp\\vscode-stable-user-x64-o0hip44byhd",
+      "size": 206953172,
+      "size_formatted": "197.37 MB",
+      "location": "Windows Temp"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp\\antigravity-stable-user-x64",
+      "size": 199649436,
+      "size_formatted": "190.40 MB",
+      "location": "Windows Temp"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\next",
+      "size": 192273739,
+      "size_formatted": "183.37 MB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\next\\dist",
+      "size": 192224827,
+      "size_formatted": "183.32 MB",
+      "location": "Samsung"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\xuWHUhbGYgT1Sq3W\\llama_hub\\llama_packs\\tables",
+      "size": 165788720,
+      "size_formatted": "158.11 MB",
+      "location": "UV Cache"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\xuWHUhbGYgT1Sq3W\\llama_hub\\llama_packs\\tables\\chain_of_table",
+      "size": 165736937,
+      "size_formatted": "158.06 MB",
+      "location": "UV Cache"
+    }
+  ],
+  "top_30_largest_files": [
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam\\20250531_181633.mp4",
+      "size": 1052379919,
+      "mtime": 1748696090.0,
+      "size_formatted": "1003.63 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam\\20231112_222026.mp4",
+      "size": 297084043,
+      "mtime": 1699807944.0,
+      "size_formatted": "283.32 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp\\vscode-stable-user-x64\\CodeSetup-stable-69047191fc427f2f92828279aae1d90d8eeda7ab.exe",
+      "size": 286108864,
+      "mtime": 1794492646.7586722,
+      "size_formatted": "272.85 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\ioylT97_RQTz3iFN\\lance\\lance.pyd",
+      "size": 276144640,
+      "mtime": 1794223403.3456917,
+      "size_formatted": "263.35 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\AXTj73rBL-lE_C1j\\lancedb\\_lancedb.pyd",
+      "size": 242074112,
+      "mtime": 1794223395.1159322,
+      "size_formatted": "230.86 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp\\vscode-stable-user-x64-o0hip44byhd\\CodeSetup-stable-3.29.15.exe",
+      "size": 206953168,
+      "mtime": 1794283353.351375,
+      "size_formatted": "197.37 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam\\20231118_091216.mp4",
+      "size": 202100372,
+      "mtime": 1700279031.0,
+      "size_formatted": "192.74 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp\\antigravity-stable-user-x64\\AntigravitySetup-stable-71bedb45923debaf49871bdcb7c7d3a47918e247.exe",
+      "size": 199649432,
+      "mtime": 1794633214.3877237,
+      "size_formatted": "190.40 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam\\20240630_083540.mp4",
+      "size": 196239129,
+      "mtime": 1719716832.0,
+      "size_formatted": "187.15 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam\\20250903_235755.mp4",
+      "size": 192806109,
+      "mtime": 1756924165.0,
+      "size_formatted": "183.87 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam\\20250718_204112.mp4",
+      "size": 178057990,
+      "mtime": 1752851556.0,
+      "size_formatted": "169.81 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam\\20250903_234852.mp4",
+      "size": 176318517,
+      "mtime": 1756923615.0,
+      "size_formatted": "168.15 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\New folder\\VID_20260516_012525.mp4",
+      "size": 173961596,
+      "mtime": 1778874994.0,
+      "size_formatted": "165.90 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\New folder\\VID_20260516_011737.mp4",
+      "size": 164262071,
+      "mtime": 1778874522.0,
+      "size_formatted": "156.65 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp\\vscode-stable-user-x64-n1pwdvtc09h\\CodeSetup-stable-3.29.15.exe.tmp",
+      "size": 154057789,
+      "mtime": 1794245754.2661479,
+      "size_formatted": "146.92 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\ax_jnc-6V8b650JF\\lance\\lance.pyd",
+      "size": 148376064,
+      "mtime": 1794228757.4891207,
+      "size_formatted": "141.50 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam\\20240928_121638.mp4",
+      "size": 145540480,
+      "mtime": 1727506067.0,
+      "size_formatted": "138.80 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam\\20250620_100649.mp4",
+      "size": 142699126,
+      "mtime": 1750394276.0,
+      "size_formatted": "136.09 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam\\20250118_162501.mp4",
+      "size": 141858441,
+      "mtime": 1737197758.0,
+      "size_formatted": "135.29 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\New folder\\VID_20260516_005040.mp4",
+      "size": 135454684,
+      "mtime": 1778872894.0,
+      "size_formatted": "129.18 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam\\20230903_185942.mp4",
+      "size": 133653806,
+      "mtime": 1693747836.0,
+      "size_formatted": "127.46 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\New folder\\VID_20260516_012048.mp4",
+      "size": 131173407,
+      "mtime": 1778874700.0,
+      "size_formatted": "125.10 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\New folder\\VID_20260403_154202.mp4",
+      "size": 121943394,
+      "mtime": 1775211170.0,
+      "size_formatted": "116.29 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\cam\\20260110_174552.mp4",
+      "size": 120434154,
+      "mtime": 1768047416.0,
+      "size_formatted": "114.85 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\irm-r8ta4pQteote\\llvmlite\\binding\\llvmlite.dll",
+      "size": 120369664,
+      "mtime": 1794223316.0181882,
+      "size_formatted": "114.79 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv\\cache\\archive-v0\\V5h1HmdQ5bTbweZz\\lancedb\\_lancedb.pyd",
+      "size": 117521408,
+      "mtime": 1794228751.202031,
+      "size_formatted": "112.08 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\New folder\\VID_20260515_232853.mp4",
+      "size": 112280016,
+      "mtime": 1778867978.0,
+      "size_formatted": "107.08 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@next\\swc-win32-x64-msvc\\next-swc.win32-x64-msvc.node",
+      "size": 110264832,
+      "mtime": 1793850366.8811183,
+      "size_formatted": "105.16 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\New folder\\VID_20260516_011454.mp4",
+      "size": 106963995,
+      "mtime": 1778874336.0,
+      "size_formatted": "102.01 MB"
+    },
+    {
+      "path": "C:\\Users\\shubhra jadhav\\Samsung\\New folder\\VID_20260516_012439.mp4",
+      "size": 106913599,
+      "mtime": 1778874922.0,
+      "size_formatted": "101.96 MB"
+    }
+  ],
+  "recoverable_space_estimates": {
+    "tier_1_safe_immediate": {
+      "temp_older_than_7_days": {
+        "bytes": 508535257,
+        "formatted": "484.98 MB"
+      },
+      "uv_cache_wheels_and_archives": {
+        "bytes": 3348973876,
+        "formatted": "3.12 GB"
+      },
+      "nextjs_build_cache": {
+        "bytes": 340991055,
+        "formatted": "325.19 MB"
+      },
+      "total_safe_bytes": 4198500188,
+      "total_safe_formatted": "3.91 GB"
+    },
+    "tier_2_review_required": {
+      "samsung_wp_videos": {
+        "bytes": 717450628,
+        "formatted": "684.21 MB"
+      },
+      "samsung_cam_folder": {
+        "bytes": 22153536909,
+        "formatted": "20.63 GB"
+      },
+      "temp_1_to_7_days": {
+        "bytes": 833357735,
+        "formatted": "794.75 MB"
+      },
+      "total_review_bytes": 23704345272,
+      "total_review_formatted": "22.08 GB"
+    },
+    "tier_3_do_not_touch": {
+      "source_code_and_git": "Preserve all .ts, .tsx, .py, .git, .env files",
+      "active_temp_less_than_24h": {
+        "bytes": 519581704,
+        "formatted": "495.51 MB"
+      },
+      "active_node_modules": "Keep assignment/node_modules required for active build & testing"
+    }
+  }
+}

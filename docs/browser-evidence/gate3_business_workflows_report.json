@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-15T10:35:15.172Z",
+  "timestamp": "2026-11-15T12:05:12.044Z",
   "targetProject": "https://qeualesnvhmrgjjnbozj.supabase.co",
   "overallResult": "PASSED",
   "stepsPassed": 10,
@@ -8,12 +8,12 @@
     {
       "step": "Step 1: Enquiry Creation",
       "passed": true,
-      "details": "Enquiry ID: f1ad4cfe-f6d2-4b51-963f-c7db560cc97f, Subject: VLSI Digital Signal Processing Lab, Status: new"
+      "details": "Enquiry ID: 5d4e5578-ae96-4dbe-9bbd-c878aa6021fe, Subject: VLSI Digital Signal Processing Lab, Status: new"
     },
     {
       "step": "Step 2: Enquiry-to-Order Conversion & Tracking Token Generation",
       "passed": true,
-      "details": "Order Code: AH-2001-3052, Token: ah_trk_47c349fc... (len: 71), Status: awaiting_advance"
+      "details": "Order Code: AH-2001-9882, Token: ah_trk_51fa10e5... (len: 71), Status: awaiting_advance"
     },
     {
       "step": "Step 3: Advance Payment Calculation (50% rule)",
@@ -23,7 +23,7 @@
     {
       "step": "Step 4: Public Payment Claim & Manager UTR Verification",
       "passed": true,
-      "details": "Claim inserted by anon: true. Manager confirmed UTR1794738913876. Status -> ready_to_allocate"
+      "details": "Claim inserted by anon: true. Manager confirmed UTR1794744310620. Status -> ready_to_allocate"
     },
     {
       "step": "Step 5: Writer Allocation & Margin Snapshotting",
@@ -48,7 +48,7 @@
     {
       "step": "Step 9: Final Balance Payment & Delivery Completion",
       "passed": true,
-      "details": "Final payment ₹375 confirmed (UTR1794738914925). Order status: completed"
+      "details": "Final payment ₹375 confirmed (UTR1794744311794). Order status: completed"
     },
     {
       "step": "Step 10: Writer Payout & Commission Realization",

@@ -7,6 +7,7 @@ import {
   recordPaymentClaim,
   verifyPayment,
   rejectPayment,
+  getPaymentReceiptSignedUrl,
 } from '@/app/actions/payments'
 import { getOrders } from '@/app/actions/orders'
 import { CustomerPayment, Order, PaymentMethod } from '@/lib/types'
@@ -27,6 +28,7 @@ export default function PaymentsPage() {
   const [showRecordModal, setShowRecordModal] = useState(false)
   const [rejectingPayment, setRejectingPayment] = useState<CustomerPayment | null>(null)
   const [rejectionReason, setRejectionReason] = useState('')
+  const [viewingReceiptId, setViewingReceiptId] = useState<string | null>(null)
 
   const [isPending, startTransition] = useTransition()
 
@@ -36,6 +38,17 @@ export default function PaymentsPage() {
   const [method, setMethod] = useState<PaymentMethod>('upi')
   const [utrReference, setUtrReference] = useState('')
   const [notes, setNotes] = useState('')
+
+  const handleViewReceipt = async (paymentId: string) => {
+    setViewingReceiptId(paymentId)
+    const res = await getPaymentReceiptSignedUrl(paymentId)
+    setViewingReceiptId(null)
+    if (res.success && res.data?.signedUrl) {
+      window.open(res.data.signedUrl, '_blank')
+    } else {
+      setError(res.error || 'Failed to open receipt link.')
+    }
+  }
 
   const loadData = async () => {
     setLoading(true)
@@ -138,10 +151,14 @@ export default function PaymentsPage() {
   const handleReject = (e: React.FormEvent) => {
     e.preventDefault()
     if (!rejectingPayment) return
+    if (!rejectionReason.trim()) {
+      setError('A specific rejection reason is mandatory when declining a payment claim.')
+      return
+    }
 
     startTransition(async () => {
       setError(null)
-      const res = await rejectPayment(rejectingPayment.id, rejectionReason)
+      const res = await rejectPayment(rejectingPayment.id, rejectionReason.trim())
       if (res.success) {
         setRejectingPayment(null)
         setRejectionReason('')
@@ -360,6 +377,17 @@ export default function PaymentsPage() {
                         <div className="font-mono text-[11px] text-gray-500">
                           UTR: {p.transaction_reference || 'Not provided'}
                         </div>
+                        {p.proof_path && (
+                          <button
+                            type="button"
+                            onClick={() => handleViewReceipt(p.id)}
+                            disabled={viewingReceiptId === p.id}
+                            className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 underline"
+                          >
+                            <span>📎</span>
+                            <span>{viewingReceiptId === p.id ? 'Loading...' : 'View Receipt'}</span>
+                          </button>
+                        )}
                       </td>
                       <td className="py-3 px-4 text-gray-600">
                         {new Date(p.created_at).toLocaleDateString('en-IN', {
@@ -381,6 +409,11 @@ export default function PaymentsPage() {
                         >
                           {isConfirmed ? '✓ Verified' : isClaimed ? '⏳ Claimed (Unverified)' : '✕ Rejected'}
                         </span>
+                        {isRejected && p.rejection_reason && (
+                          <div className="text-[10px] text-red-600 max-w-xs mt-1 font-medium italic">
+                            Reason: {p.rejection_reason}
+                          </div>
+                        )}
                       </td>
                       <td className="py-3 px-4 text-right space-x-1">
                         {isClaimed && (
@@ -624,8 +657,8 @@ export default function PaymentsPage() {
                 </button>
                 <button
                   type="submit"
-                  disabled={isPending}
-                  className="px-4 py-1.5 bg-red-600 text-white rounded-lg text-xs font-bold hover:bg-red-700"
+                  disabled={isPending || !rejectionReason.trim()}
+                  className="px-4 py-1.5 bg-red-600 text-white rounded-lg text-xs font-bold hover:bg-red-700 disabled:opacity-50"
                 >
                   Confirm Rejection
                 </button>

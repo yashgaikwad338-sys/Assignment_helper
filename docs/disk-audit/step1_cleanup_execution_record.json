@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-11-14T18:49:44.577397+00:00",
+  "operations": {
+    "uv_cache": {
+      "reclaimed_bytes": 3348973876,
+      "reclaimed_formatted": "3.12 GB",
+      "deleted_files": 97284,
+      "skipped_files": 0
+    },
+    "windows_temp_older_than_7_days": {
+      "reclaimed_bytes": 508535257,
+      "reclaimed_formatted": "484.98 MB",
+      "deleted_files": 5799,
+      "skipped_locked_or_in_use": 1,
+      "preserved_recent_less_than_7_days": 12769
+    },
+    "nextjs_cache_only": {
+      "reclaimed_bytes": 340991055,
+      "reclaimed_formatted": "325.19 MB",
+      "deleted_files": 68,
+      "skipped_files": 0
+    }
+  },
+  "totals": {
+    "total_calculated_reclaimed_bytes": 4198500188,
+    "total_calculated_reclaimed_formatted": "3.91 GB",
+    "c_drive_free_before_formatted": "1.75 GB",
+    "c_drive_free_after_formatted": "4.30 GB",
+    "actual_net_c_drive_freed_formatted": "2.55 GB"
+  },
+  "project_integrity_verification": {
+    "src_directory_intact": true,
+    "src_files_count": 48,
+    "node_modules_intact": true,
+    "node_modules_files_count": 24039,
+    "package_json_intact": true,
+    "git_repository_intact": true
+  }
+}

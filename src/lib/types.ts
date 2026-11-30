@@ -104,6 +104,15 @@ export interface OrderStatusHistory {
   }
 }
 
+export interface EnquiryAttachment {
+  id: string
+  file_name: string
+  storage_path: string
+  file_size: number
+  mime_type: string
+  uploaded_at: string
+}
+
 export interface Enquiry {
   id: string
   customer_name: string
@@ -113,7 +122,7 @@ export interface Enquiry {
   estimated_pages?: number | null
   requested_deadline?: string | null
   description?: string | null
-  attachments?: unknown
+  attachments?: EnquiryAttachment[]
   status: EnquiryStatus
   converted_order_id?: string | null
   created_at: string
@@ -127,6 +136,7 @@ export interface CustomerPayment {
   status: PaymentStatus
   transaction_reference?: string | null
   proof_path?: string | null
+  rejection_reason?: string | null
   confirmed_by?: string | null
   confirmed_at?: string | null
   received_at?: string | null

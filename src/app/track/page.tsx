@@ -2,7 +2,13 @@
 
 import { useState, useEffect, useTransition } from 'react'
 import Link from 'next/link'
-import { trackOrder, submitCustomerPaymentClaim, PublicOrderDetails } from '@/app/actions/tracking'
+import {
+  trackOrder,
+  submitCustomerPaymentClaim,
+  uploadPaymentReceipt,
+  getCustomerReceiptSignedUrl,
+  PublicOrderDetails,
+} from '@/app/actions/tracking'
 import { formatPaise, rupeesToPaise } from '@/lib/currency'
 import { OrderStatus } from '@/lib/types'
 
@@ -70,12 +76,15 @@ export default function TrackOrderPage() {
   // Payment Claim Form
   const [showClaimForm, setShowClaimForm] = useState(false)
   const [claimAmountRs, setClaimAmountRs] = useState<number>(0)
+  const [claimMethod, setClaimMethod] = useState<'upi' | 'bank_transfer' | 'cash'>('upi')
   const [claimUtr, setClaimUtr] = useState('')
+  const [receiptFile, setReceiptFile] = useState<File | null>(null)
   const [claimNotes, setClaimNotes] = useState('')
   const [claimSuccess, setClaimSuccess] = useState<string | null>(null)
   const [claimError, setClaimError] = useState<string | null>(null)
   const [isClaiming, startClaimTransition] = useTransition()
   const [copiedUpi, setCopiedUpi] = useState(false)
+  const [viewingReceiptId, setViewingReceiptId] = useState<string | null>(null)
 
   // Auto-fetch if token query param provided
   useEffect(() => {
@@ -125,6 +134,18 @@ export default function TrackOrderPage() {
     })
   }
 
+  const handleViewCustomerReceipt = async (paymentId: string) => {
+    if (!selectedOrder?.trackingToken) return
+    setViewingReceiptId(paymentId)
+    const res = await getCustomerReceiptSignedUrl(selectedOrder.trackingToken, paymentId)
+    setViewingReceiptId(null)
+    if (res.success && res.data?.signedUrl) {
+      window.open(res.data.signedUrl, '_blank')
+    } else {
+      setClaimError(res.error || 'Unable to open receipt.')
+    }
+  }
+
   const handleClaimPayment = (e: React.FormEvent) => {
     e.preventDefault()
     if (!selectedOrder) return
@@ -133,22 +154,49 @@ export default function TrackOrderPage() {
     setClaimSuccess(null)
 
     startClaimTransition(async () => {
+      let receiptStoragePath: string | undefined = undefined
+
+      if (!selectedOrder.trackingToken) {
+        setClaimError('A valid tracking link is required to submit a payment claim.')
+        return
+      }
+
+      if (receiptFile) {
+        const formData = new FormData()
+        formData.append('file', receiptFile)
+        formData.append('trackingToken', selectedOrder.trackingToken)
+
+        const uploadRes = await uploadPaymentReceipt(formData)
+        if (!uploadRes.success) {
+          setClaimError(uploadRes.error || 'Failed to upload payment receipt.')
+          return
+        }
+        receiptStoragePath = uploadRes.data?.storagePath
+      }
+
       const res = await submitCustomerPaymentClaim({
-        orderCode: selectedOrder.orderCode,
+        trackingToken: selectedOrder.trackingToken,
         amountPaise: rupeesToPaise(claimAmountRs),
-        utrReference: claimUtr,
-        notes: claimNotes,
+        method: claimMethod,
+        utrReference: claimUtr.trim() || undefined,
+        receiptStoragePath,
+        notes: claimNotes.trim() || undefined,
       })
 
       if (res.success) {
-        setClaimSuccess(`Payment claim for ₹${claimAmountRs} submitted successfully! Ref: ${claimUtr}. Operations will verify and update your status shortly.`)
+        setClaimSuccess(`Payment claim for ₹${claimAmountRs} submitted successfully! Operations will verify and update your status shortly.`)
         setClaimUtr('')
         setClaimNotes('')
+        setReceiptFile(null)
         setShowClaimForm(false)
-        // Refresh order details
-        const refresh = await trackOrder(selectedOrder.orderCode)
-        if (refresh.success && refresh.data && refresh.data.length > 0) {
-          setSelectedOrder(refresh.data[0])
+
+        // Refresh order details using trackingToken
+        const tokenToRefresh = selectedOrder.trackingToken || query
+        if (tokenToRefresh) {
+          const refresh = await trackOrder(tokenToRefresh)
+          if (refresh.success && refresh.data && refresh.data.length > 0) {
+            setSelectedOrder(refresh.data[0])
+          }
         }
       } else {
         setClaimError(res.error || 'Failed to submit payment claim.')
@@ -285,6 +333,93 @@ export default function TrackOrderPage() {
               )}
             </div>
 
+            {/* Doorstep / Digital Fulfillment Card */}
+            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+              <div className="flex items-center justify-between border-b pb-3 mb-3">
+                <div className="flex items-center gap-2.5">
+                  <span className="text-2xl">
+                    {selectedOrder.deliveryMethod === 'digital_only'
+                      ? '💻'
+                      : selectedOrder.deliveryMethod === 'hand_delivery'
+                      ? '🛵'
+                      : selectedOrder.deliveryMethod === 'courier'
+                      ? '📦'
+                      : '🏪'}
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900">
+                      {selectedOrder.deliveryMethod === 'digital_only'
+                        ? 'Digital Delivery (High-Res Scans & PDF)'
+                        : selectedOrder.deliveryMethod === 'hand_delivery'
+                        ? 'Doorstep Hand Delivery in Pune'
+                        : selectedOrder.deliveryMethod === 'courier'
+                        ? 'Speed Courier Dispatch'
+                        : selectedOrder.deliveryMethod === 'pickup'
+                        ? 'Campus / Center Pickup'
+                        : 'Assignment Delivery & Fulfillment'}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      {selectedOrder.deliveredAt
+                        ? `Delivered on ${new Date(selectedOrder.deliveredAt).toLocaleString('en-IN', {
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}`
+                        : selectedOrder.status === 'ready_for_delivery'
+                        ? 'Ready for dispatch / handover! Remaining balance due upon delivery.'
+                        : 'Delivery will be arranged upon Quality Check completion.'}
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
+                    selectedOrder.deliveredAt ||
+                    selectedOrder.status === 'delivered' ||
+                    selectedOrder.status === 'completed'
+                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                      : selectedOrder.status === 'ready_for_delivery'
+                      ? 'bg-cyan-100 text-cyan-800 border border-cyan-300'
+                      : 'bg-slate-100 text-slate-600 border border-slate-200'
+                  }`}
+                >
+                  {selectedOrder.deliveredAt ||
+                  selectedOrder.status === 'delivered' ||
+                  selectedOrder.status === 'completed'
+                    ? 'Delivered ✓'
+                    : selectedOrder.status === 'ready_for_delivery'
+                    ? 'Ready for Delivery'
+                    : 'Scheduled'}
+                </span>
+              </div>
+
+              {(selectedOrder.deliveryAddress || selectedOrder.deliveryNotes) && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                  {selectedOrder.deliveryAddress && (
+                    <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+                        Delivery Address
+                      </span>
+                      <p className="font-medium text-slate-800 whitespace-pre-wrap">
+                        {selectedOrder.deliveryAddress}
+                      </p>
+                    </div>
+                  )}
+                  {selectedOrder.deliveryNotes && (
+                    <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+                        Delivery Instructions
+                      </span>
+                      <p className="font-medium text-slate-800 whitespace-pre-wrap">
+                        {selectedOrder.deliveryNotes}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
             {/* Stepper Progress */}
             <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
               <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-6">Workflow Progress</h3>
@@ -397,20 +532,36 @@ export default function TrackOrderPage() {
                   </div>
                 </div>
 
-                {/* Submit UTR Claim Toggle */}
+                {/* Submit Payment Claim Toggle */}
                 <div className="mt-5">
                   <button
                     onClick={() => setShowClaimForm(!showClaimForm)}
                     className="w-full py-2.5 px-4 bg-slate-900 hover:bg-black text-white font-semibold rounded-lg text-sm shadow transition-colors flex items-center justify-center gap-2"
                   >
-                    <span>{showClaimForm ? 'Hide Payment Form' : 'I Have Paid — Submit UTR Proof'}</span>
+                    <span>{showClaimForm ? 'Hide Payment Form' : "I've Made a Payment — Submit Claim"}</span>
                   </button>
                 </div>
 
-                {/* UTR Submission Form */}
+                {/* Payment Claim Submission Form */}
                 {showClaimForm && (
                   <form onSubmit={handleClaimPayment} className="mt-4 p-4 bg-white border border-slate-300 rounded-lg space-y-3">
-                    <h4 className="text-xs font-bold text-slate-800 uppercase">Confirm Your UPI Payment</h4>
+                    <h4 className="text-xs font-bold text-slate-800 uppercase">Submit Payment Verification Claim</h4>
+                    <p className="text-[11px] text-slate-500">
+                      Partial payments and multiple instalments are fully supported. Enter your payment details below:
+                    </p>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">Payment Method:</label>
+                      <select
+                        value={claimMethod}
+                        onChange={(e) => setClaimMethod(e.target.value as 'upi' | 'bank_transfer' | 'cash')}
+                        className="w-full px-3 py-1.5 border border-slate-300 rounded text-sm bg-white focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                      >
+                        <option value="upi">UPI (GPay / PhonePe / Paytm / QR)</option>
+                        <option value="bank_transfer">Bank Transfer (NEFT / IMPS)</option>
+                        <option value="cash">Cash (In-person Pune Office)</option>
+                      </select>
+                    </div>
 
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 mb-1">Amount Paid (₹):</label>
@@ -425,28 +576,44 @@ export default function TrackOrderPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">UPI Reference / UTR Number (12 Digits):</label>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">UPI Reference / UTR Number (Optional):</label>
                       <input
                         type="text"
                         value={claimUtr}
                         onChange={(e) => setClaimUtr(e.target.value)}
                         placeholder="e.g. 431209876543"
                         className="w-full px-3 py-1.5 border border-slate-300 rounded text-sm focus:ring-1 focus:ring-indigo-500 focus:outline-none font-mono"
-                        required
                       />
-                      <span className="text-[10px] text-slate-400">Found in your Google Pay / PhonePe / Paytm transaction receipt.</span>
+                      <span className="text-[10px] text-slate-400">12-digit transaction number from your banking/UPI app.</span>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">Notes (Optional):</label>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">Upload Receipt Screenshot / PDF (Optional):</label>
+                      <input
+                        type="file"
+                        accept=".pdf,image/png,image/jpeg"
+                        onChange={(e) => setReceiptFile(e.target.files?.[0] || null)}
+                        className="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+                      />
+                      <span className="text-[10px] text-slate-400">Accepted formats: PDF, JPG, PNG (Max 25MB). Stored securely.</span>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">Notes / Remarks (Optional):</label>
                       <input
                         type="text"
                         value={claimNotes}
                         onChange={(e) => setClaimNotes(e.target.value)}
-                        placeholder="e.g. Paid via PhonePe from Shubhra's account"
+                        placeholder="e.g. Paid from HDFC account in the name of..."
                         className="w-full px-3 py-1.5 border border-slate-300 rounded text-sm focus:ring-1 focus:ring-indigo-500 focus:outline-none"
                       />
                     </div>
+
+                    {!claimUtr.trim() && !receiptFile && (
+                      <p className="text-[11px] text-amber-700 bg-amber-50 p-2 rounded border border-amber-200">
+                        ℹ️ Note: If submitting without a UTR or receipt screenshot, your claim will be routed for manual manager review.
+                      </p>
+                    )}
 
                     {claimError && (
                       <p className="text-xs text-rose-600 font-semibold">{claimError}</p>
@@ -454,7 +621,7 @@ export default function TrackOrderPage() {
 
                     <button
                       type="submit"
-                      disabled={isClaiming || !claimUtr.trim() || claimAmountRs <= 0}
+                      disabled={isClaiming || claimAmountRs <= 0}
                       className="w-full py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold rounded text-sm shadow transition-colors"
                     >
                       {isClaiming ? 'Submitting...' : 'Submit Payment Claim'}
@@ -462,6 +629,81 @@ export default function TrackOrderPage() {
                   </form>
                 )}
               </div>
+            </div>
+
+            {/* Payment & Claim Transaction History */}
+            <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm mt-6">
+              <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4">Payment & Claim History</h3>
+
+              {(!selectedOrder.payments || selectedOrder.payments.length === 0) ? (
+                <p className="text-xs text-slate-500 italic py-2">
+                  No payment claims submitted yet. Use &ldquo;I&apos;ve Made a Payment&rdquo; above to submit an advance or balance payment.
+                </p>
+              ) : (
+                <div className="divide-y divide-slate-100">
+                  {selectedOrder.payments.map((p) => {
+                    const isConfirmed = p.status === 'confirmed'
+                    const isClaimed = p.status === 'claimed'
+                    const isRejected = p.status === 'rejected'
+
+                    return (
+                      <div key={p.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                        <div className="space-y-0.5">
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-sm text-slate-900">{formatPaise(p.amount)}</span>
+                            <span
+                              className={`px-2 py-0.5 rounded-full font-bold text-[10px] ${
+                                isConfirmed
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : isClaimed
+                                  ? 'bg-amber-100 text-amber-800'
+                                  : 'bg-rose-100 text-rose-800'
+                              }`}
+                            >
+                              {isConfirmed ? '✓ Confirmed & Received' : isClaimed ? '⏳ Under Manager Verification' : '✕ Declined'}
+                            </span>
+                          </div>
+                          {p.transactionReference && (
+                            <p className="text-slate-500 font-mono text-[11px]">
+                              UTR / Ref: {p.transactionReference}
+                            </p>
+                          )}
+                          {isRejected && p.rejectionReason && (
+                            <p className="text-rose-600 font-medium text-[11px]">
+                              Reason: {p.rejectionReason}
+                            </p>
+                          )}
+                          {isClaimed && (
+                            <p className="text-slate-400 text-[10px]">
+                              Pending claims do not reduce the outstanding balance until manager verifies receipt in bank statement.
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-3 text-slate-500 shrink-0">
+                          {p.hasReceipt && (
+                            <button
+                              type="button"
+                              onClick={() => handleViewCustomerReceipt(p.id)}
+                              disabled={viewingReceiptId === p.id}
+                              className="text-indigo-600 hover:text-indigo-800 underline font-medium"
+                            >
+                              {viewingReceiptId === p.id ? 'Opening...' : '📎 View Receipt'}
+                            </button>
+                          )}
+                          <span>
+                            {new Date(p.createdAt).toLocaleDateString('en-IN', {
+                              day: 'numeric',
+                              month: 'short',
+                              year: 'numeric',
+                            })}
+                          </span>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
             </div>
           </div>
         )}

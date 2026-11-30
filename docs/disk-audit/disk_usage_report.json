@@ -1,0 +1,648 @@
+﻿{
+    "NodeModules":  [
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules",
+                            "SizeBytes":  505811806,
+                            "SizeDisplay":  "482.38 MB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@eslint-community\\eslint-utils\\node_modules",
+                            "SizeBytes":  32278,
+                            "SizeDisplay":  "31.52 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@next\\eslint-plugin-next\\node_modules",
+                            "SizeBytes":  538278,
+                            "SizeDisplay":  "525.66 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@supabase\\auth-js\\node_modules",
+                            "SizeBytes":  90359,
+                            "SizeDisplay":  "88.24 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@supabase\\functions-js\\node_modules",
+                            "SizeBytes":  90359,
+                            "SizeDisplay":  "88.24 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@supabase\\postgrest-js\\node_modules",
+                            "SizeBytes":  90359,
+                            "SizeDisplay":  "88.24 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@supabase\\realtime-js\\node_modules",
+                            "SizeBytes":  90359,
+                            "SizeDisplay":  "88.24 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@supabase\\storage-js\\node_modules",
+                            "SizeBytes":  90359,
+                            "SizeDisplay":  "88.24 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@tailwindcss\\oxide-wasm32-wasi\\node_modules",
+                            "SizeBytes":  4832918,
+                            "SizeDisplay":  "4.61 MB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@tailwindcss\\postcss\\node_modules",
+                            "SizeBytes":  10976590,
+                            "SizeDisplay":  "10.47 MB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@tailwindcss\\postcss\\node_modules\\@tailwindcss\\oxide-wasm32-wasi\\node_modules",
+                            "SizeBytes":  4832918,
+                            "SizeDisplay":  "4.61 MB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@typescript-eslint\\eslint-plugin\\node_modules",
+                            "SizeBytes":  130809,
+                            "SizeDisplay":  "127.74 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@typescript-eslint\\typescript-estree\\node_modules",
+                            "SizeBytes":  758879,
+                            "SizeDisplay":  "741.09 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@typescript-eslint\\visitor-keys\\node_modules",
+                            "SizeBytes":  31942,
+                            "SizeDisplay":  "31.19 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@vitest\\coverage-v8\\node_modules",
+                            "SizeBytes":  459761,
+                            "SizeDisplay":  "448.99 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@vitest\\mocker\\node_modules",
+                            "SizeBytes":  459761,
+                            "SizeDisplay":  "448.99 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\@vitest\\snapshot\\node_modules",
+                            "SizeBytes":  459761,
+                            "SizeDisplay":  "448.99 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\eslint-config-next\\node_modules",
+                            "SizeBytes":  196322,
+                            "SizeDisplay":  "191.72 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\eslint-import-resolver-node\\node_modules",
+                            "SizeBytes":  53255,
+                            "SizeDisplay":  "52.01 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\eslint-module-utils\\node_modules",
+                            "SizeBytes":  53255,
+                            "SizeDisplay":  "52.01 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\eslint-plugin-import\\node_modules",
+                            "SizeBytes":  53255,
+                            "SizeDisplay":  "52.01 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\fast-glob\\node_modules",
+                            "SizeBytes":  12134,
+                            "SizeDisplay":  "11.85 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\glob\\node_modules",
+                            "SizeBytes":  495892,
+                            "SizeDisplay":  "484.27 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\is-bun-module\\node_modules",
+                            "SizeBytes":  120176,
+                            "SizeDisplay":  "117.36 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\make-dir\\node_modules",
+                            "SizeBytes":  120176,
+                            "SizeDisplay":  "117.36 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\path-scurry\\node_modules",
+                            "SizeBytes":  804301,
+                            "SizeDisplay":  "785.45 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\resolve\\test\\resolver\\symlinked\\_\\node_modules",
+                            "SizeBytes":  0,
+                            "SizeDisplay":  "0 B"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\resolve\\test\\shadowed_core\\node_modules",
+                            "SizeBytes":  0,
+                            "SizeDisplay":  "0 B"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\sharp\\node_modules",
+                            "SizeBytes":  120176,
+                            "SizeDisplay":  "117.36 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\string-width-cjs\\node_modules",
+                            "SizeBytes":  57893,
+                            "SizeDisplay":  "56.54 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\strip-ansi-cjs\\node_modules",
+                            "SizeBytes":  5609,
+                            "SizeDisplay":  "5.48 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\test-exclude\\node_modules",
+                            "SizeBytes":  638703,
+                            "SizeDisplay":  "623.73 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\tinyglobby\\node_modules",
+                            "SizeBytes":  147050,
+                            "SizeDisplay":  "143.60 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\tsconfig-paths\\node_modules",
+                            "SizeBytes":  79779,
+                            "SizeDisplay":  "77.91 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\vitest\\node_modules",
+                            "SizeBytes":  459761,
+                            "SizeDisplay":  "448.99 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\wrap-ansi\\node_modules",
+                            "SizeBytes":  17488,
+                            "SizeDisplay":  "17.08 KB"
+                        },
+                        {
+                            "Category":  "node_modules",
+                            "Description":  "Node Dependencies",
+                            "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment\\node_modules\\wrap-ansi-cjs\\node_modules",
+                            "SizeBytes":  63054,
+                            "SizeDisplay":  "61.58 KB"
+                        }
+                    ],
+    "DriveSummary":  [
+                         {
+                             "Name":  "C",
+                             "Used_GB":  396.14,
+                             "Free_GB":  1.7,
+                             "Total_GB":  397.84,
+                             "Free_Percent":  0.4
+                         },
+                         {
+                             "Name":  "D",
+                             "Used_GB":  47.41,
+                             "Free_GB":  1.41,
+                             "Total_GB":  48.83,
+                             "Free_Percent":  2.9
+                         }
+                     ],
+    "Caches":  [
+                   {
+                       "Category":  "ML / AI Cache",
+                       "Description":  "Ollama Local LLM Models",
+                       "Path":  "C:\\Users\\shubhra jadhav\\.ollama\\models",
+                       "SizeBytes":  0,
+                       "SizeDisplay":  "0 B"
+                   },
+                   {
+                       "Category":  "ML / AI Cache",
+                       "Description":  "General User Cache",
+                       "Path":  "C:\\Users\\shubhra jadhav\\.cache",
+                       "SizeBytes":  1869937131,
+                       "SizeDisplay":  "1.74 GB"
+                   },
+                   {
+                       "Category":  "Package Manager",
+                       "Description":  "NPM Cache",
+                       "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\npm-cache",
+                       "SizeBytes":  1479941340,
+                       "SizeDisplay":  "1.38 GB"
+                   },
+                   {
+                       "Category":  "Package Manager",
+                       "Description":  "Pip Cache",
+                       "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\pip\\cache",
+                       "SizeBytes":  73091645,
+                       "SizeDisplay":  "69.71 MB"
+                   },
+                   {
+                       "Category":  "Package Manager",
+                       "Description":  "UV Python Tool Cache",
+                       "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv",
+                       "SizeBytes":  3348973876,
+                       "SizeDisplay":  "3.12 GB"
+                   },
+                   {
+                       "Category":  "Browser Cache",
+                       "Description":  "Google Chrome Web Cache",
+                       "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Cache",
+                       "SizeBytes":  189720252,
+                       "SizeDisplay":  "180.93 MB"
+                   },
+                   {
+                       "Category":  "Browser Cache",
+                       "Description":  "Brave Cache",
+                       "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache",
+                       "SizeBytes":  242961368,
+                       "SizeDisplay":  "231.71 MB"
+                   },
+                   {
+                       "Category":  "Browser Cache",
+                       "Description":  "Edge Cache",
+                       "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Cache",
+                       "SizeBytes":  249143094,
+                       "SizeDisplay":  "237.60 MB"
+                   }
+               ],
+    "VirtualEnvs":  [
+
+                    ],
+    "Top30Folders":  [
+                         {
+                             "Category":  "User Profile Folder",
+                             "Description":  "Top-level directory under C:\\Users\\shubhra jadhav",
+                             "Path":  "C:\\Users\\shubhra jadhav\\Downloads",
+                             "SizeBytes":  112599979563,
+                             "SizeDisplay":  "104.87 GB"
+                         },
+                         {
+                             "Category":  "User Profile Folder",
+                             "Description":  "Top-level directory under C:\\Users\\shubhra jadhav",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData",
+                             "SizeBytes":  64811113908,
+                             "SizeDisplay":  "60.36 GB"
+                         },
+                         {
+                             "Category":  "User Profile Folder",
+                             "Description":  "Top-level directory under C:\\Users\\shubhra jadhav",
+                             "Path":  "C:\\Users\\shubhra jadhav\\Samsung",
+                             "SizeBytes":  33333333155,
+                             "SizeDisplay":  "31.04 GB"
+                         },
+                         {
+                             "Category":  "D: Drive",
+                             "Description":  "D: Root Folder",
+                             "Path":  "D:\\shubhra jadhav",
+                             "SizeBytes":  33072845622,
+                             "SizeDisplay":  "30.80 GB"
+                         },
+                         {
+                             "Category":  "AppData Local",
+                             "Description":  "Local Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\Microsoft",
+                             "SizeBytes":  20924968240,
+                             "SizeDisplay":  "19.49 GB"
+                         },
+                         {
+                             "Category":  "User Profile Folder",
+                             "Description":  "Top-level directory under C:\\Users\\shubhra jadhav",
+                             "Path":  "C:\\Users\\shubhra jadhav\\OneDrive",
+                             "SizeBytes":  14068397483,
+                             "SizeDisplay":  "13.10 GB"
+                         },
+                         {
+                             "Category":  "D: Drive",
+                             "Description":  "D: Root Folder",
+                             "Path":  "D:\\Movies",
+                             "SizeBytes":  10152153968,
+                             "SizeDisplay":  "9.45 GB"
+                         },
+                         {
+                             "Category":  "AppData Local",
+                             "Description":  "Local Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\Packages",
+                             "SizeBytes":  7297867470,
+                             "SizeDisplay":  "6.80 GB"
+                         },
+                         {
+                             "Category":  "AppData Local",
+                             "Description":  "Local Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs",
+                             "SizeBytes":  6016285776,
+                             "SizeDisplay":  "5.60 GB"
+                         },
+                         {
+                             "Category":  "AppData Local",
+                             "Description":  "Local Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\wsl",
+                             "SizeBytes":  4731180342,
+                             "SizeDisplay":  "4.41 GB"
+                         },
+                         {
+                             "Category":  "Package Manager",
+                             "Description":  "UV Python Tool Cache",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\uv",
+                             "SizeBytes":  3348973876,
+                             "SizeDisplay":  "3.12 GB"
+                         },
+                         {
+                             "Category":  "D: Drive",
+                             "Description":  "D: Root Folder",
+                             "Path":  "D:\\Pirates.Of.The.Caribbean.On.Stranger.Tides.2011.1080p.BluRay.H264-RBG",
+                             "SizeBytes":  2618598027,
+                             "SizeDisplay":  "2.44 GB"
+                         },
+                         {
+                             "Category":  "User Profile Folder",
+                             "Description":  "Top-level directory under C:\\Users\\shubhra jadhav",
+                             "Path":  "C:\\Users\\shubhra jadhav\\.vscode",
+                             "SizeBytes":  2109620971,
+                             "SizeDisplay":  "1.96 GB"
+                         },
+                         {
+                             "Category":  "AppData Local",
+                             "Description":  "Local Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\Google",
+                             "SizeBytes":  2021163985,
+                             "SizeDisplay":  "1.88 GB"
+                         },
+                         {
+                             "Category":  "User Profile Folder",
+                             "Description":  "Top-level directory under C:\\Users\\shubhra jadhav",
+                             "Path":  "C:\\Users\\shubhra jadhav\\.gemini",
+                             "SizeBytes":  1983110012,
+                             "SizeDisplay":  "1.85 GB"
+                         },
+                         {
+                             "Category":  "User Profile Folder",
+                             "Description":  "Top-level directory under C:\\Users\\shubhra jadhav",
+                             "Path":  "C:\\Users\\shubhra jadhav\\.cache",
+                             "SizeBytes":  1869937131,
+                             "SizeDisplay":  "1.74 GB"
+                         },
+                         {
+                             "Category":  "AppData Local",
+                             "Description":  "Local Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\Temp",
+                             "SizeBytes":  1823501883,
+                             "SizeDisplay":  "1.70 GB"
+                         },
+                         {
+                             "Category":  "AppData Roaming",
+                             "Description":  "Roaming Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Roaming\\Code",
+                             "SizeBytes":  1682105046,
+                             "SizeDisplay":  "1.57 GB"
+                         },
+                         {
+                             "Category":  "User Profile Folder",
+                             "Description":  "Top-level directory under C:\\Users\\shubhra jadhav",
+                             "Path":  "C:\\Users\\shubhra jadhav\\Videos",
+                             "SizeBytes":  1569858757,
+                             "SizeDisplay":  "1.46 GB"
+                         },
+                         {
+                             "Category":  "Package Manager",
+                             "Description":  "NPM Cache",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\npm-cache",
+                             "SizeBytes":  1479941340,
+                             "SizeDisplay":  "1.38 GB"
+                         },
+                         {
+                             "Category":  "AppData Local",
+                             "Description":  "Local Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\Perplexity",
+                             "SizeBytes":  1306408005,
+                             "SizeDisplay":  "1.22 GB"
+                         },
+                         {
+                             "Category":  "AppData Local",
+                             "Description":  "Local Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\VN",
+                             "SizeBytes":  1303131013,
+                             "SizeDisplay":  "1.21 GB"
+                         },
+                         {
+                             "Category":  "AppData Local",
+                             "Description":  "Local Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\Aside",
+                             "SizeBytes":  1161448641,
+                             "SizeDisplay":  "1.08 GB"
+                         },
+                         {
+                             "Category":  "Development",
+                             "Description":  "Current Assignment Project",
+                             "Path":  "C:\\Users\\shubhra jadhav\\Samsung\\assignment",
+                             "SizeBytes":  1123301830,
+                             "SizeDisplay":  "1.05 GB"
+                         },
+                         {
+                             "Category":  "User Profile Folder",
+                             "Description":  "Top-level directory under C:\\Users\\shubhra jadhav",
+                             "Path":  "C:\\Users\\shubhra jadhav\\.codex",
+                             "SizeBytes":  1042482517,
+                             "SizeDisplay":  "994.19 MB"
+                         },
+                         {
+                             "Category":  "AppData Local",
+                             "Description":  "Local Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\MongoDBCompass",
+                             "SizeBytes":  1012868095,
+                             "SizeDisplay":  "965.95 MB"
+                         },
+                         {
+                             "Category":  "User Profile Folder",
+                             "Description":  "Top-level directory under C:\\Users\\shubhra jadhav",
+                             "Path":  "C:\\Users\\shubhra jadhav\\.aside",
+                             "SizeBytes":  866420236,
+                             "SizeDisplay":  "826.28 MB"
+                         },
+                         {
+                             "Category":  "AppData Local",
+                             "Description":  "Local Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\360extremebrowser",
+                             "SizeBytes":  839386144,
+                             "SizeDisplay":  "800.50 MB"
+                         },
+                         {
+                             "Category":  "AppData Roaming",
+                             "Description":  "Roaming Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Roaming\\Cursor",
+                             "SizeBytes":  820687213,
+                             "SizeDisplay":  "782.67 MB"
+                         },
+                         {
+                             "Category":  "AppData Local",
+                             "Description":  "Local Application Data",
+                             "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\BraveSoftware",
+                             "SizeBytes":  733862974,
+                             "SizeDisplay":  "699.87 MB"
+                         }
+                     ],
+    "DDrive":  [
+                   {
+                       "Category":  "D: Drive",
+                       "Description":  "D: Root Folder",
+                       "Path":  "D:\\$RECYCLE.BIN",
+                       "SizeBytes":  3712816,
+                       "SizeDisplay":  "3.54 MB"
+                   },
+                   {
+                       "Category":  "D: Drive",
+                       "Description":  "D: Root Folder",
+                       "Path":  "D:\\Movies",
+                       "SizeBytes":  10152153968,
+                       "SizeDisplay":  "9.45 GB"
+                   },
+                   {
+                       "Category":  "D: Drive",
+                       "Description":  "D: Root Folder",
+                       "Path":  "D:\\New folder",
+                       "SizeBytes":  422194229,
+                       "SizeDisplay":  "402.64 MB"
+                   },
+                   {
+                       "Category":  "D: Drive",
+                       "Description":  "D: Root Folder",
+                       "Path":  "D:\\Pirates.Of.The.Caribbean.On.Stranger.Tides.2011.1080p.BluRay.H264-RBG",
+                       "SizeBytes":  2618598027,
+                       "SizeDisplay":  "2.44 GB"
+                   },
+                   {
+                       "Category":  "D: Drive",
+                       "Description":  "D: Root Folder",
+                       "Path":  "D:\\shubhra",
+                       "SizeBytes":  318962713,
+                       "SizeDisplay":  "304.19 MB"
+                   },
+                   {
+                       "Category":  "D: Drive",
+                       "Description":  "D: Root Folder",
+                       "Path":  "D:\\shubhra jadhav",
+                       "SizeBytes":  33072845622,
+                       "SizeDisplay":  "30.80 GB"
+                   },
+                   {
+                       "Category":  "D: Drive",
+                       "Description":  "D: Root Folder",
+                       "Path":  "D:\\System Volume Information",
+                       "SizeBytes":  0,
+                       "SizeDisplay":  "0 B"
+                   }
+               ],
+    "AuditTimestamp":  "2026-11-15 00:03:26",
+    "Antigravity":  [
+                        {
+                            "Category":  "Antigravity / AI",
+                            "Description":  "Antigravity App Data \u0026 Logs",
+                            "Path":  "C:\\Users\\shubhra jadhav\\.gemini\\antigravity",
+                            "SizeBytes":  490417016,
+                            "SizeDisplay":  "467.70 MB"
+                        },
+                        {
+                            "Category":  "Antigravity / AI",
+                            "Description":  "Antigravity Brain Transcripts \u0026 Media",
+                            "Path":  "C:\\Users\\shubhra jadhav\\.gemini\\antigravity\\brain",
+                            "SizeBytes":  77448031,
+                            "SizeDisplay":  "73.86 MB"
+                        },
+                        {
+                            "Category":  "Antigravity / AI",
+                            "Description":  "Antigravity Global Config \u0026 Plugins",
+                            "Path":  "C:\\Users\\shubhra jadhav\\.gemini\\config",
+                            "SizeBytes":  122225,
+                            "SizeDisplay":  "119.36 KB"
+                        },
+                        {
+                            "Category":  "Antigravity / AI",
+                            "Description":  "Antigravity App Binaries",
+                            "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\Programs\\Antigravity",
+                            "SizeBytes":  521909351,
+                            "SizeDisplay":  "497.73 MB"
+                        },
+                        {
+                            "Category":  "Antigravity / AI",
+                            "Description":  "Antigravity Roaming State",
+                            "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Roaming\\Antigravity",
+                            "SizeBytes":  106265777,
+                            "SizeDisplay":  "101.34 MB"
+                        },
+                        {
+                            "Category":  "Antigravity / AI",
+                            "Description":  "Antigravity Local State",
+                            "Path":  "C:\\Users\\shubhra jadhav\\AppData\\Local\\antigravity",
+                            "SizeBytes":  43486767,
+                            "SizeDisplay":  "41.47 MB"
+                        }
+                    ]
+}

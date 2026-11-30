@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { getUserProfile } from '@/lib/auth'
 import { revalidatePath } from 'next/cache'
 import { CustomerPayment, PaymentMethod } from '@/lib/types'
@@ -81,7 +82,7 @@ export async function recordPaymentClaim(input: {
         amount: input.amountPaise,
         method: input.method || 'upi',
         status: 'claimed', // Unverified by default!
-        transaction_reference: input.transactionReference || null,
+        transaction_reference: input.transactionReference ? input.transactionReference.trim().toUpperCase() : null,
         notes: input.notes || null,
       })
       .select(`
@@ -110,84 +111,18 @@ export async function verifyPayment(
 ): Promise<ActionResult<void>> {
   try {
     const supabase = await createClient()
-    const profile = await getUserProfile()
 
-    // Get payment and order details
-    const { data: payment, error: pErr } = await supabase
-      .from('customer_payments')
-      .select('*, order:orders(*)')
-      .eq('id', paymentId)
-      .single()
+    // Release Safeguard: Atomic verification with row-level locking & caller authentication is MANDATORY.
+    // Sequential fallback is strictly removed: fail closed on RPC error.
+    const { data: _rpcData, error: rpcErr } = await supabase.rpc('verify_payment_claim_atomic', {
+      p_payment_id: paymentId,
+      p_notes: notes || null,
+    })
 
-    if (pErr || !payment) {
-      return { success: false, error: 'Payment not found' }
-    }
-
-    const now = new Date().toISOString()
-
-    const { error: updateErr } = await supabase
-      .from('customer_payments')
-      .update({
-        status: 'confirmed',
-        confirmed_by: profile?.id || null,
-        confirmed_at: now,
-        received_at: now,
-        notes: notes ? (payment.notes ? `${payment.notes}\n${notes}` : notes) : payment.notes,
-      })
-      .eq('id', paymentId)
-
-    if (updateErr) {
-      return { success: false, error: updateErr.message }
-    }
-
-    // Check if order advance threshold is now met for the specific associated order
-    const targetOrderId = payment.order_id || (payment.order && payment.order.id)
-    if (targetOrderId) {
-      const { data: order, error: orderErr } = await supabase
-        .from('orders')
-        .select('id, order_code, status, customer_total')
-        .eq('id', targetOrderId)
-        .single()
-
-      if (order && !orderErr && order.status === 'awaiting_advance') {
-        const advanceRes = await getConfiguredAdvancePercentage(supabase)
-        if (!advanceRes.success) {
-          return { success: false, error: advanceRes.error }
-        }
-        const advancePercentage = advanceRes.advancePercentage!
-
-        // Sum all confirmed payments strictly for this order
-        const { data: confirmedPayments, error: cpErr } = await supabase
-          .from('customer_payments')
-          .select('amount')
-          .eq('order_id', order.id)
-          .eq('status', 'confirmed')
-
-        if (cpErr) {
-          return { success: false, error: cpErr.message }
-        }
-
-        const totalConfirmed = (confirmedPayments || []).reduce((sum: number, p: any) => sum + (p.amount || 0), 0)
-        const requiredAdvance = calculateAdvanceRequired(order.customer_total, advancePercentage)
-
-        if (totalConfirmed >= requiredAdvance) {
-          const { error: orderUpdateErr } = await supabase
-            .from('orders')
-            .update({ status: 'ready_to_allocate' })
-            .eq('id', order.id)
-
-          if (orderUpdateErr) {
-            return { success: false, error: orderUpdateErr.message }
-          }
-
-          await supabase.from('order_status_history').insert({
-            order_id: order.id,
-            previous_status: 'awaiting_advance',
-            new_status: 'ready_to_allocate',
-            changed_by: profile?.id || null,
-            note: `Advance payment verified (${totalConfirmed / 100} INR). Ready for allocation.`,
-          })
-        }
+    if (rpcErr) {
+      return {
+        success: false,
+        error: `Payment verification failed: ${rpcErr.message || 'Atomic verification error'}`,
       }
     }
 
@@ -197,31 +132,41 @@ export async function verifyPayment(
     revalidatePath('/admin/finance')
     return { success: true }
   } catch (err: any) {
-    return { success: false, error: err.message }
+    return { success: false, error: err.message || 'Payment verification failed' }
   }
 }
 
 export async function rejectPayment(
   paymentId: string,
-  rejectionReason?: string
+  rejectionReason: string
 ): Promise<ActionResult<void>> {
   try {
+    if (!rejectionReason || !rejectionReason.trim()) {
+      return { success: false, error: 'A specific rejection reason is mandatory when declining a payment claim.' }
+    }
+
     const supabase = await createClient()
     const profile = await getUserProfile()
 
     const { data: currentPayment } = await supabase
       .from('customer_payments')
-      .select('notes')
+      .select('notes, status')
       .eq('id', paymentId)
       .single()
 
-    const reasonNote = rejectionReason ? `[Rejected: ${rejectionReason}]` : '[Rejected by manager]'
+    if (!currentPayment) {
+      return { success: false, error: 'Payment not found.' }
+    }
+
+    const trimmedReason = rejectionReason.trim()
+    const reasonNote = `[Rejected: ${trimmedReason}]`
     const updatedNotes = currentPayment?.notes ? `${currentPayment.notes} ${reasonNote}` : reasonNote
 
     const { error } = await supabase
       .from('customer_payments')
       .update({
         status: 'rejected',
+        rejection_reason: trimmedReason,
         confirmed_by: profile?.id || null,
         confirmed_at: new Date().toISOString(),
         notes: updatedNotes,
@@ -239,6 +184,42 @@ export async function rejectPayment(
     return { success: true }
   } catch (err: any) {
     return { success: false, error: err.message }
+  }
+}
+
+export async function getPaymentReceiptSignedUrl(
+  paymentId: string
+): Promise<ActionResult<{ signedUrl: string }>> {
+  try {
+    const profile = await getUserProfile()
+    if (!profile || profile.role !== 'admin') {
+      return { success: false, error: 'Unauthorized: Admin privileges required.' }
+    }
+
+    const supabase = await createClient()
+    const { data: payment, error: pErr } = await supabase
+      .from('customer_payments')
+      .select('id, proof_path')
+      .eq('id', paymentId)
+      .single()
+
+    if (pErr || !payment || !payment.proof_path) {
+      return { success: false, error: 'Receipt not found for this payment.' }
+    }
+
+    const admin = createAdminClient()
+    const { data, error } = await admin.storage
+      .from('order-files')
+      .createSignedUrl(payment.proof_path, 300)
+
+    if (error || !data?.signedUrl) {
+      return { success: false, error: 'Failed to generate receipt signed URL.' }
+    }
+
+    return { success: true, data: { signedUrl: data.signedUrl } }
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Error generating receipt URL.'
+    return { success: false, error: message }
   }
 }
 
